@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<catalog>
-  <item id="item-1">
-    <name>Example Item</name>
-    <category>starter</category>
-    <description>Replace this record with your own data.</description>
-    <available>true</available>
-  </item>
-</catalog>
+<cars xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="catalog.xsd">
+  <car id="car-1">
+    <make>Example Make</make>
+    <model>Example Model</model>
+    <year>2020</year>
+    <color>Blue</color>
+    <price>15000.00</price>
+    <description>Replace this record with your own car data.</description>
+  </car>
+</cars>

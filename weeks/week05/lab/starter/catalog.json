@@ -1,11 +1,13 @@
 {
-  "items": [
+  "cars": [
     {
-      "id": "item-1",
-      "name": "Example Item",
-      "category": "starter",
-      "description": "Replace this record with your own data.",
-      "available": true
+      "id": "car-1",
+      "make": "Example Make",
+      "model": "Example Model",
+      "year": 2020,
+      "color": "Blue",
+      "price": 15000.00,
+      "description": "Replace this record with your own car data."
     }
   ]
 }

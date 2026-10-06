@@ -128,7 +128,7 @@
       "week": 5,
       "title": "XML and JSON in Practice",
       "module": "Structured data",
-      "learn": "Well-formed XML, attributes vs elements, schemas at a glance, XML vs JSON.",
+      "learn": "XML history, well-formed XML, namespaces, XSD schemas, CSS/XSLT display, XML processors, web services, XML vs JSON.",
       "buildsOn": "HTML tree thinking",
       "duration": "3 contact hours",
       "status": "Ready",

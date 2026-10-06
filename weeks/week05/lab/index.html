@@ -15,43 +15,87 @@
       <span>/</span>
       <span>Lab</span>
     </nav>
+
     <p class="eyebrow">Week 5 Lab</p>
-    <h1 class="page-title">Create a Catalog in XML and JSON</h1>
-    <p class="lede">Represent the same 5-8 record dataset in both XML and JSON, then document the tradeoffs.</p>
+    <h1 class="page-title">Used-Car Catalog in XML and JSON</h1>
+    <p class="lede">Build the source mini project: an XML used-car catalog with an XSD schema, then create an equivalent JSON file for later web use.</p>
+
     <div class="meta-strip" aria-label="Lab overview">
       <div><span>Estimated time</span><strong>75-90 minutes</strong></div>
-      <div><span>Prerequisites</span><strong>HTML nesting and Week 5 data-format lecture</strong></div>
-      <div><span>Submission</span><strong>catalog.xml, catalog.json, README.md</strong></div>
+      <div><span>Prerequisites</span><strong>XML syntax, schemas, namespaces, JSON</strong></div>
+      <div><span>Submission</span><strong>catalog.xsd, catalog.xml, catalog.json, README.md</strong></div>
     </div>
+
     <div class="control-panel" aria-label="Lab controls">
       <a class="button primary" href="downloads/week05-starter.zip" download>Download Starter Files</a>
       <a class="button" href="starter/README.md">Open Starter README</a>
       <a class="button" href="../index.html">Return to Week</a>
       <a class="button" href="../../../index.html">Return to Course Home</a>
     </div>
+
     <section class="instruction-section">
       <h2>Learning Outcomes</h2>
-      <ul><li>Create well-formed XML with elements, one attribute, nesting, and an entity or CDATA where appropriate.</li><li>Create equivalent valid JSON using an array of objects.</li><li>Document at least three differences between XML and JSON.</li><li>Choose a format for a modern web API.</li></ul>
-    </section><section class="instruction-section">
+      <ul>
+        <li>Create well-formed XML with one root element, proper nesting, quoted attributes, and CDATA where appropriate.</li>
+        <li>Define and use an XSD schema. XSD means XML Schema Definition, an XML-based rule file for allowed elements, structure, and data types.</li>
+        <li>Use a namespace declaration and explain why namespaces prevent naming collisions.</li>
+        <li>Create equivalent valid JSON using an array of objects.</li>
+        <li>Document at least three differences between XML and JSON and choose a format for a modern web API.</li>
+      </ul>
+    </section>
+
+    <section class="instruction-section">
       <h2>Folder Structure</h2>
       <pre><code>week05-lab/
+|-- catalog.xsd
 |-- catalog.xml
 |-- catalog.json
 |-- broken-practice.xml
 |-- broken-practice.json
 `-- README.md</code></pre>
-    </section><section class="instruction-section">
+    </section>
+
+    <section class="instruction-section">
       <h2>Required Work</h2>
-      <ol><li>Create 5-8 records for a course, product, service, team, or portfolio catalog.</li><li>Use meaningful XML elements and at least one XML attribute.</li><li>Maintain proper nesting and quoted attributes.</li><li>Include one entity or CDATA example where appropriate.</li><li>Create an equivalent JSON representation with an array of objects.</li><li>Validate both files and describe fixes in the README.</li></ol>
-    </section><section class="instruction-section">
+      <ol>
+        <li>Define an XSD schema for a <code>cars</code> root containing 5-8 <code>car</code> records.</li>
+        <li>Each <code>car</code> must include <code>make</code>, <code>model</code>, <code>year</code>, <code>color</code>, decimal <code>price</code>, and a <code>description</code>.</li>
+        <li>Restrict <code>year</code> to the range 1900-2025.</li>
+        <li>Create <code>catalog.xml</code> that links to <code>catalog.xsd</code> with <code>xsi:schemaLocation</code>.</li>
+        <li>Use CDATA for one multiline description.</li>
+        <li>Create <code>catalog.json</code> with the same records for later JavaScript/AJAX work.</li>
+        <li>Validate both files and describe fixes in the README.</li>
+      </ol>
+    </section>
+
+    <section class="instruction-section">
+      <h2>Optional Namespace Extension</h2>
+      <p>If you embed an HTML table inside your XML notes, declare an XHTML namespace such as <code>xmlns:html="http://www.w3.org/1999/xhtml"</code> and use prefixed names like <code>html:table</code>. A namespace is a URI-based naming system that prevents two vocabularies from using the same tag name by accident.</p>
+    </section>
+
+    <section class="instruction-section">
       <h2>Expected Result</h2>
-      <p>A small dataset that can later be loaded by JavaScript/AJAX, with matching information in XML and JSON.</p><p class='student-task'><strong>Extension:</strong> Add a nested object or nested XML element for contact or location data.</p>
-    </section><section class="instruction-section">
+      <p>A small used-car dataset with an XML schema, a matching XML instance, an equivalent JSON file, and a README explaining syntax, validation, and XML/JSON tradeoffs.</p>
+      <p class="student-task"><strong>Extension:</strong> Add a short CSS or XSLT note explaining how XML could be displayed or transformed.</p>
+    </section>
+
+    <section class="instruction-section">
       <h2>Checklist</h2>
-      <ul class='checklist'><li><input type='checkbox'> XML has one root element.</li><li><input type='checkbox'> XML tags are properly nested and case-consistent.</li><li><input type='checkbox'> JSON has double-quoted keys and no trailing commas.</li><li><input type='checkbox'> Both files contain the same records.</li><li><input type='checkbox'> README compares at least three differences and chooses an API format.</li></ul>
-    </section><section class="instruction-section">
+      <ul class="checklist">
+        <li><input type="checkbox"> XML has one root element.</li>
+        <li><input type="checkbox"> XML tags are properly nested and case-consistent.</li>
+        <li><input type="checkbox"> XML links to the XSD schema.</li>
+        <li><input type="checkbox"> XSD defines car structure and a year range.</li>
+        <li><input type="checkbox"> At least one description uses CDATA.</li>
+        <li><input type="checkbox"> JSON has double-quoted keys and no trailing commas.</li>
+        <li><input type="checkbox"> XML and JSON contain the same records.</li>
+        <li><input type="checkbox"> README defines XSD, namespace, CDATA, SAX, DOM, SOAP, and WSDL in beginner-friendly language.</li>
+      </ul>
+    </section>
+
+    <section class="instruction-section">
       <h2>In-Class Review</h2>
-      <p>We will validate representative files and discuss when XML remains useful.</p>
+      <p>The instructor will validate representative files and discuss when XML remains useful compared with JSON.</p>
     </section>
   </main>
 </body>

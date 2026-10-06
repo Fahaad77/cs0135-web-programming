@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:element name="cars">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="car" minOccurs="5" maxOccurs="8">
+          <xsd:complexType>
+            <xsd:sequence>
+              <xsd:element name="make" type="xsd:string"/>
+              <xsd:element name="model" type="xsd:string"/>
+              <xsd:element name="year">
+                <xsd:simpleType>
+                  <xsd:restriction base="xsd:integer">
+                    <xsd:minInclusive value="1900"/>
+                    <xsd:maxInclusive value="2025"/>
+                  </xsd:restriction>
+                </xsd:simpleType>
+              </xsd:element>
+              <xsd:element name="color" type="xsd:string"/>
+              <xsd:element name="price" type="xsd:decimal"/>
+              <xsd:element name="description" type="xsd:string"/>
+            </xsd:sequence>
+            <xsd:attribute name="id" type="xsd:string" use="required"/>
+          </xsd:complexType>
+        </xsd:element>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+</xsd:schema>

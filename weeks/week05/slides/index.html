@@ -11,97 +11,849 @@
   <a class="skip-link" href="#slides">Skip to slides</a>
   <main class="deck-shell" aria-label="Week 5 Slides">
     <div id="slides" class="slide-frame">
-<section class="slide slide--cover"><p class="kicker">Week 5 - CS 0135</p><h1>XML and JSON in Practice</h1><p class="lede">Represent the same small dataset in XML and JSON, then choose the format that fits the web task.</p></section>
 
-<section class="slide"><p class="kicker">Opening question</p><h2>How Should a Website Store a Catalog?</h2><div class="two-col"><div class="card accent"><h3>XML</h3><p>Custom tags, strict nesting, document-style data.</p></div><div class="card gold"><h3>JSON</h3><p>Objects and arrays, common for modern APIs.</p></div></div></section>
+      <section class="slide slide--cover">
+        <p class="kicker">Week 5 - CS 0135</p>
+        <h1>XML and JSON in Practice</h1>
+        <p class="lede">Read, validate, style, transform, and compare structured data formats for web work.</p>
+      </section>
 
-<section class="slide"><p class="kicker">Learning outcomes</p><h2>By the End You Can</h2><ul><li>Create well-formed XML with one root, proper nesting, quoted attributes, and closing tags.</li><li>Explain well-formed versus valid, schemas, and namespaces at an introductory level.</li><li>Write JSON objects and arrays using valid syntax.</li><li>Convert a small record between XML and JSON.</li></ul></section>
+      <section class="slide">
+        <p class="kicker">Agenda</p>
+        <h2>Introduction to XML</h2>
+        <ol class="agenda-list">
+          <li>Uses of XML</li>
+          <li>The syntax of XML</li>
+          <li>XML document structure</li>
+          <li>Namespaces</li>
+          <li>XML Schemas</li>
+          <li>Displaying raw XML documents</li>
+          <li>Displaying XML documents with CSS</li>
+          <li>XSLT style sheets</li>
+          <li>XML processors</li>
+          <li>Web services</li>
+          <li>XML vs JSON practice</li>
+          <li>Mini project</li>
+        </ol>
+      </section>
 
-<section class="slide"><p class="kicker">Roadmap</p><h2>Data Formats Today</h2><ol class="agenda-list"><li>XML purpose</li><li>Well-formed rules</li><li>Attributes, entities, namespaces</li><li>Schema concepts</li><li>JSON syntax</li><li>Conversion practice</li></ol></section>
+      <section class="slide">
+        <p class="kicker">Opening question</p>
+        <h2>How Should a Website Store a Catalog?</h2>
+        <div class="two-col">
+          <div class="card accent"><h3>XML</h3><p>Custom tag sets for structured documents and data interchange.</p></div>
+          <div class="card gold"><h3>JSON</h3><p>Objects and arrays for compact data used by modern web APIs.</p></div>
+        </div>
+      </section>
 
-<section class="slide slide--section"><p class="kicker">Part 1</p><h2>XML Describes Custom Data</h2><p class="lede">XML defines tag sets for data, documents, configuration, feeds, SVG, and enterprise systems.</p></section>
+      <section class="slide">
+        <p class="kicker">Learning outcomes</p>
+        <h2>By the End You Can</h2>
+        <ul>
+          <li>Explain where XML came from and why it exists.</li>
+          <li>Create well-formed XML with one root, proper nesting, quoted attributes, and closing tags.</li>
+          <li>Define XML terms before using them: namespace, schema, DTD, XSD, XSLT, SAX, DOM, SOAP, WSDL, and UDDI.</li>
+          <li>Read source examples that use CSS, XSLT, processors, and web-service vocabulary.</li>
+          <li>Write JSON objects and arrays and compare JSON with XML for web projects.</li>
+        </ul>
+      </section>
 
-<section class="slide"><p class="kicker">HTML vs XML</p><h2>Same Angle Brackets, Different Purpose</h2><div class="two-col"><div class="card"><h3>HTML</h3><p>Known elements such as <code>h1</code>, <code>p</code>, and <code>nav</code> describe web page structure.</p></div><div class="card accent"><h3>XML</h3><p>You define meaningful tags such as <code>course</code>, <code>title</code>, and <code>hours</code>.</p></div></div></section>
+      <section class="slide slide--section">
+        <p class="kicker">Part 1</p>
+        <h2>Meta-Markup and History</h2>
+        <p class="lede">XML is best understood as a way to define meaningful tag sets, not as one fixed markup vocabulary.</p>
+      </section>
 
-<section class="slide"><p class="kicker">Course catalog</p><h2>Small XML Dataset</h2><div class="code-card"><div class="code-label"><span>XML</span><span>catalog.xml</span></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
-&lt;courses&gt;
-  &lt;course id=&quot;CS0135&quot;&gt;
-    &lt;title&gt;Web Programming and Design&lt;/title&gt;
-    &lt;hours&gt;3&lt;/hours&gt;
-    &lt;active&gt;true&lt;/active&gt;
-  &lt;/course&gt;
-&lt;/courses&gt;</code></pre></div></section>
+      <section class="slide">
+        <p class="kicker">History</p>
+        <h2>SGML, HTML, XML</h2>
+        <div class="step-list">
+          <div class="step"><h3>SGML (1986)</h3><p>Meta-markup for defining markup languages.</p></div>
+          <div class="step"><h3>HTML (1990)</h3><p>SGML-based, focused on layout and presentation for web pages.</p></div>
+          <div class="step"><h3>XML 1.0 (1998)</h3><p>Simplified SGML to add semantics and portability.</p></div>
+          <div class="step"><h3>Key idea</h3><p>XML is NOT a markup language; it defines domain-specific tag sets.</p></div>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">Syntax labels</p><h2>XML Parts</h2><div class="visual-grid"><div class="card accent"><h3>Declaration</h3><p><code>&lt;?xml version="1.0"?&gt;</code></p></div><div class="card"><h3>Root</h3><p><code>&lt;courses&gt;</code></p></div><div class="card gold"><h3>Element</h3><p><code>&lt;title&gt;...&lt;/title&gt;</code></p></div><div class="card"><h3>Attribute</h3><p><code>id="CS0135"</code></p></div></div></section>
+      <section class="slide">
+        <p class="kicker">Why XML</p>
+        <h2>HTML's Limit and XML's Value</h2>
+        <div class="visual-grid">
+          <div class="card"><h3>HTML limitation</h3><p>HTML cannot encode data semantics by itself. A paragraph can hold a price, but <code>&lt;p&gt;</code> does not mean price.</p></div>
+          <div class="card accent"><h3>XML value</h3><p>XML enables domain-specific, semantically rich tag sets such as <code>&lt;price&gt;</code> or <code>&lt;make&gt;</code>.</p></div>
+          <div class="card gold"><h3>Processing</h3><p>Applications can query and process data, such as finding cars priced under <code>$20,000</code>.</p></div>
+          <div class="card"><h3>Interchange</h3><p>XML supports universal data interchange across platforms and tools.</p></div>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">Well-formed XML</p><h2>Rules the Parser Requires</h2><ul><li>Exactly one root element.</li><li>Opening and closing tags match.</li><li>Elements are properly nested.</li><li>Names are case-sensitive.</li><li>Attribute values are quoted.</li><li>Empty elements may use <code>&lt;tag /&gt;</code>.</li></ul></section>
+      <section class="slide">
+        <p class="kicker">Definitions first</p>
+        <h2>Vocabulary You Will See Today</h2>
+        <div class="visual-grid">
+          <div class="card accent"><h3>Schema</h3><p>A set of rules that describes what an XML document is allowed to contain.</p></div>
+          <div class="card gold"><h3>XSD</h3><p>XML Schema Definition: an XML-based schema language for elements, attributes, structure, and data types.</p></div>
+          <div class="card"><h3>DTD</h3><p>Document Type Definition: an older way to define allowed XML structure.</p></div>
+          <div class="card"><h3>Namespace</h3><p>A URI-based name system that prevents tag-name collisions when vocabularies are combined.</p></div>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">Common errors</p><h2>Find the XML Problems</h2><div class="code-card"><div class="code-label"><span>XML</span><span>broken</span></div><pre><code>&lt;courses&gt;
+      <section class="slide">
+        <p class="kicker">More definitions</p>
+        <h2>Tools and Processing Terms</h2>
+        <div class="visual-grid">
+          <div class="card"><h3>XSLT</h3><p>Extensible Stylesheet Language Transformations: rules that transform XML into another format such as HTML.</p></div>
+          <div class="card"><h3>XPath</h3><p>A path language used by XSLT to select XML nodes.</p></div>
+          <div class="card accent"><h3>SAX</h3><p>An event-driven XML processor that reads a document sequentially.</p></div>
+          <div class="card gold"><h3>DOM</h3><p>Document Object Model: a tree representation of a document in memory.</p></div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">XML ecosystems</p>
+        <h2>Representative XML Tag Sets</h2>
+        <div class="visual-grid three">
+          <div class="card accent"><h3>Data and science</h3><p>CDF means Common Data Format for scientific data. CML means Chemical Markup Language. GPX means GPS Exchange Format. MML means Medical Markup Language.</p></div>
+          <div class="card gold"><h3>Web and documents</h3><p>SVG means Scalable Vector Graphics. MathML means Mathematical Markup Language. XHTML is XML-style HTML. OOXML means Office Open XML.</p></div>
+          <div class="card"><h3>Services and transforms</h3><p>SOAP is XML messaging. WSDL describes services. XML Schema validates XML. XSL-FO formats XML output. XSLT transforms XML.</p></div>
+        </div>
+      </section>
+
+      <section class="slide slide--section">
+        <p class="kicker">Part 2</p>
+        <h2>XML Syntax and Structure</h2>
+        <p class="lede">A parser can read XML only when the syntax is well-formed.</p>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Well-formed XML</p>
+        <h2>Rules the Parser Requires</h2>
+        <ul>
+          <li>Exactly one root element.</li>
+          <li>Opening and closing tags match.</li>
+          <li>Elements are properly nested.</li>
+          <li>Names are case-sensitive.</li>
+          <li>Attribute values are quoted.</li>
+          <li>Empty elements may use <code>&lt;tag /&gt;</code>.</li>
+          <li>The XML declaration states the XML version and character encoding.</li>
+        </ul>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2>Well-Formed XML Example</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XML</span><span>ad example</span></div>
+          <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;ad&gt;
+  &lt;year&gt;1960&lt;/year&gt;
+  &lt;make&gt;Cessna&lt;/make&gt;
+  &lt;model&gt;Centurian&lt;/model&gt;
+  &lt;color&gt;Yellow with white trim&lt;/color&gt;
+  &lt;location&gt;
+    &lt;city&gt;Gulfport&lt;/city&gt;
+    &lt;state&gt;Mississippi&lt;/state&gt;
+  &lt;/location&gt;
+&lt;/ad&gt;</code></pre>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Elements or attributes?</p>
+        <h2>When to Use Which</h2>
+        <div class="two-col">
+          <div class="card gold"><h3>Attributes</h3><p>Use for identifiers, names, enumerated choices, or metadata without substructure.</p></div>
+          <div class="card accent"><h3>Elements</h3><p>Use for data with substructure, expandable content, or hierarchical parts.</p></div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Source examples</p>
+        <h2>Attributes and Nested Elements</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XML</span><span>modeling choices</span></div>
+          <pre><code>&lt;!-- Attribute --&gt;
+&lt;patient name="Maggie Dee Magpie"&gt;&lt;/patient&gt;
+
+&lt;!-- Nested element --&gt;
+&lt;patient&gt;
+  &lt;name&gt;Maggie Dee Magpie&lt;/name&gt;
+&lt;/patient&gt;
+
+&lt;!-- Nested with substructure --&gt;
+&lt;patient&gt;
+  &lt;name&gt;
+    &lt;first&gt;Maggie&lt;/first&gt;
+    &lt;middle&gt;Dee&lt;/middle&gt;
+    &lt;last&gt;Magpie&lt;/last&gt;
+  &lt;/name&gt;
+&lt;/patient&gt;</code></pre>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Text safety</p>
+        <h2>Entities and CDATA</h2>
+        <div class="visual-grid">
+          <div class="card accent"><h3>Entity</h3><p>An encoded form of a reserved character, such as <code>&amp;lt;</code> for <code>&lt;</code> and <code>&amp;gt;</code> for <code>&gt;</code>.</p></div>
+          <div class="card gold"><h3>CDATA</h3><p>A section that is not parsed as XML markup, so special characters are preserved as text.</p></div>
+          <div class="card"><h3>Binary content</h3><p>XML is text-only, so binary files are usually stored externally and referenced.</p></div>
+          <div class="card"><h3>Use case</h3><p>Use entities or CDATA when example code or symbols would otherwise look like XML tags.</p></div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2>CDATA Preserves Special Characters</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XML</span><span>CDATA</span></div>
+          <pre><code>&lt;![CDATA[The last word of the line is &gt;&gt;&gt; here &lt;&lt;&lt;]]&gt;</code></pre>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Debugging</p>
+        <h2>Find the XML Problems</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XML</span><span>broken</span></div>
+          <pre><code>&lt;courses&gt;
   &lt;course id=CS0135&gt;
     &lt;title&gt;Web Programming&lt;/name&gt;
     &lt;hours&gt;3&lt;/hours&gt;
   &lt;/course&gt;
-&lt;/catalog&gt;</code></pre></div><details class="callout"><summary>Reveal</summary><p>Attribute value needs quotes, <code>title</code> closes as <code>name</code>, and root closes as <code>catalog</code>.</p></details></section>
+&lt;/catalog&gt;</code></pre>
+        </div>
+        <details class="callout"><summary>Reveal</summary><p>Attribute value needs quotes, <code>title</code> closes as <code>name</code>, and root closes as <code>catalog</code>.</p></details>
+      </section>
 
-<section class="slide"><p class="kicker">Elements or attributes?</p><h2>Modeling Choice</h2><div class="two-col"><div class="card gold"><h3>Attribute</h3><p>Best for IDs, categories, or small metadata: <code>id="CS0135"</code>.</p></div><div class="card accent"><h3>Element</h3><p>Best for content that may grow or need structure: <code>&lt;title&gt;</code>.</p></div></div></section>
+      <section class="slide slide--section">
+        <p class="kicker">Part 3</p>
+        <h2>Namespaces</h2>
+        <p class="lede">Namespaces let multiple XML vocabularies use similar element names without collision.</p>
+      </section>
 
-<section class="slide"><p class="kicker">Entities and CDATA</p><h2>Reserved Characters</h2><div class="code-card"><div class="code-label"><span>XML</span><span>text safety</span></div><pre><code>&lt;note&gt;Use &amp;lt;strong&amp;gt; in HTML examples.&lt;/note&gt;
-&lt;example&gt;&lt;![CDATA[if (score &gt; 90) { pass(); }]]&gt;&lt;/example&gt;</code></pre></div><p class="callout">Entities encode reserved characters. CDATA preserves text that should not be parsed as XML markup.</p></section>
+      <section class="slide">
+        <p class="kicker">Namespace basics</p>
+        <h2>How Namespaces Work</h2>
+        <ul>
+          <li>Declare a namespace with <code>xmlns</code> and a URI.</li>
+          <li>A default namespace applies to unprefixed elements in its scope.</li>
+          <li>A prefix such as <code>bd:</code> or <code>cap:</code> keeps names short and avoids invalid characters.</li>
+          <li>Attributes are local to their elements unless a namespace prefix is used.</li>
+        </ul>
+      </section>
 
-<section class="slide"><p class="kicker">Namespaces</p><h2>Avoid Naming Collisions</h2><div class="code-card"><div class="code-label"><span>XML</span><span>prefixes</span></div><pre><code>&lt;catalog xmlns:web=&quot;https://example.edu/web&quot; xmlns:book=&quot;https://example.edu/books&quot;&gt;
-  &lt;web:title&gt;Portfolio Website&lt;/web:title&gt;
-  &lt;book:title&gt;HTML Reference&lt;/book:title&gt;
-&lt;/catalog&gt;</code></pre></div></section>
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2>Prefixed Namespace</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XML</span><span>birds namespace</span></div>
+          <pre><code>&lt;birds xmlns:bd="http://www.audubon.org/names/species"&gt;
+  &lt;bd:lark&gt;...&lt;/bd:lark&gt;
+&lt;/birds&gt;</code></pre>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">Well-formed vs valid</p><h2>Two Quality Levels</h2><div class="two-col"><div class="card accent"><h3>Well-formed</h3><p>Follows XML syntax rules.</p></div><div class="card gold"><h3>Valid</h3><p>Also follows a declared schema such as XSD.</p></div></div></section>
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2>Default and Prefixed Namespaces</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XML</span><span>states and capitals</span></div>
+          <pre><code>&lt;states xmlns="http://www.states-info.org/states"
+        xmlns:cap="http://www.states-info.org/state-capitals"&gt;
+  &lt;state&gt;
+    &lt;name&gt;South Dakota&lt;/name&gt;
+    &lt;population&gt;754844&lt;/population&gt;
+    &lt;capital&gt;
+      &lt;cap:name&gt;Pierre&lt;/cap:name&gt;
+      &lt;cap:population&gt;12429&lt;/cap:population&gt;
+    &lt;/capital&gt;
+  &lt;/state&gt;
+&lt;/states&gt;</code></pre>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">Schemas</p><h2>XSD in One Minute</h2><div class="callout"><p>An XML Schema Definition can state which elements are allowed, where they appear, and what data types they contain. DTDs are older historical context; XSD is the modern concept to recognize.</p></div></section>
+      <section class="slide slide--section">
+        <p class="kicker">Part 4</p>
+        <h2>XML Schemas</h2>
+        <p class="lede">A schema checks whether an XML document follows the expected vocabulary and structure.</p>
+      </section>
 
-<section class="slide"><p class="kicker">Tiny schema idea</p><h2>Simple XSD Shape</h2><div class="code-card"><div class="code-label"><span>XSD</span><span>conceptual</span></div><pre><code>&lt;xsd:element name=&quot;hours&quot; type=&quot;xsd:integer&quot; /&gt;
-&lt;xsd:element name=&quot;active&quot; type=&quot;xsd:boolean&quot; /&gt;</code></pre></div><p class="callout">You do not need to memorize long schema documents this week.</p></section>
+      <section class="slide">
+        <p class="kicker">Definitions</p>
+        <h2>Schemas, DTDs, and XSD</h2>
+        <div class="visual-grid">
+          <div class="card"><h3>Schema</h3><p>A rule document that describes allowed XML elements, attributes, structure, and data types.</p></div>
+          <div class="card"><h3>DTD</h3><p>An older schema approach. It can define structure, but it is less expressive for data types.</p></div>
+          <div class="card accent"><h3>XSD / XML Schema</h3><p>A modern XML-based schema language that can define strings, numbers, booleans, nested structures, and restrictions.</p></div>
+          <div class="card gold"><h3>Valid XML</h3><p>XML that is well-formed and also follows its declared schema.</p></div>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">Browser display</p><h2>Raw XML Is Developer-Facing</h2><div class="browser-preview"><div class="browser-bar"></div><div class="browser-body"><p>Browsers usually show XML as a collapsible tree or plain structured text because custom tags have no built-in visual meaning.</p></div></div></section>
+      <section class="slide">
+        <p class="kicker">Schema concepts</p>
+        <h2>Simple, Complex, Facets, Scope</h2>
+        <div class="visual-grid">
+          <div class="card accent"><h3>Simple type</h3><p>A value such as a string, number, date, or boolean.</p></div>
+          <div class="card gold"><h3>Complex type</h3><p>A structure that contains nested elements or attributes.</p></div>
+          <div class="card"><h3>Facet</h3><p>A restriction on a base type, such as maximum length or a number range.</p></div>
+          <div class="card"><h3>Global vs local</h3><p>Global declarations can be reused; local declarations are defined only inside one structure.</p></div>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">Styling and transforms</p><h2>CSS and XSLT Overview</h2><div class="two-col"><div class="card"><h3>CSS for XML</h3><p>Can display custom elements, but this is mostly a demonstration technique.</p></div><div class="card accent"><h3>XSLT</h3><p>Transforms XML into another format such as HTML using template rules.</p></div></div></section>
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2>Simple Type Restriction</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XSD</span><span>simple type</span></div>
+          <pre><code>&lt;xsd:simpleType name="firstName"&gt;
+  &lt;xsd:restriction base="xsd:string"&gt;
+    &lt;xsd:maxLength value="10"/&gt;
+  &lt;/xsd:restriction&gt;
+&lt;/xsd:simpleType&gt;</code></pre>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">Processors</p><h2>DOM Versus SAX</h2><div class="two-col"><div class="card gold"><h3>DOM</h3><p>Builds a tree in memory. Easier to navigate, heavier for huge files.</p></div><div class="card"><h3>SAX</h3><p>Reads as events. Efficient for large streams, harder for random access.</p></div></div></section>
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2>Complex Type with Sequence</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XSD</span><span>complex type</span></div>
+          <pre><code>&lt;xsd:complexType name="sports_car"&gt;
+  &lt;xsd:sequence&gt;
+    &lt;xsd:element name="make" type="xsd:string"/&gt;
+    &lt;xsd:element name="model" type="xsd:string"/&gt;
+    &lt;xsd:element name="engine" type="xsd:string"/&gt;
+    &lt;xsd:element name="year" type="xsd:decimal"/&gt;
+  &lt;/xsd:sequence&gt;
+&lt;/xsd:complexType&gt;</code></pre>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">Enterprise context</p><h2>SOAP and WSDL</h2><p class="callout">SOAP and WSDL are XML-based web service technologies still seen in enterprise systems. Modern beginner web APIs more commonly use JSON.</p></section>
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2><code>planes.xsd</code></h2>
+        <div class="code-card">
+          <div class="code-label"><span>XSD</span><span>schema document</span></div>
+          <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;xsd:schema
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  targetNamespace="http://cs.uccs.edu/planeSchema"
+  xmlns="http://cs.uccs.edu/planeSchema"
+  elementFormDefault="qualified"&gt;
+  &lt;xsd:element name="planes"&gt;
+    &lt;xsd:complexType&gt;
+      &lt;xsd:all&gt;
+        &lt;xsd:element name="make" type="xsd:string"
+          minOccurs="1" maxOccurs="unbounded"/&gt;
+      &lt;/xsd:all&gt;
+    &lt;/xsd:complexType&gt;
+  &lt;/xsd:element&gt;
+&lt;/xsd:schema&gt;</code></pre>
+        </div>
+      </section>
 
-<section class="slide slide--section"><p class="kicker">Part 2</p><h2>JSON Represents Data for Modern Web APIs</h2><p class="lede">JSON is compact, strict, and easy for JavaScript applications to read.</p></section>
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2><code>planes.xml</code> Instance</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XML</span><span>schema-linked instance</span></div>
+          <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;planes
+  xmlns="http://cs.uccs.edu/planeSchema"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://cs.uccs.edu/planeSchema planes.xsd"&gt;
+  &lt;make&gt;Cessna&lt;/make&gt;
+  &lt;make&gt;Piper&lt;/make&gt;
+  &lt;make&gt;Beechcraft&lt;/make&gt;
+&lt;/planes&gt;</code></pre>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">Same data</p><h2>Course Catalog as JSON</h2><div class="code-card"><div class="code-label"><span>JSON</span><span>catalog.json</span></div><pre><code>{
-  &quot;courses&quot;: [
+      <section class="slide">
+        <p class="kicker">Validation tool</p>
+        <h2>XML Schema Validation with <code>xsv</code></h2>
+        <div class="visual-grid three">
+          <div class="card accent"><h3><code>xsv</code></h3><p>A validator tool or service for checking XML Schema documents and XML instances.</p></div>
+          <div class="card"><h3>Schema validity</h3><p>Checks whether the XSD itself follows XML Schema rules.</p></div>
+          <div class="card gold"><h3>Document validity</h3><p>Checks whether the XML instance follows its schema and outputs an XML report.</p></div>
+        </div>
+      </section>
+
+      <section class="slide slide--section">
+        <p class="kicker">Part 5</p>
+        <h2>Displaying XML</h2>
+        <p class="lede">Raw XML is developer-facing unless a stylesheet or transform gives it presentation.</p>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Raw XML</p>
+        <h2>What Browsers Usually Show</h2>
+        <div class="browser-preview">
+          <div class="browser-bar"></div>
+          <div class="browser-body">
+            <p>Browsers do not know how to format custom XML elements by default.</p>
+            <p>Without a stylesheet, XML appears as a tree or listing. Some browsers support folding or eliding nodes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2>Raw <code>planes.xml</code> Listing</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XML</span><span>planes.xml</span></div>
+          <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!-- planes.xml - A document that lists ads for used airplanes --&gt;
+&lt;planes_for_sale&gt;
+  &lt;ad&gt;
+    &lt;year&gt;1977&lt;/year&gt;
+    &lt;make&gt;Cessna&lt;/make&gt;
+    &lt;model&gt;Skyhawk&lt;/model&gt;
+    &lt;color&gt;Light blue and white&lt;/color&gt;
+    &lt;description&gt;
+      New paint, nearly new interior, 685 hours SMOH, full IFR King avionics
+    &lt;/description&gt;
+    &lt;seller phone="555-222-3333"&gt;Skyway Aircraft&lt;/seller&gt;
+    &lt;location&gt;
+      &lt;city&gt;Rapid City&lt;/city&gt;
+      &lt;state&gt;South Dakota&lt;/state&gt;
+    &lt;/location&gt;
+  &lt;/ad&gt;
+  &lt;ad&gt;
+    &lt;year&gt;1965&lt;/year&gt;
+    &lt;make&gt;Piper&lt;/make&gt;
+    &lt;model&gt;Cherokee&lt;/model&gt;
+    &lt;color&gt;Gold&lt;/color&gt;
+    &lt;description&gt;
+      240 hours SMOH, dual NAVCOMs, DME, new Cleveland brakes, great shape
+    &lt;/description&gt;
+    &lt;seller phone="555-333-2222"&gt;John Seller&lt;/seller&gt;
+    &lt;location&gt;
+      &lt;city&gt;St. Joseph&lt;/city&gt;
+      &lt;state&gt;Missouri&lt;/state&gt;
+    &lt;/location&gt;
+  &lt;/ad&gt;
+&lt;/planes_for_sale&gt;</code></pre>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2>Elided View</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XML</span><span>collapsed first ad</span></div>
+          <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!-- planes.xml - A document that lists ads for used airplanes --&gt;
+&lt;planes_for_sale&gt;
+  &lt;ad&gt;
+  &lt;/ad&gt;
+  &lt;ad&gt;
+    &lt;year&gt;1965&lt;/year&gt;
+    &lt;make&gt;Piper&lt;/make&gt;
+    &lt;model&gt;Cherokee&lt;/model&gt;
+    &lt;color&gt;Gold&lt;/color&gt;
+    &lt;description&gt;
+      240 hours SMOH, dual NAVCOMs, DME, new Cleveland brakes, great shape
+    &lt;/description&gt;
+    &lt;seller phone="555-333-2222"&gt;John Seller&lt;/seller&gt;
+    &lt;location&gt;
+      &lt;city&gt;St. Joseph&lt;/city&gt;
+      &lt;state&gt;Missouri&lt;/state&gt;
+    &lt;/location&gt;
+  &lt;/ad&gt;
+&lt;/planes_for_sale&gt;</code></pre>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">CSS for XML</p>
+        <h2>Linking a Stylesheet</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XML</span><span>xml-stylesheet instruction</span></div>
+          <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;?xml-stylesheet type="text/css" href="planes.css"?&gt;
+&lt;planes_for_sale&gt; ... &lt;/planes_for_sale&gt;</code></pre>
+        </div>
+        <p class="callout">A processing instruction gives the browser extra instructions. Here it links CSS to XML.</p>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2><code>planes.css</code></h2>
+        <div class="code-card">
+          <div class="code-label"><span>CSS</span><span>style sheet for XML</span></div>
+          <pre><code>/* planes.css - a style sheet for planes.xml */
+ad { display: block; margin-top: 15px; color: blue; }
+year, make, model, color, description, seller, location, city, state {
+  display: block;
+  margin-left: 20px;
+  font-size: 14pt;
+  margin-bottom: 5px;
+}
+year, make, model {
+  color: red;
+  font-weight: bold;
+}
+seller {
+  color: green;
+  font-size: 14pt;
+  margin-left: 15px;
+}
+location {
+  margin-left: 40px;
+  color: purple;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Rendered result</p>
+        <h2>What CSS Changes</h2>
+        <div class="browser-preview">
+          <div class="browser-bar"></div>
+          <div class="browser-body">
+            <p><strong style="color:#b42318;">1977 Cessna Skyhawk</strong></p>
+            <p style="color:blue;">Light blue and white</p>
+            <p style="color:green;">Skyway Aircraft</p>
+            <p style="color:purple; margin-left:1.25rem;">Rapid City, South Dakota</p>
+          </div>
+        </div>
+        <p class="callout">CSS can display XML elements, but it does not change the data structure.</p>
+      </section>
+
+      <section class="slide slide--section">
+        <p class="kicker">Part 6</p>
+        <h2>XSLT Transforms XML</h2>
+        <p class="lede">XSLT is written in XML and uses templates plus XPath to produce another output format.</p>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">XSLT basics</p>
+        <h2>Concepts</h2>
+        <ul>
+          <li><strong>XSLT:</strong> a template-based language for transforming XML.</li>
+          <li><strong>XPath:</strong> selects nodes inside XML, such as <code>plane/year</code>.</li>
+          <li><code>xsl:value-of</code> selects node content.</li>
+          <li><code>xsl:apply-templates</code> asks matching templates to process child nodes.</li>
+          <li><code>xsl:for-each</code> loops through selected nodes.</li>
+        </ul>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2><code>xslplane.xml</code> Data</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XML</span><span>single plane</span></div>
+          <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;?xml-stylesheet type="text/xsl" href="xslplane1.xsl"?&gt;
+&lt;plane&gt;
+  &lt;year&gt;1977&lt;/year&gt;
+  &lt;make&gt;Cessna&lt;/make&gt;
+  &lt;model&gt;Skyhawk&lt;/model&gt;
+  &lt;color&gt;Light blue and white&lt;/color&gt;
+&lt;/plane&gt;</code></pre>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2><code>xslplane1.xsl</code> Child Templates</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XSLT</span><span>templates</span></div>
+          <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;xsl:stylesheet version="1.0"
+  xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns="http://www.w3.org/1999/xhtml"&gt;
+  &lt;xsl:template match="plane"&gt;
+    &lt;html&gt;&lt;body&gt;
+      &lt;h2&gt;Airplane Description&lt;/h2&gt;
+      &lt;xsl:apply-templates/&gt;
+    &lt;/body&gt;&lt;/html&gt;
+  &lt;/xsl:template&gt;
+  &lt;xsl:template match="year"&gt;
+    &lt;span style="font-style: italic;"&gt;Year: &lt;/span&gt;
+    &lt;xsl:value-of select="."/&gt;&lt;br/&gt;
+  &lt;/xsl:template&gt;
+  &lt;!-- make/model/color templates analogous --&gt;
+&lt;/xsl:stylesheet&gt;</code></pre>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Transform result</p>
+        <h2>Result of Single-Plane XSLT</h2>
+        <div class="browser-preview">
+          <div class="browser-bar"></div>
+          <div class="browser-body">
+            <h3>Airplane Description</h3>
+            <p><em>Year:</em> 1977</p>
+            <p><em>Make:</em> Cessna</p>
+            <p><em>Model:</em> Skyhawk</p>
+            <p><em>Color:</em> Light blue and white</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2><code>xslplanes.xml</code> Multiple Items</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XML</span><span>collection</span></div>
+          <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;?xml-stylesheet type="text/xsl" href="xslplanes.xsl"?&gt;
+&lt;planes&gt;
+  &lt;plane&gt;&lt;year&gt;1977&lt;/year&gt;&lt;make&gt;Cessna&lt;/make&gt;&lt;model&gt;Skyhawk&lt;/model&gt;&lt;color&gt;Light blue and white&lt;/color&gt;&lt;/plane&gt;
+  &lt;plane&gt;&lt;year&gt;1975&lt;/year&gt;&lt;make&gt;Piper&lt;/make&gt;&lt;model&gt;Apache&lt;/model&gt;&lt;color&gt;White&lt;/color&gt;&lt;/plane&gt;
+  &lt;plane&gt;&lt;year&gt;1960&lt;/year&gt;&lt;make&gt;Cessna&lt;/make&gt;&lt;model&gt;Centurian&lt;/model&gt;&lt;color&gt;Yellow and white&lt;/color&gt;&lt;/plane&gt;
+  &lt;plane&gt;&lt;year&gt;1956&lt;/year&gt;&lt;make&gt;Piper&lt;/make&gt;&lt;model&gt;Tripacer&lt;/model&gt;&lt;color&gt;Blue&lt;/color&gt;&lt;/plane&gt;
+&lt;/planes&gt;</code></pre>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Source example</p>
+        <h2><code>xslplanes.xsl</code> Sorting</h2>
+        <div class="code-card">
+          <div class="code-label"><span>XSLT</span><span>for-each + sort</span></div>
+          <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;xsl:stylesheet version="1.0"
+  xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns="http://www.w3.org/1999/xhtml"&gt;
+  &lt;xsl:template match="planes"&gt;
+    &lt;h2&gt;Airplane Descriptions&lt;/h2&gt;
+    &lt;xsl:for-each select="plane"&gt;
+      &lt;xsl:sort select="year" data-type="number"/&gt; &lt;!-- ascending --&gt;
+      &lt;span style="font-style: italic;"&gt;Year: &lt;/span&gt;&lt;xsl:value-of select="year"/&gt;&lt;br/&gt;
+      &lt;span style="font-style: italic;"&gt;Make: &lt;/span&gt;&lt;xsl:value-of select="make"/&gt;&lt;br/&gt;
+      &lt;span style="font-style: italic;"&gt;Model: &lt;/span&gt;&lt;xsl:value-of select="model"/&gt;&lt;br/&gt;
+      &lt;span style="font-style: italic;"&gt;Color: &lt;/span&gt;&lt;xsl:value-of select="color"/&gt;&lt;br/&gt;&lt;br/&gt;
+    &lt;/xsl:for-each&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</code></pre>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Collection result</p>
+        <h2>Result of Collection Transform</h2>
+        <div class="browser-preview">
+          <div class="browser-bar"></div>
+          <div class="browser-body">
+            <h3>Airplane Descriptions</h3>
+            <p>1956 Piper Tripacer - Blue</p>
+            <p>1960 Cessna Centurian - Yellow and white</p>
+            <p>1975 Piper Apache - White</p>
+            <p>1977 Cessna Skyhawk - Light blue and white</p>
+          </div>
+        </div>
+        <p class="callout">The XSLT sorts by year before outputting the result.</p>
+      </section>
+
+      <section class="slide slide--section">
+        <p class="kicker">Part 7</p>
+        <h2>XML Processors and Web Services</h2>
+        <p class="lede">Large systems need clear ways to read, transform, and exchange XML.</p>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Processors</p>
+        <h2>SAX and DOM</h2>
+        <div class="two-col">
+          <div class="card accent"><h3>SAX</h3><p>Event-driven. It scans sequentially and raises events for start tags, end tags, attributes, and text. Low memory and fast for large documents, but harder for random access.</p></div>
+          <div class="card gold"><h3>DOM</h3><p>Tree-based. It builds an in-memory Document Object Model. Easier for random access, reordering, and repeated passes, but heavier for huge files.</p></div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Web services</p>
+        <h2>XML-Based Service Vocabulary</h2>
+        <div class="visual-grid">
+          <div class="card accent"><h3>SOAP</h3><p>Simple Object Access Protocol: XML message envelopes for requests and responses over HTTP.</p></div>
+          <div class="card gold"><h3>WSDL</h3><p>Web Services Description Language: XML that describes service interfaces and message formats.</p></div>
+          <div class="card"><h3>UDDI</h3><p>Universal Description, Discovery, and Integration: a registry concept for publishing and discovering services.</p></div>
+          <div class="card"><h3>Generated proxy</h3><p>Client code generated from a service description so applications can call remote services more easily.</p></div>
+        </div>
+      </section>
+
+      <section class="slide slide--section">
+        <p class="kicker">Part 8</p>
+        <h2>JSON for Modern Web APIs</h2>
+        <p class="lede">JSON is compact, strict, and easy for JavaScript applications to read.</p>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Same data</p>
+        <h2>Course Catalog as JSON</h2>
+        <div class="code-card">
+          <div class="code-label"><span>JSON</span><span>catalog.json</span></div>
+          <pre><code>{
+  "courses": [
     {
-      &quot;id&quot;: &quot;CS0135&quot;,
-      &quot;title&quot;: &quot;Web Programming and Design&quot;,
-      &quot;hours&quot;: 3,
-      &quot;active&quot;: true
+      "id": "CS0135",
+      "title": "Web Programming and Design",
+      "hours": 3,
+      "active": true
     }
   ]
-}</code></pre></div></section>
+}</code></pre>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">JSON parts</p><h2>Objects, Arrays, Values</h2><div class="visual-grid"><div class="card accent"><h3>Object</h3><p><code>{ "key": value }</code></p></div><div class="card gold"><h3>Array</h3><p><code>[ item, item ]</code></p></div><div class="card"><h3>String</h3><p><code>"text"</code></p></div><div class="card"><h3>Other values</h3><p>Numbers, booleans, <code>null</code>.</p></div></div></section>
+      <section class="slide">
+        <p class="kicker">JSON parts</p>
+        <h2>Objects, Arrays, Values</h2>
+        <div class="visual-grid">
+          <div class="card accent"><h3>Object</h3><p>A group of key-value pairs: <code>{ "key": value }</code>.</p></div>
+          <div class="card gold"><h3>Array</h3><p>An ordered list: <code>[ item, item ]</code>.</p></div>
+          <div class="card"><h3>String</h3><p>Text inside double quotes: <code>"text"</code>.</p></div>
+          <div class="card"><h3>Other values</h3><p>Numbers, booleans, and <code>null</code>.</p></div>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">Valid JSON</p><h2>Strict Syntax Rules</h2><ul><li>Keys must use double quotes.</li><li>String values must use double quotes.</li><li>No comments in standard JSON.</li><li>No trailing commas.</li><li>Objects and arrays must close correctly.</li></ul></section>
+      <section class="slide">
+        <p class="kicker">Valid JSON</p>
+        <h2>Strict Syntax Rules</h2>
+        <ul>
+          <li>Keys must use double quotes.</li>
+          <li>String values must use double quotes.</li>
+          <li>No comments in standard JSON.</li>
+          <li>No trailing commas.</li>
+          <li>Objects and arrays must close correctly.</li>
+        </ul>
+      </section>
 
-<section class="slide"><p class="kicker">Common JSON errors</p><h2>Fix This Object</h2><div class="code-card"><div class="code-label"><span>JSON</span><span>broken</span></div><pre><code>{
-  id: &quot;CS0135&quot;,
-  &quot;title&quot;: &quot;Web Programming&quot;,
-  &quot;hours&quot;: 3,
-}</code></pre></div><details class="callout"><summary>Reveal</summary><p>Quote <code>id</code> and remove the trailing comma after <code>3</code>.</p></details></section>
+      <section class="slide">
+        <p class="kicker">Common JSON errors</p>
+        <h2>Fix This Object</h2>
+        <div class="code-card">
+          <div class="code-label"><span>JSON</span><span>broken</span></div>
+          <pre><code>{
+  id: "CS0135",
+  "title": "Web Programming",
+  "hours": 3,
+}</code></pre>
+        </div>
+        <details class="callout"><summary>Reveal</summary><p>Quote <code>id</code> and remove the trailing comma after <code>3</code>.</p></details>
+      </section>
 
-<section class="slide"><p class="kicker">JSON vs JavaScript object</p><h2>They Look Similar, Not Identical</h2><div class="two-col"><div class="card accent"><h3>JSON</h3><p>Data text format. Double-quoted keys and strings.</p></div><div class="card"><h3>Object literal</h3><p>JavaScript syntax. Can allow unquoted keys and expressions.</p></div></div></section>
+      <section class="slide">
+        <p class="kicker">JSON vs JavaScript</p>
+        <h2>They Look Similar, Not Identical</h2>
+        <div class="two-col">
+          <div class="card accent"><h3>JSON</h3><p>A data text format. It requires double-quoted keys and strings.</p></div>
+          <div class="card"><h3>Object literal</h3><p>JavaScript syntax. It can allow unquoted keys and expressions.</p></div>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">Side by side</p><h2>XML Versus JSON</h2><div class="two-col"><div class="card"><h3>XML</h3><p>Verbose, supports attributes, namespaces, document workflows, and schemas.</p></div><div class="card gold"><h3>JSON</h3><p>Compact, maps naturally to JavaScript, common for APIs and AJAX.</p></div></div></section>
+      <section class="slide">
+        <p class="kicker">Side by side</p>
+        <h2>XML Versus JSON</h2>
+        <div class="two-col">
+          <div class="card"><h3>XML</h3><p>Verbose, supports attributes, namespaces, schemas, document workflows, CSS styling, XSLT transforms, and enterprise service ecosystems.</p></div>
+          <div class="card gold"><h3>JSON</h3><p>Compact, maps naturally to JavaScript, common for APIs, AJAX, configuration, and project data files.</p></div>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">Conversion exercise</p><h2>One Product, Two Formats</h2><div class="turn-card"><p>Convert a product with <code>id</code>, <code>name</code>, <code>price</code>, and <code>available</code> from XML into JSON.</p></div></section>
+      <section class="slide">
+        <p class="kicker">Conversion exercise</p>
+        <h2>One Product, Two Formats</h2>
+        <div class="turn-card">
+          <p>Convert a product with <code>id</code>, <code>name</code>, <code>price</code>, and <code>available</code> from XML into JSON.</p>
+        </div>
+      </section>
 
-<section class="slide"><p class="kicker">Guided practice</p><h2>Validate Before You Trust</h2><ol class="step-list"><li class="step">Open XML in browser/editor</li><li class="step">Check one root</li><li class="step">Validate JSON syntax</li><li class="step">Compare field names</li></ol></section>
+      <section class="slide">
+        <p class="kicker">Guided practice</p>
+        <h2>Validate Before You Trust</h2>
+        <ol class="step-list">
+          <li class="step">Check XML has one root and proper nesting.</li>
+          <li class="step">Check attributes are quoted and names are case-consistent.</li>
+          <li class="step">Validate JSON syntax with double quotes and no trailing commas.</li>
+          <li class="step">Compare field names and values across both files.</li>
+        </ol>
+      </section>
 
-<section class="slide"><p class="kicker">Project connection</p><h2>Week 5 Milestone</h2><ul><li>Create a project data file named <code>data.json</code>.</li><li>Include at least five objects.</li><li>Use realistic fields for services, products, courses, team members, or portfolio projects.</li><li>Keep it ready for later JavaScript/AJAX use.</li></ul></section>
+      <section class="slide slide--section">
+        <p class="kicker">Part 9</p>
+        <h2>Review and Mini Project</h2>
+        <p class="lede">Use the source concepts to build a small XML application and a JSON comparison file.</p>
+      </section>
 
-<section class="slide"><p class="kicker">Recap</p><h2>Choose the Format for the Job</h2><div class="visual-grid three"><div class="card accent"><h3>XML</h3><p>Strict custom markup and document ecosystems.</p></div><div class="card gold"><h3>JSON</h3><p>Modern API data and JavaScript-friendly structures.</p></div><div class="card"><h3>Skill</h3><p>Read, validate, compare, and convert.</p></div></div><p class="callout">Exit question: when would JSON be a better fit than XML for your project?</p></section>
+      <section class="slide">
+        <p class="kicker">Summary</p>
+        <h2>Core XML Ideas</h2>
+        <ul>
+          <li>XML was introduced as a simplified form of SGML to add semantics and portability.</li>
+          <li>XML documents must follow strict syntax rules to be well-formed.</li>
+          <li>Schemas such as XSD provide strong validation compared to DTDs.</li>
+          <li>Namespaces avoid naming conflicts when combining vocabularies.</li>
+          <li>XML can be styled using CSS or transformed using XSLT.</li>
+          <li>XML processors include SAX and DOM.</li>
+          <li>XML is used in web services such as SOAP, WSDL, and UDDI.</li>
+        </ul>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Review questions</p>
+        <h2>Check Your Understanding</h2>
+        <ol class="small">
+          <li>What are the main differences between SGML, HTML, and XML?</li>
+          <li>Why is XML more powerful than HTML for data representation?</li>
+          <li>What makes an XML document well-formed?</li>
+          <li>What are the advantages of XSD over DTD?</li>
+          <li>How do namespaces prevent naming conflicts?</li>
+          <li>How does CDATA differ from entities?</li>
+        </ol>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Review questions</p>
+        <h2>Processing and Services</h2>
+        <ol class="small">
+          <li>Compare SAX and DOM. When would you use each?</li>
+          <li>What is the purpose of XSLT, and how does it transform XML data?</li>
+          <li>How are SOAP and WSDL connected to XML-based web services?</li>
+          <li>In the mini project, what steps are required to validate an XML file against an XSD?</li>
+          <li>When would JSON be a better fit than XML for your course project?</li>
+        </ol>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Mini project</p>
+        <h2>Used-Car Catalog</h2>
+        <div class="turn-card">
+          <ol>
+            <li>Define an XSD schema: each <code>car</code> has <code>make</code>, <code>model</code>, <code>year</code> from 1900-2025, <code>color</code>, and decimal <code>price</code>.</li>
+            <li>Create an XML instance with 5-8 cars using varied prices and colors.</li>
+            <li>Use namespaces if you embed an HTML table with the XHTML namespace.</li>
+            <li>Include CDATA for one multiline description.</li>
+            <li>Validate the XML against the XSD using a validator such as <code>xsv</code>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Deliverables</p>
+        <h2>Week 5 Milestone</h2>
+        <ul>
+          <li>XSD schema file.</li>
+          <li>XML instance file.</li>
+          <li>Screenshot or note showing successful validation.</li>
+          <li>Equivalent JSON data file for later JavaScript/AJAX use.</li>
+          <li>Short README comparing XML and JSON for your project.</li>
+        </ul>
+      </section>
+
+      <section class="slide">
+        <p class="kicker">Recap</p>
+        <h2>Choose the Format for the Job</h2>
+        <div class="visual-grid three">
+          <div class="card accent"><h3>XML</h3><p>Best when custom markup, schemas, namespaces, transforms, or document workflows matter.</p></div>
+          <div class="card gold"><h3>JSON</h3><p>Best default for compact API data and JavaScript-friendly project records.</p></div>
+          <div class="card"><h3>Skill</h3><p>Read, validate, compare, convert, and explain your modeling choices.</p></div>
+        </div>
+        <p class="callout">Exit question: when would JSON be a better fit than XML for your project?</p>
+      </section>
 
     </div>
     <div class="controls" aria-label="Slide controls">

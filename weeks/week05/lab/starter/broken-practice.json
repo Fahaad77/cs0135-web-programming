@@ -1,4 +1,5 @@
 {
-  id: "item-1",
-  "name": "Broken Item",
+  id: "car-1",
+  "make": "Example Make",
+  "year": 2020,
 }

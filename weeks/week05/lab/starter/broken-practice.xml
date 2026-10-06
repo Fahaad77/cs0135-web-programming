@@ -1,5 +1,6 @@
-<catalog>
-  <item id=item-1>
-    <name>Broken Item</title>
-  </item>
-</items>
+<cars>
+  <car id=car-1>
+    <make>Example Make</model>
+    <year>2028</year>
+  <car>
+</catalog>
