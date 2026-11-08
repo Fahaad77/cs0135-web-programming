@@ -5,41 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CS 0135 Web Programming and Design</title>
   <link rel="stylesheet" href="assets/css/site.css">
-  <script src="assets/js/site.js?v=2026-09-28-week03-05" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to course content</a>
   <header class="site-header">
     <div class="topbar">
       <div class="brand">CS 0135</div>
+      <nav aria-label="Course sections">
+        <ul class="nav-list">
+          <li><a href="#curriculum">Schedule</a></li>
+          <li><a href="#weeks">Materials</a></li>
+          <li><a href="#outcomes">Outcomes</a></li>
+          <li><a href="#project">Project</a></li>
+        </ul>
+      </nav>
     </div>
     <div class="hero">
-      <div>
-        <p class="eyebrow"><span data-course-code>CS 0135</span> - <span data-semester>Fall 2026</span></p>
-        <h1 data-course-title>Web Programming and Design</h1>
+      <div class="hero-copy-block">
+        <p class="eyebrow">CS 0135 - Fall 2026</p>
+        <h1>Web Programming<br>and Design</h1>
         <p class="hero-copy">A beginner-friendly, practice-first course for first-semester students learning how the web works and how to build accessible, responsive websites with HTML, CSS, JavaScript, and introductory server-side technologies.</p>
         <div class="hero-meta" aria-label="Course facts">
-          <div><span>Instructor</span><strong data-instructor>Dr. Fahad Alzahrani</strong></div>
-          <div><span>Sections</span><strong data-sections>120 and 121</strong></div>
-          <div><span>Contact hours</span><strong data-contact>42 contact hours</strong></div>
-          <div><span>Teaching environment</span><strong data-environment>VS Code, browser, Live Server</strong></div>
+          <div><span>Instructor</span><strong>Dr. Fahad Alzahrani</strong></div>
+          <div><span>Sections</span><strong>120 and 121</strong></div>
+          <div><span>Contact hours</span><strong>42 contact hours</strong></div>
+          <div><span>Teaching environment</span><strong>VS Code, browser, Live Server</strong></div>
         </div>
         <div class="button-row">
           <a class="button primary" href="weeks/week01/slides/index.html">Open Week 1 Slides</a>
           <a class="button" href="weeks/week02/slides/index.html">Open Week 2 Slides</a>
-          <a class="button" href="weeks/week03/slides/index.html">Open Week 3 Slides</a>
+          <a class="button" href="#curriculum">View Schedule</a>
           <a class="button" href="project/brief.html">Course Project</a>
         </div>
       </div>
-      <aside class="progress-panel" aria-labelledby="progress-title">
-        <h2 id="progress-title">Semester Progress</h2>
-        <p data-progress-text>Loading weekly modules</p>
-        <div class="progress-meter" aria-hidden="true"><span data-progress-bar></span></div>
-        <div class="progress-scroll" tabindex="0" aria-label="All 14 weekly modules">
-          <ol class="week-mini-list" data-week-mini-list></ol>
+      <div class="hero-visual" role="img" aria-label="Decorative code editor and browser preview showing HTML structure, CSS presentation, and JavaScript interaction">
+        <div class="editor-window">
+          <div class="window-bar"><span class="window-dot red"></span><span class="window-dot yellow"></span><span class="window-dot green"></span><span class="window-title">web-project</span></div>
+          <div class="editor-tabs"><span class="active">index.html</span><span>styles.css</span><span>script.js</span></div>
+          <div class="code-lines" aria-hidden="true">
+            <div><i>01</i><span class="tag">&lt;main</span> <span class="attr">class</span>=<span class="str">"course"</span><span class="tag">&gt;</span></div>
+            <div><i>02</i>&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span><span class="plain">Build for the Web</span><span class="tag">&lt;/h1&gt;</span></div>
+            <div><i>03</i>&nbsp;&nbsp;<span class="tag">&lt;p&gt;</span><span class="plain">Learn. Code. Create.</span><span class="tag">&lt;/p&gt;</span></div>
+            <div><i>04</i>&nbsp;&nbsp;<span class="tag">&lt;button&gt;</span><span class="plain">Start building</span><span class="tag">&lt;/button&gt;</span></div>
+            <div><i>05</i><span class="tag">&lt;/main&gt;</span></div>
+          </div>
+          <div class="pipeline-labels"><span><b>HTML</b> structure</span><span><b>CSS</b> presentation</span><span><b>JS</b> interaction</span></div>
         </div>
-        <p id="load-error" data-load-error hidden></p>
-      </aside>
+        <div class="browser-window">
+          <div class="browser-bar"><span class="browser-dot"></span><span class="browser-address">localhost:5500</span></div>
+          <div class="browser-content">
+            <span class="preview-label">BROWSER PREVIEW</span>
+            <h2>Build for the Web</h2>
+            <p>Learn. Code. Create.</p>
+            <button type="button">Start building</button>
+            <span class="preview-cursor" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -52,6 +74,7 @@
         </div>
         <div class="table-wrap">
           <table>
+            <caption class="visually-hidden">CS 0135 weekly semester schedule</caption>
             <thead>
               <tr>
                 <th class="col-week">Week</th>
@@ -64,10 +87,177 @@
                 <th class="col-project">Project</th>
               </tr>
             </thead>
-            <tbody data-curriculum></tbody>
+            <tbody>
+              <tr class="summary-row">
+                <td data-label="Week"><strong>1</strong></td>
+                <td data-label="Session"><strong>Introduction to the Web and Development Setup</strong><br><span class="status">READY</span></td>
+                <td data-label="What Students Learn">Internet vs Web, client/server, HTTP, URLs, browsers, tools, first website.</td>
+                <td data-label="Duration">3 contact hours</td>
+                <td data-label="Slides"><a class="material-link" href="weeks/week01/slides/index.html">Open</a></td>
+                <td data-label="Activity"><a class="material-link" href="weeks/week01/activity/index.html">Open</a></td>
+                <td data-label="Lab"><a class="material-link" href="weeks/week01/lab/index.html">Open</a></td>
+                <td data-label="Project">Project launch: choose topic and create folder</td>
+              </tr>
+              <tr class="detail-row"><td colspan="8"><details><summary>More details for Week 1</summary><dl class="week-details"><div><dt>Module</dt><dd>Web foundations</dd></div><div><dt>Builds on</dt><dd>No prerequisites</dd></div><div><dt>Resources</dt><dd>VS Code, browser, Live Server, DevTools</dd></div><div><dt>CLO alignment</dt><dd>CLO 1.1, CLO 1.2, CLO 2.2</dd></div><div><dt>Assessment connection</dt><dd>Lab evaluations (15%)</dd></div><div><dt>Project milestone</dt><dd>Project launch: choose topic and create folder</dd></div></dl></details></td></tr>
+
+              <tr class="summary-row">
+                <td data-label="Week"><strong>2</strong></td>
+                <td data-label="Session"><strong>HTML Foundations</strong><br><span class="status">READY</span></td>
+                <td data-label="What Students Learn">Document structure, text, links, images, semantics, tables, forms, validation.</td>
+                <td data-label="Duration">3 contact hours</td>
+                <td data-label="Slides"><a class="material-link" href="weeks/week02/slides/index.html">Open</a></td>
+                <td data-label="Activity"><a class="material-link" href="weeks/week02/activity/index.html">Open</a></td>
+                <td data-label="Lab"><a class="material-link" href="weeks/week02/lab/index.html">Open</a></td>
+                <td data-label="Project">Profile-page prototype</td>
+              </tr>
+              <tr class="detail-row"><td colspan="8"><details><summary>More details for Week 2</summary><dl class="week-details"><div><dt>Module</dt><dd>HTML and brief XHTML context</dd></div><div><dt>Builds on</dt><dd>Week 1 first website</dd></div><div><dt>Resources</dt><dd>MDN HTML, Nu HTML Checker</dd></div><div><dt>CLO alignment</dt><dd>CLO 1.1, CLO 1.2, CLO 2.2</dd></div><div><dt>Assessment connection</dt><dd>Lab evaluations (15%)</dd></div><div><dt>Project milestone</dt><dd>Profile-page prototype</dd></div></dl></details></td></tr>
+
+              <tr class="summary-row">
+                <td data-label="Week"><strong>3</strong></td>
+                <td data-label="Session"><strong>CSS Fundamentals</strong><br><span class="status">READY</span></td>
+                <td data-label="What Students Learn">Selectors, cascade, inheritance, color, typography, spacing, and external CSS.</td>
+                <td data-label="Duration">3 contact hours</td>
+                <td data-label="Slides"><a class="material-link" href="weeks/week03/slides/index.html">Open</a></td>
+                <td data-label="Activity"><a class="material-link" href="weeks/week03/activity/index.html">Open</a></td>
+                <td data-label="Lab"><a class="material-link" href="weeks/week03/lab/index.html">Open</a></td>
+                <td data-label="Project">Project style guide draft</td>
+              </tr>
+              <tr class="detail-row"><td colspan="8"><details><summary>More details for Week 3</summary><dl class="week-details"><div><dt>Module</dt><dd>Cascading Style Sheets</dd></div><div><dt>Builds on</dt><dd>Semantic HTML pages</dd></div><div><dt>Resources</dt><dd>Department CSS Part 1 deck, CS361 responsive examples, W3Schools CSS practice</dd></div><div><dt>CLO alignment</dt><dd>CLO 1.2, CLO 2.1, CLO 2.3</dd></div><div><dt>Assessment connection</dt><dd>Lab evaluations (15%)</dd></div><div><dt>Project milestone</dt><dd>Project style guide draft</dd></div></dl></details></td></tr>
+
+              <tr class="summary-row">
+                <td data-label="Week"><strong>4</strong></td>
+                <td data-label="Session"><strong>HTML and CSS Integration</strong><br><span class="status">READY</span></td>
+                <td data-label="What Students Learn">Box model, flexbox, responsive layout, navigation, media queries.</td>
+                <td data-label="Duration">3 contact hours</td>
+                <td data-label="Slides"><a class="material-link" href="weeks/week04/slides/index.html">Open</a></td>
+                <td data-label="Activity"><a class="material-link" href="weeks/week04/activity/index.html">Open</a></td>
+                <td data-label="Lab"><a class="material-link" href="weeks/week04/lab/index.html">Open</a></td>
+                <td data-label="Project">Quiz 1 and responsive homepage</td>
+              </tr>
+              <tr class="detail-row"><td colspan="8"><details><summary>More details for Week 4</summary><dl class="week-details"><div><dt>Module</dt><dd>Layout and responsive design</dd></div><div><dt>Builds on</dt><dd>CSS fundamentals</dd></div><div><dt>Resources</dt><dd>Department CSS Part 2 deck, CS361 responsive design, W3Schools CSS practice</dd></div><div><dt>CLO alignment</dt><dd>CLO 1.2, CLO 2.1, CLO 2.3</dd></div><div><dt>Assessment connection</dt><dd>Quizzes (10%); lab evaluations (15%)</dd></div><div><dt>Project milestone</dt><dd>Quiz 1 and responsive homepage</dd></div></dl></details></td></tr>
+
+              <tr class="summary-row">
+                <td data-label="Week"><strong>5</strong></td>
+                <td data-label="Session"><strong>XML and JSON in Practice</strong><br><span class="status">READY</span></td>
+                <td data-label="What Students Learn">XML history, well-formed XML, namespaces, XSD schemas, CSS/XSLT display, XML processors, web services, XML vs JSON.</td>
+                <td data-label="Duration">3 contact hours</td>
+                <td data-label="Slides"><a class="material-link" href="weeks/week05/slides/index.html">Open</a></td>
+                <td data-label="Activity"><a class="material-link" href="weeks/week05/activity/index.html">Open</a></td>
+                <td data-label="Lab"><a class="material-link" href="weeks/week05/lab/index.html">Open</a></td>
+                <td data-label="Project">Project JSON data file checkpoint</td>
+              </tr>
+              <tr class="detail-row"><td colspan="8"><details><summary>More details for Week 5</summary><dl class="week-details"><div><dt>Module</dt><dd>Structured data</dd></div><div><dt>Builds on</dt><dd>HTML tree thinking</dd></div><div><dt>Resources</dt><dd>XML deck, CS361 XML/JSON, W3Schools HTML/CSS practice context</dd></div><div><dt>CLO alignment</dt><dd>CLO 1.2, CLO 2.1, CLO 2.3</dd></div><div><dt>Assessment connection</dt><dd>Lab/class assignments (15%); lab evaluations (15%)</dd></div><div><dt>Project milestone</dt><dd>Project JSON data file checkpoint</dd></div></dl></details></td></tr>
+
+              <tr class="summary-row">
+                <td data-label="Week"><strong>6</strong></td>
+                <td data-label="Session"><strong>Modern Web Multimedia and Animation</strong><br><span class="status">READY</span></td>
+                <td data-label="What Students Learn">What Flash was, why it ended, HTML media, SVG, CSS animation, Canvas demo.</td>
+                <td data-label="Duration">3 contact hours</td>
+                <td data-label="Slides"><a class="material-link" href="weeks/week06/slides/index.html">Open</a></td>
+                <td data-label="Activity"><a class="material-link" href="weeks/week06/activity/index.html">Open</a></td>
+                <td data-label="Lab"><a class="material-link" href="weeks/week06/lab/index.html">Open</a></td>
+                <td data-label="Project">Project media plan</td>
+              </tr>
+              <tr class="detail-row"><td colspan="8"><details><summary>More details for Week 6</summary><dl class="week-details"><div><dt>Module</dt><dd>Flash replacement</dd></div><div><dt>Builds on</dt><dd>HTML and CSS</dd></div><div><dt>Resources</dt><dd>Chapter 3.2 Flash deck, CS361 Flash history, MDN media/SVG/Canvas</dd></div><div><dt>CLO alignment</dt><dd>CLO 1.2, CLO 2.1, CLO 2.3</dd></div><div><dt>Assessment connection</dt><dd>Lab evaluations (15%)</dd></div><div><dt>Project milestone</dt><dd>Project media plan</dd></div></dl></details></td></tr>
+
+              <tr class="summary-row">
+                <td data-label="Week"><strong>7</strong></td>
+                <td data-label="Session"><strong>JavaScript Fundamentals</strong><br><span class="status">READY</span></td>
+                <td data-label="What Students Learn">Variables, types, operators, conditionals, loops, console debugging.</td>
+                <td data-label="Duration">3 contact hours</td>
+                <td data-label="Slides"><a class="material-link" href="weeks/week07/slides/index.html">Open</a></td>
+                <td data-label="Activity"><a class="material-link" href="weeks/week07/activity/index.html">Open</a></td>
+                <td data-label="Lab"><a class="material-link" href="weeks/week07/lab/index.html">Open</a></td>
+                <td data-label="Project">Midterm exam</td>
+              </tr>
+              <tr class="detail-row"><td colspan="8"><details><summary>More details for Week 7</summary><dl class="week-details"><div><dt>Module</dt><dd>Programming in the browser</dd></div><div><dt>Builds on</dt><dd>Static pages</dd></div><div><dt>Resources</dt><dd>CS361 All modules PDF pages 301-344 (printed slides 1-44), MDN JavaScript guide</dd></div><div><dt>CLO alignment</dt><dd>CLO 2.1, CLO 2.2, CLO 2.3</dd></div><div><dt>Assessment connection</dt><dd>Midterm (20%); lab evaluations (15%)</dd></div><div><dt>Project milestone</dt><dd>Midterm exam</dd></div></dl></details></td></tr>
+
+              <tr class="summary-row">
+                <td data-label="Week"><strong>8</strong></td>
+                <td data-label="Session"><strong>JavaScript DOM, Events, Functions, Arrays, and Objects</strong><br><span class="status">READY</span></td>
+                <td data-label="What Students Learn">Functions, arrays, objects, DOM selection, event handling, validation feedback.</td>
+                <td data-label="Duration">3 contact hours</td>
+                <td data-label="Slides"><a class="material-link" href="weeks/week08/slides/index.html">Open</a></td>
+                <td data-label="Activity"><a class="material-link" href="weeks/week08/activity/index.html">Open</a></td>
+                <td data-label="Lab"><a class="material-link" href="weeks/week08/lab/index.html">Open</a></td>
+                <td data-label="Project">Interactive project feature</td>
+              </tr>
+              <tr class="detail-row"><td colspan="8"><details><summary>More details for Week 8</summary><dl class="week-details"><div><dt>Module</dt><dd>Interactive pages</dd></div><div><dt>Builds on</dt><dd>JavaScript basics</dd></div><div><dt>Resources</dt><dd>CS361 All modules PDF pages 306-341 and 393-410, MDN DOM and events</dd></div><div><dt>CLO alignment</dt><dd>CLO 2.1, CLO 2.2, CLO 2.3</dd></div><div><dt>Assessment connection</dt><dd>Lab/class assignments (15%); lab evaluations (15%)</dd></div><div><dt>Project milestone</dt><dd>Interactive project feature</dd></div></dl></details></td></tr>
+
+              <tr class="summary-row">
+                <td data-label="Week"><strong>9</strong></td>
+                <td data-label="Session"><strong>AJAX with Fetch, Async/Await, and JSON</strong><br><span class="status">READY</span></td>
+                <td data-label="What Students Learn">XHR history, Fetch API, promises, async/await, loading states, error handling.</td>
+                <td data-label="Duration">3 contact hours</td>
+                <td data-label="Slides"><a class="material-link" href="weeks/week09/slides/index.html">Open</a></td>
+                <td data-label="Activity"><a class="material-link" href="weeks/week09/activity/index.html">Open</a></td>
+                <td data-label="Lab"><a class="material-link" href="weeks/week09/lab/index.html">Open</a></td>
+                <td data-label="Project">Quiz 2 and data-loading demo</td>
+              </tr>
+              <tr class="detail-row"><td colspan="8"><details><summary>More details for Week 9</summary><dl class="week-details"><div><dt>Module</dt><dd>Client-server data</dd></div><div><dt>Builds on</dt><dd>DOM and events</dd></div><div><dt>Resources</dt><dd>CS361 All modules PDF pages 589-628, Introduction to Ajax deck slides 1-13, MDN Fetch</dd></div><div><dt>CLO alignment</dt><dd>CLO 2.1, CLO 2.2, CLO 2.3</dd></div><div><dt>Assessment connection</dt><dd>Quizzes (10%); lab evaluations (15%)</dd></div><div><dt>Project milestone</dt><dd>Quiz 2 and data-loading demo</dd></div></dl></details></td></tr>
+
+              <tr class="summary-row">
+                <td data-label="Week"><strong>10</strong></td>
+                <td data-label="Session"><strong>PHP Fundamentals and Form Processing</strong><br><span class="status">READY</span></td>
+                <td data-label="What Students Learn">PHP 8 syntax, request data, validation, output escaping, sessions.</td>
+                <td data-label="Duration">3 contact hours</td>
+                <td data-label="Slides"><a class="material-link" href="weeks/week10/slides/index.html">Open</a></td>
+                <td data-label="Activity"><a class="material-link" href="weeks/week10/activity/index.html">Open</a></td>
+                <td data-label="Lab"><a class="material-link" href="weeks/week10/lab/index.html">Open</a></td>
+                <td data-label="Project">Lab/class assignment checkpoint</td>
+              </tr>
+              <tr class="detail-row"><td colspan="8"><details><summary>More details for Week 10</summary><dl class="week-details"><div><dt>Module</dt><dd>Server-side programming</dd></div><div><dt>Builds on</dt><dd>HTML forms</dd></div><div><dt>Resources</dt><dd>Chapter 4 PHP deck slides 1-44, official specification, PHP 8 manual</dd></div><div><dt>CLO alignment</dt><dd>CLO 2.1, CLO 2.2, CLO 2.3</dd></div><div><dt>Assessment connection</dt><dd>Lab/class assignments (15%); lab evaluations (15%)</dd></div><div><dt>Project milestone</dt><dd>Lab/class assignment checkpoint</dd></div></dl></details></td></tr>
+
+              <tr class="summary-row">
+                <td data-label="Week"><strong>11</strong></td>
+                <td data-label="Session"><strong>Database Access with PHP, PDO, SQL, and Prepared Statements</strong><br><span class="status planned">PLANNED</span></td>
+                <td data-label="What Students Learn">Relational basics, CRUD, PDO, prepared statements, database error handling.</td>
+                <td data-label="Duration">3 contact hours</td>
+                <td data-label="Slides"><span class="disabled-link" aria-disabled="true">Planned</span></td>
+                <td data-label="Activity"><span class="disabled-link" aria-disabled="true">Planned</span></td>
+                <td data-label="Lab"><span class="disabled-link" aria-disabled="true">Planned</span></td>
+                <td data-label="Project">Project data plan or simulated data</td>
+              </tr>
+              <tr class="detail-row"><td colspan="8"><details><summary>More details for Week 11</summary><dl class="week-details"><div><dt>Module</dt><dd>Data-backed websites</dd></div><div><dt>Builds on</dt><dd>PHP form processing</dd></div><div><dt>Resources</dt><dd>PHP manual, OWASP SQL injection guidance</dd></div><div><dt>CLO alignment</dt><dd>CLO 2.1, CLO 2.2, CLO 2.3</dd></div><div><dt>Assessment connection</dt><dd>Lab evaluations (15%)</dd></div><div><dt>Project milestone</dt><dd>Project data plan or simulated data</dd></div></dl></details></td></tr>
+
+              <tr class="summary-row">
+                <td data-label="Week"><strong>12</strong></td>
+                <td data-label="Session"><strong>Introduction to Java Server-Side Web Development</strong><br><span class="status planned">PLANNED</span></td>
+                <td data-label="What Students Learn">Java web request flow, servlets conceptually, routing, templates, deployment vocabulary.</td>
+                <td data-label="Duration">3 contact hours</td>
+                <td data-label="Slides"><span class="disabled-link" aria-disabled="true">Planned</span></td>
+                <td data-label="Activity"><span class="disabled-link" aria-disabled="true">Planned</span></td>
+                <td data-label="Lab"><span class="disabled-link" aria-disabled="true">Planned</span></td>
+                <td data-label="Project">Project usability review</td>
+              </tr>
+              <tr class="detail-row"><td colspan="8"><details><summary>More details for Week 12</summary><dl class="week-details"><div><dt>Module</dt><dd>Server-side comparison</dd></div><div><dt>Builds on</dt><dd>Server-side concepts</dd></div><div><dt>Resources</dt><dd>Instructor-curated Java notes</dd></div><div><dt>CLO alignment</dt><dd>CLO 1.1, CLO 2.1, CLO 3.1</dd></div><div><dt>Assessment connection</dt><dd>Lab evaluations (15%)</dd></div><div><dt>Project milestone</dt><dd>Project usability review</dd></div></dl></details></td></tr>
+
+              <tr class="summary-row">
+                <td data-label="Week"><strong>13</strong></td>
+                <td data-label="Session"><strong>Introduction to Modern ASP.NET Core</strong><br><span class="status planned">PLANNED</span></td>
+                <td data-label="What Students Learn">ASP.NET Web Forms history, ASP.NET Core request pipeline, MVC/Razor overview.</td>
+                <td data-label="Duration">3 contact hours</td>
+                <td data-label="Slides"><span class="disabled-link" aria-disabled="true">Planned</span></td>
+                <td data-label="Activity"><span class="disabled-link" aria-disabled="true">Planned</span></td>
+                <td data-label="Lab"><span class="disabled-link" aria-disabled="true">Planned</span></td>
+                <td data-label="Project">Project submission and presentation</td>
+              </tr>
+              <tr class="detail-row"><td colspan="8"><details><summary>More details for Week 13</summary><dl class="week-details"><div><dt>Module</dt><dd>Microsoft web stack</dd></div><div><dt>Builds on</dt><dd>Server-side concepts</dd></div><div><dt>Resources</dt><dd>ASP.NET deck modernized, Microsoft Learn</dd></div><div><dt>CLO alignment</dt><dd>CLO 1.1, CLO 2.1, CLO 3.1</dd></div><div><dt>Assessment connection</dt><dd>Project (10%); lab evaluations (15%)</dd></div><div><dt>Project milestone</dt><dd>Project submission and presentation</dd></div></dl></details></td></tr>
+
+              <tr class="summary-row">
+                <td data-label="Week"><strong>14</strong></td>
+                <td data-label="Session"><strong>Web Application Security Essentials and Project Integration</strong><br><span class="status planned">PLANNED</span></td>
+                <td data-label="What Students Learn">XSS, validation, HTTPS, passwords, accessibility checks, publishing checklist.</td>
+                <td data-label="Duration">3 contact hours</td>
+                <td data-label="Slides"><span class="disabled-link" aria-disabled="true">Planned</span></td>
+                <td data-label="Activity"><span class="disabled-link" aria-disabled="true">Planned</span></td>
+                <td data-label="Lab"><span class="disabled-link" aria-disabled="true">Planned</span></td>
+                <td data-label="Project">Final integration and exam review</td>
+              </tr>
+              <tr class="detail-row"><td colspan="8"><details><summary>More details for Week 14</summary><dl class="week-details"><div><dt>Module</dt><dd>Quality and security</dd></div><div><dt>Builds on</dt><dd>Whole semester</dd></div><div><dt>Resources</dt><dd>OWASP, MDN security</dd></div><div><dt>CLO alignment</dt><dd>CLO 1.1, CLO 2.1, CLO 3.1</dd></div><div><dt>Assessment connection</dt><dd>Lab evaluations (15%)</dd></div><div><dt>Project milestone</dt><dd>Final integration and exam review</dd></div></dl></details></td></tr>
+            </tbody>
           </table>
         </div>
-        <div class="schedule-cards" data-schedule-cards aria-label="Mobile semester schedule"></div>
       </div>
     </section>
 
@@ -75,15 +265,23 @@
       <div class="section-inner">
         <div class="section-heading">
           <h2>Ready Materials</h2>
-          <p class="lede">Weeks 1-5 include slides, labs, activities, and starter code.</p>
+          <p class="lede">Weeks 1-10 include student-facing slides, activities, labs, and starter code. Instructor solutions remain private.</p>
         </div>
-        <div class="info-grid">
-          <article class="tile"><h3>Week 1</h3><p>Introduction to the Web, tooling, first website, DevTools, and debugging.</p><a href="weeks/week01/lab/index.html">Open lab</a></article>
-          <article class="tile"><h3>Week 2</h3><p>HTML structure, semantic content, links, images, tables, forms, validation, and XHTML context.</p><a href="weeks/week02/lab/index.html">Open lab</a></article>
-          <article class="tile"><h3>Week 3</h3><p>External CSS, selectors, cascade, typography, colors, and DevTools inspection.</p><a href="weeks/week03/lab/index.html">Open lab</a></article>
-          <article class="tile"><h3>Week 4</h3><p>Box model, semantic containers, Flexbox layouts, media queries, and responsive testing.</p><a href="weeks/week04/lab/index.html">Open lab</a></article>
-          <article class="tile"><h3>Week 5</h3><p>XML, JSON, validation, format comparison, and project-ready data files.</p><a href="weeks/week05/lab/index.html">Open lab</a></article>
-          <article class="tile"><h3>Starter Files</h3><p>Student starter folders are included inside each ready week.</p><a href="weeks/week01/lab/starter/index.html">Open Week 1 starter</a></article>
+        <div class="ready-grid">
+          <article class="tile material-card"><h3>Week 1 <span class="status">READY</span></h3><p>Introduction to the Web and Development Setup</p><div class="card-actions"><a class="material-link" href="weeks/week01/slides/index.html">Slides</a><a class="material-link" href="weeks/week01/activity/index.html">Activity</a><a class="material-link" href="weeks/week01/lab/index.html">Lab</a></div></article>
+          <article class="tile material-card"><h3>Week 2 <span class="status">READY</span></h3><p>HTML Foundations</p><div class="card-actions"><a class="material-link" href="weeks/week02/slides/index.html">Slides</a><a class="material-link" href="weeks/week02/activity/index.html">Activity</a><a class="material-link" href="weeks/week02/lab/index.html">Lab</a></div></article>
+          <article class="tile material-card"><h3>Week 3 <span class="status">READY</span></h3><p>CSS Fundamentals</p><div class="card-actions"><a class="material-link" href="weeks/week03/slides/index.html">Slides</a><a class="material-link" href="weeks/week03/activity/index.html">Activity</a><a class="material-link" href="weeks/week03/lab/index.html">Lab</a></div></article>
+          <article class="tile material-card"><h3>Week 4 <span class="status">READY</span></h3><p>HTML and CSS Integration</p><div class="card-actions"><a class="material-link" href="weeks/week04/slides/index.html">Slides</a><a class="material-link" href="weeks/week04/activity/index.html">Activity</a><a class="material-link" href="weeks/week04/lab/index.html">Lab</a></div></article>
+          <article class="tile material-card"><h3>Week 5 <span class="status">READY</span></h3><p>XML and JSON in Practice</p><div class="card-actions"><a class="material-link" href="weeks/week05/slides/index.html">Slides</a><a class="material-link" href="weeks/week05/activity/index.html">Activity</a><a class="material-link" href="weeks/week05/lab/index.html">Lab</a></div></article>
+          <article class="tile material-card"><h3>Week 6 <span class="status">READY</span></h3><p>Modern Web Multimedia and Animation</p><div class="card-actions"><a class="material-link" href="weeks/week06/slides/index.html">Slides</a><a class="material-link" href="weeks/week06/activity/index.html">Activity</a><a class="material-link" href="weeks/week06/lab/index.html">Lab</a></div></article>
+          <article class="tile material-card"><h3>Week 7 <span class="status">READY</span></h3><p>JavaScript Fundamentals</p><div class="card-actions"><a class="material-link" href="weeks/week07/slides/index.html">Slides</a><a class="material-link" href="weeks/week07/activity/index.html">Activity</a><a class="material-link" href="weeks/week07/lab/index.html">Lab</a></div></article>
+          <article class="tile material-card"><h3>Week 8 <span class="status">READY</span></h3><p>JavaScript DOM, Events, Functions, Arrays, and Objects</p><div class="card-actions"><a class="material-link" href="weeks/week08/slides/index.html">Slides</a><a class="material-link" href="weeks/week08/activity/index.html">Activity</a><a class="material-link" href="weeks/week08/lab/index.html">Lab</a></div></article>
+          <article class="tile material-card"><h3>Week 9 <span class="status">READY</span></h3><p>AJAX with Fetch, Async/Await, and JSON</p><div class="card-actions"><a class="material-link" href="weeks/week09/slides/index.html">Slides</a><a class="material-link" href="weeks/week09/activity/index.html">Activity</a><a class="material-link" href="weeks/week09/lab/index.html">Lab</a></div></article>
+          <article class="tile material-card"><h3>Week 10 <span class="status">READY</span></h3><p>PHP Fundamentals and Form Processing</p><div class="card-actions"><a class="material-link" href="weeks/week10/slides/index.html">Slides</a><a class="material-link" href="weeks/week10/activity/index.html">Activity</a><a class="material-link" href="weeks/week10/lab/index.html">Lab</a></div></article>
+          <article class="tile material-card planned-card"><h3>Week 11 <span class="status planned">PLANNED</span></h3><p>Database Access with PHP, PDO, SQL, and Prepared Statements</p><span class="disabled-link" aria-disabled="true">Materials not available</span></article>
+          <article class="tile material-card planned-card"><h3>Week 12 <span class="status planned">PLANNED</span></h3><p>Introduction to Java Server-Side Web Development</p><span class="disabled-link" aria-disabled="true">Materials not available</span></article>
+          <article class="tile material-card planned-card"><h3>Week 13 <span class="status planned">PLANNED</span></h3><p>Introduction to Modern ASP.NET Core</p><span class="disabled-link" aria-disabled="true">Materials not available</span></article>
+          <article class="tile material-card planned-card"><h3>Week 14 <span class="status planned">PLANNED</span></h3><p>Web Application Security Essentials and Project Integration</p><span class="disabled-link" aria-disabled="true">Materials not available</span></article>
         </div>
       </div>
     </section>
@@ -92,9 +290,16 @@
       <div class="section-inner">
         <div class="section-heading">
           <h2>Learning Outcomes</h2>
-          <p class="lede">Condensed from the official course specification and expressed in student-facing language.</p>
+          <p class="lede">By the end of the course, students can explain, design, test, and improve simple web software.</p>
         </div>
-        <div class="outcome-grid" data-outcomes></div>
+        <div class="outcome-grid">
+          <article class="tile"><h3>CLO 1</h3><p>Explain basic knowledge and concepts of web programming and design.</p></article>
+          <article class="tile"><h3>CLO 2</h3><p>Understand theories, principles, and concepts related to web design and programming.</p></article>
+          <article class="tile"><h3>CLO 3</h3><p>Evaluate web solutions and suggest improvements.</p></article>
+          <article class="tile"><h3>CLO 4</h3><p>Design, test, and implement simple web software systems efficiently.</p></article>
+          <article class="tile"><h3>CLO 5</h3><p>Apply software quality standards to web software.</p></article>
+          <article class="tile"><h3>CLO 6</h3><p>Develop self-managed work, teamwork, and communication skills.</p></article>
+        </div>
       </div>
     </section>
 
@@ -102,9 +307,16 @@
       <div class="section-inner">
         <div class="section-heading">
           <h2>Assessments</h2>
-          <p class="lede">Timing and weights follow the official specification.</p>
+          <p class="lede">The assessment structure and weights follow the official course specification.</p>
         </div>
-        <div class="assessment-grid" data-assessments></div>
+        <div class="assessment-grid">
+          <article class="tile"><h3>Quizzes</h3><p><strong>10%</strong><br>Weeks 4 and 9</p></article>
+          <article class="tile"><h3>Midterm</h3><p><strong>20%</strong><br>Week 7</p></article>
+          <article class="tile"><h3>Lab/Class Assignments</h3><p><strong>15%</strong><br>Weeks 5, 8, and 10</p></article>
+          <article class="tile"><h3>Lab Evaluations</h3><p><strong>15%</strong><br>All semester</p></article>
+          <article class="tile"><h3>Project</h3><p><strong>10%</strong><br>Week 13</p></article>
+          <article class="tile"><h3>Final Exam</h3><p><strong>30%</strong><br>Weeks 16 and 17</p></article>
+        </div>
       </div>
     </section>
 
@@ -131,15 +343,29 @@
         <div class="info-grid">
           <article class="tile"><h3>Editor</h3><p>Visual Studio Code with Live Server, Prettier, and HTML/CSS support.</p></article>
           <article class="tile"><h3>Browser</h3><p>Chrome, Edge, Firefox, or Safari with Developer Tools.</p></article>
-          <article class="tile"><h3>Workflow</h3><p>Create a project folder, open it in VS Code, run with Live Server, inspect and debug in the browser.</p></article>
-          <article class="tile"><h3>Reference Materials</h3><p>MDN, WHATWG HTML, PHP documentation, OWASP, and Microsoft Learn are used for modern technical verification.</p></article>
+          <article class="tile"><h3>Local server</h3><p>Use Live Server for static pages and the PHP local server where Week 10 requires server-side execution.</p></article>
+          <article class="tile"><h3>Developer Tools</h3><p>Inspect structure, styles, console messages, network requests, and responsive layouts.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="references">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Reference Materials</h2>
+          <p class="lede">Use authoritative references to check syntax, standards, accessibility, and security.</p>
+        </div>
+        <div class="reference-grid">
+          <a class="reference-card" href="https://developer.mozilla.org/"><strong>MDN Web Docs</strong><span>HTML, CSS, JavaScript, DOM, and Fetch</span></a>
+          <a class="reference-card" href="https://validator.w3.org/nu/"><strong>Nu HTML Checker</strong><span>Validate document structure and markup</span></a>
+          <a class="reference-card" href="https://www.php.net/docs.php"><strong>PHP Manual</strong><span>PHP syntax, forms, filtering, and sessions</span></a>
+          <a class="reference-card" href="https://owasp.org/www-project-top-ten/"><strong>OWASP Top 10</strong><span>Web application security guidance</span></a>
         </div>
       </div>
     </section>
   </main>
 
   <p class="back-top"><a href="#">Back to top</a></p>
-
   <footer class="footer">
     <div class="section-inner">
       <span>CS 0135 - Web Programming and Design - Fall 2026</span>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 6 Slides - CS 0135</title><link rel="stylesheet" href="../../../assets/css/slides.css"><script src="../../../assets/js/slides.js" defer></script></head>
+<body><a class="skip-link" href="#slides">Skip to slides</a><main class="deck-shell" aria-label="Week 6 Slides"><div id="slides" class="slide-frame"><section class="slide slide--cover"><p class="kicker">Week 6 - CS 0135</p><h1>Modern Web Multimedia and Animation</h1><p class="lede">Replace obsolete plugins with native media, SVG, and respectful motion.</p><p class="callout">Project checkpoint: media plan</p></section>
+<section class="slide"><p class="kicker">Learning outcomes</p><h2>By the End You Can</h2><ul><li>Explain what Flash was and why the web moved away from it.</li><li>Build accessible audio or video with captions and fallback sources.</li><li>Use SVG shapes and CSS transitions, transforms, and keyframes.</li><li>Respect responsive media and reduced-motion preferences.</li><li>Describe Canvas as a JavaScript-powered drawing surface.</li></ul></section>
+<section class="slide"><p class="kicker">Agenda</p><h2>A Media Lesson in Five Moves</h2><ol class="agenda-list"><li>Flash: context, not a dependency</li><li>Native audio and video</li><li>SVG as scalable graphics</li><li>CSS motion and reduced motion</li><li>Canvas preview and media plan</li></ol></section>
+<section class="slide"><p class="kicker">History</p><h2>What Flash Was</h2><div class="visual-grid"><div class="card accent"><h3>Authoring system</h3><p>Flash combined a visual Stage, Timeline, symbols, sound, and ActionScript.</p></div><div class="card gold"><h3>Publishing target</h3><p>The traditional workflow exported SWF content for a browser plugin or projector.</p></div><div class="card"><h3>Teaching point</h3><p>Keep the ideas of reusable assets and timelines; replace the fragile runtime.</p></div></div></section>
+<section class="slide"><p class="kicker">History</p><h2>Why Flash Disappeared</h2><div class="two-col"><div class="card"><h3>The web changed</h3><ul><li>Mobile and touch became central.</li><li>Browsers gained native audio, video, SVG, and Canvas.</li><li>Plugin security and performance costs became harder to justify.</li></ul></div><div class="card accent"><h3>Course decision</h3><ul><li>Do not install or implement Flash.</li><li>Keep the design ideas.</li><li>Use standards browsers run directly.</li></ul></div></div></section>
+<section class="slide"><p class="kicker">Decision</p><h2>Old Idea, Modern Tool</h2><div class="two-col"><div class="card gold"><h3>From the original material</h3><p>Stage + Timeline + symbols + ActionScript + SWF.</p></div><div class="card accent"><h3>Modern equivalent</h3><p>HTML media + SVG + CSS animation + JavaScript events later in the course.</p></div></div><p class="callout">Preserve the teaching point; replace the dependency.</p></section>
+<section class="slide"><p class="kicker">Visual model</p><h2>The Media Pipeline</h2><figure class="browser-preview"><img src="../../../assets/images/week06-media-pipeline.svg" alt="Diagram showing HTML media, source formats, controls and captions, and responsive layout." style="width:100%;height:auto"><figcaption>HTML supplies structure; the browser handles playback; CSS handles layout.</figcaption></figure></section>
+<section class="slide"><p class="kicker">Native media</p><h2>Audio Is an HTML Element</h2><div class="code-card"><div class="code-label"><span>HTML</span><span>Example</span></div><pre><code>&lt;audio controls&gt;
+  &lt;source src=&quot;audio/intro.mp3&quot; type=&quot;audio/mpeg&quot;&gt;
+  &lt;source src=&quot;audio/intro.ogg&quot; type=&quot;audio/ogg&quot;&gt;
+  Your browser does not support audio.
+&lt;/audio&gt;</code></pre></div><p class="callout">Fallback text remains useful when the element cannot play.</p></section>
+<section class="slide"><p class="kicker">Native media</p><h2>Video Needs Context</h2><div class="code-card"><div class="code-label"><span>HTML</span><span>Example</span></div><pre><code>&lt;video controls poster=&quot;images/preview.jpg&quot;&gt;
+  &lt;source src=&quot;video/demo.mp4&quot; type=&quot;video/mp4&quot;&gt;
+  &lt;source src=&quot;video/demo.webm&quot; type=&quot;video/webm&quot;&gt;
+  &lt;track kind=&quot;captions&quot; src=&quot;captions/demo-en.vtt&quot;
+         srclang=&quot;en&quot; label=&quot;English&quot; default&gt;
+  Your browser does not support video.
+&lt;/video&gt;</code></pre></div></section>
+<section class="slide"><p class="kicker">Attributes</p><h2>Controls, Autoplay, and User Choice</h2><div class="visual-grid"><div class="card accent"><h3>controls</h3><p>Give the user play, pause, volume, and seek controls.</p></div><div class="card gold"><h3>autoplay</h3><p>Often blocked or surprising. If used, pair with muted and a clear reason.</p></div><div class="card"><h3>muted</h3><p>Silences autoplay media; it does not replace captions.</p></div><div class="card"><h3>loop + poster</h3><p>Loop repeats. Poster provides a preview before playback.</p></div></div></section>
+<section class="slide"><p class="kicker">Sources</p><h2>Why Multiple Sources?</h2><div class="two-col"><div class="card"><h3>Browser support</h3><p>Different browsers may support different codecs. Multiple source elements let the browser choose.</p></div><div class="code-card"><div class="code-label"><span>HTML</span><span>Example</span></div><pre><code>&lt;audio controls&gt;
+  &lt;source src=&quot;lesson.mp3&quot; type=&quot;audio/mpeg&quot;&gt;
+  &lt;source src=&quot;lesson.ogg&quot; type=&quot;audio/ogg&quot;&gt;
+&lt;/audio&gt;</code></pre></div></div></section>
+<section class="slide"><p class="kicker">Accessibility</p><h2>Captions Are Part of the Design</h2><div class="two-col"><div class="card accent"><h3>Captions</h3><p>Include speech and meaningful sound cues, synchronized with the video.</p></div><div class="card gold"><h3>Transcript</h3><p>A text version supports reading, searching, translation, and users who cannot play media.</p></div></div><p class="callout">A poster is not a caption.</p></section>
+<section class="slide"><p class="kicker">Accessibility</p><h2>Media Checklist</h2><ul><li>Use controls unless there is a strong, tested reason not to.</li><li>Provide captions for video with speech or important audio.</li><li>Provide a transcript when learning content needs a text alternative.</li><li>Do not rely on color, sound, or motion alone.</li><li>Keep controls keyboard reachable with visible focus.</li></ul></section>
+<section class="slide"><p class="kicker">Responsive media</p><h2>Keep Media Inside the Viewport</h2><div class="code-card"><div class="code-label"><span>CSS</span><span>Example</span></div><pre><code>.media-frame {
+  width: min(100%, 52rem);
+  margin-inline: auto;
+}
+
+img, video, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}</code></pre></div><p class="callout">Intrinsic ratio prevents stretched or squashed media.</p></section>
+<section class="slide"><p class="kicker">SVG</p><h2>SVG Is Structured Vector Graphics</h2><div class="two-col"><div class="card accent"><h3>Scales cleanly</h3><p>SVG describes shapes and paths, so diagrams stay sharp at different sizes.</p></div><div class="card gold"><h3>Can be styled</h3><p>Fill, stroke, labels, and simple animation can be controlled with SVG and CSS.</p></div></div></section>
+<section class="slide"><p class="kicker">SVG</p><h2>A Small SVG Shape</h2><div class="code-card"><div class="code-label"><span>SVG</span><span>Example</span></div><pre><code>&lt;svg viewBox=&quot;0 0 240 120&quot; role=&quot;img&quot;
+     aria-labelledby=&quot;title&quot;&gt;
+  &lt;title id=&quot;title&quot;&gt;A teal circle&lt;/title&gt;
+  &lt;rect width=&quot;240&quot; height=&quot;120&quot; fill=&quot;#fbfaf7&quot;/&gt;
+  &lt;circle cx=&quot;120&quot; cy=&quot;60&quot; r=&quot;38&quot;
+          fill=&quot;#007c6c&quot;/&gt;
+&lt;/svg&gt;</code></pre></div></section>
+<section class="slide"><p class="kicker">SVG</p><h2>Shapes Have Meaning</h2><div class="visual-grid"><div class="card accent"><h3>rect</h3><p>Panels, cards, and simple diagrams.</p></div><div class="card gold"><h3>circle / ellipse</h3><p>Round objects, dots, and markers.</p></div><div class="card"><h3>line / path</h3><p>Connectors and custom outlines.</p></div><div class="card"><h3>text</h3><p>Labels still need readable size and contrast.</p></div></div></section>
+<section class="slide"><p class="kicker">CSS motion</p><h2>Transition: A Change Over Time</h2><div class="code-card"><div class="code-label"><span>CSS</span><span>Example</span></div><pre><code>.button {
+  background: #007c6c;
+  transition: background-color 180ms ease,
+              transform 180ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: #005b50;
+  transform: translateY(-2px);
+}</code></pre></div><p class="callout">A transition describes how a property changes between two states.</p></section>
+<section class="slide"><p class="kicker">CSS motion</p><h2>Transform: Move, Scale, Rotate</h2><div class="code-card"><div class="code-label"><span>CSS</span><span>Example</span></div><pre><code>.badge {
+  transform: rotate(-3deg) scale(1.02);
+  transform-origin: center;
+}</code></pre></div><p>Transforms change how an element is painted without rewriting its document position.</p></section>
+<section class="slide"><p class="kicker">CSS motion</p><h2>Keyframes: A Named Sequence</h2><div class="code-card"><div class="code-label"><span>CSS</span><span>Example</span></div><pre><code>@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.status-dot {
+  animation: pulse 1.8s ease-in-out infinite;
+}</code></pre></div></section>
+<section class="slide"><p class="kicker">CSS motion</p><h2>Animation Timing Is a Teaching Choice</h2><div class="visual-grid"><div class="card accent"><h3>duration</h3><p>How long one cycle takes.</p></div><div class="card gold"><h3>delay</h3><p>When the animation begins.</p></div><div class="card"><h3>iteration-count</h3><p>How many cycles; avoid infinite motion by default.</p></div><div class="card"><h3>direction / fill</h3><p>Whether cycles reverse and how styles persist.</p></div></div></section>
+<section class="slide"><p class="kicker">Accessibility</p><h2>Respect Reduced Motion</h2><div class="code-card"><div class="code-label"><span>CSS</span><span>Example</span></div><pre><code>@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
+  }
+}</code></pre></div><p class="callout">Reduced motion is a user preference, not a defect to override.</p></section>
+<section class="slide"><p class="kicker">Combine</p><h2>One Component, Three Technologies</h2><div class="visual-grid three"><div class="card accent"><h3>HTML</h3><p>Media with controls, poster, and captions.</p></div><div class="card gold"><h3>CSS</h3><p>Responsive frame, transitions, and reduced-motion rules.</p></div><div class="card"><h3>SVG</h3><p>A visual marker or diagram that remains sharp.</p></div></div><p>JavaScript can add richer control later, but this week works without it.</p></section>
+<section class="slide"><p class="kicker">Canvas preview</p><h2>Canvas Is a Drawing Surface</h2><div class="two-col"><div class="card"><h3>Concept</h3><p>A canvas is a bitmap surface. JavaScript gets a drawing context and paints paths or pixels.</p></div><div class="card gold"><h3>Boundary</h3><p>This is an instructor demonstration before JavaScript. Students do not build a Canvas app today.</p></div></div></section>
+<section class="slide"><p class="kicker">Canvas preview</p><h2>Instructor Demonstration</h2><div class="code-card"><div class="code-label"><span>HTML + JavaScript</span><span>Example</span></div><pre><code>&lt;canvas id=&quot;preview&quot; width=&quot;240&quot; height=&quot;100&quot;&gt;
+  A fallback message for unsupported canvas.
+&lt;/canvas&gt;
+&lt;script&gt;
+  const canvas = document.querySelector(&quot;#preview&quot;);
+  const ctx = canvas.getContext(&quot;2d&quot;);
+  ctx.fillStyle = &quot;#007c6c&quot;;
+  ctx.fillRect(20, 20, 120, 50);
+&lt;/script&gt;</code></pre></div><p>HTML provides the surface; JavaScript draws.</p></section>
+<section class="slide"><p class="kicker">Predict</p><h2>What Will the Browser Do?</h2><ol><li>Which media source will the browser try first?</li><li>What does the user see before video playback begins?</li><li>What happens when reduced motion is enabled?</li></ol><details class="callout"><summary>Reveal discussion points</summary><p>Sources are tried in order, the poster appears before playback, and reduced-motion rules shorten or remove motion.</p></details></section>
+<section class="slide"><p class="kicker">Debug</p><h2>Find the Accessibility Problems</h2><div class="code-card"><div class="code-label"><span>HTML</span><span>Example</span></div><pre><code>&lt;video autoplay&gt;
+  &lt;source src=&quot;demo.mp4&quot;&gt;
+&lt;/video&gt;
+&lt;p class=&quot;status-dot&quot;&gt;&lt;/p&gt;</code></pre></div><ol><li>What is missing for a user who cannot hear the video?</li><li>What does the empty paragraph communicate?</li><li>What should be reconsidered about autoplay?</li></ol><details class="callout"><summary>Reveal a review</summary><p>Add captions and meaningful status text, add controls, and avoid color-only or motion-only meaning.</p></details></section>
+<section class="slide"><p class="kicker">Your turn</p><h2>Plan the Project Media</h2><div class="turn-card"><ol><li>Name one audio or video moment that supports your project.</li><li>Choose a poster, caption, and transcript plan.</li><li>Sketch a responsive media frame.</li><li>Choose one subtle transition and state how reduced motion changes it.</li></ol></div></section>
+<section class="slide"><p class="kicker">Lab</p><h2>Build the Accessible Media Component</h2><div class="two-col"><div class="card accent"><h3>Student work</h3><ul><li>Create an HTML media component.</li><li>Add a local SVG visual.</li><li>Add one transition and one keyframe animation.</li><li>Test keyboard focus and reduced motion.</li></ul></div><div class="card gold"><h3>Success check</h3><ul><li>No Flash dependency.</li><li>Captions or transcript plan.</li><li>No stretched media.</li><li>Motion has a purpose and a reduced-motion path.</li></ul></div></div></section>
+<section class="slide"><p class="kicker">Recap</p><h2>Modern Media in One Sentence</h2><p class="lede">Use browser-native media and scalable graphics, then make motion optional, understandable, and accessible.</p><div class="visual-grid"><div class="card accent"><h3>Remember</h3><p>Flash is history, not a dependency.</p></div><div class="card gold"><h3>Practice</h3><p>Build the media component without JavaScript.</p></div><div class="card"><h3>Next</h3><p>JavaScript will add behavior in Week 7.</p></div></div></section>
+<section class="slide"><p class="kicker">Exit ticket</p><h2>Before You Leave</h2><ol><li>Why did Flash disappear?</li><li>What does the <code>track</code> element provide?</li><li>When should Canvas be introduced in this course?</li><li>What is your project media milestone?</li></ol><p class="callout">Submit a one-page media plan with accessibility and reduced-motion notes.</p></section></div><div class="controls" aria-label="Slide controls"><a class="home-link" href="../../../index.html">Course Home</a><div class="slide-status"><div>Week 6 - <span data-current-slide>1</span>/<span data-total-slides></span></div><div class="progress-track" aria-hidden="true"><span data-progress-bar></span></div></div><div class="control-buttons"><button type="button" data-prev aria-label="Previous slide">Prev</button><button type="button" data-next aria-label="Next slide">Next</button></div></div></main></body></html>

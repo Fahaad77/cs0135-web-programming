@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 9 Slides - CS 0135</title><link rel="stylesheet" href="../../../assets/css/slides.css"><script src="../../../assets/js/slides.js" defer></script></head><body><a class="skip-link" href="#slides">Skip to slides</a><main class="deck-shell" aria-label="Week 9 Slides"><div id="slides" class="slide-frame"><section class="slide slide--cover"><p class="kicker">Week 9 - CS 0135</p><h1>AJAX with Fetch, Async/Await, and JSON</h1><p class="lede">Request data without replacing the whole page, then show every state clearly.</p><p class="callout">Project checkpoint: data-loading demonstration</p></section>
+<section class="slide"><p class="kicker">Source anchor</p><h2>What Ajax Means</h2><div class="two-col"><div class="card accent"><h3>Historical meaning</h3><p>Asynchronous JavaScript and XML: client-side code requests data and updates part of a page.</p></div><div class="card gold"><h3>Modern practice</h3><p>The response may be JSON, and the Fetch API is the course default.</p></div></div></section>
+<section class="slide"><p class="kicker">Learning outcomes</p><h2>By the End You Can</h2><ul><li>Explain the difference between a full-page request and a partial update.</li><li>Use <code>fetch()</code> to request local JSON.</li><li>Check <code>response.ok</code> and parse JSON.</li><li>Use <code>async</code>/<code>await</code> with <code>try</code>/<code>catch</code>/<code>finally</code>.</li><li>Render loading, success, empty, and error states accessibly.</li></ul></section>
+<section class="slide"><p class="kicker">Agenda</p><h2>One Request, Many States</h2><ol class="agenda-list"><li>Ajax history and XHR</li><li>Fetch and Promises</li><li>Async/await and JSON</li><li>Loading, empty, and error UI</li><li>Network panel and project demo</li></ol></section>
+<section class="slide"><p class="kicker">History</p><h2>Traditional Page Request</h2><div class="step-list"><div class="step"><h3>1</h3><p>User submits a form.</p></div><div class="step"><h3>2</h3><p>Browser requests a new page.</p></div><div class="step"><h3>3</h3><p>Server builds a full response.</p></div><div class="step"><h3>4</h3><p>Browser replaces the document.</p></div></div><p class="callout">The Ajax goal is a useful partial update without losing the whole page.</p></section>
+<section class="slide"><p class="kicker">History</p><h2>From XMLHttpRequest to Fetch</h2><div class="two-col"><div class="card gold"><h3>From the source</h3><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const xhr = new XMLHttpRequest();
+xhr.open(&quot;GET&quot;, &quot;/api/ping&quot;, true);
+xhr.onreadystatechange = function () {
+  if (xhr.readyState === 4 &amp;&amp; xhr.status === 200) {
+    console.log(xhr.responseText);
+  }
+};
+xhr.send();</code></pre></div></div><div class="card accent"><h3>Modern equivalent</h3><p>Fetch returns a Promise and reads more clearly with <code>async</code>/<code>await</code>. The historical callback idea still matters.</p></div></div></section>
+<section class="slide"><p class="kicker">Architecture</p><h2>Four Parts of an Ajax Feature</h2><div class="visual-grid"><div class="card accent"><h3>1. HTML</h3><p>Initial interface and controls.</p></div><div class="card gold"><h3>2. JavaScript</h3><p>Creates the request.</p></div><div class="card"><h3>3. Server/data</h3><p>Processes or returns records.</p></div><div class="card"><h3>4. Renderer</h3><p>Places new data in the page.</p></div></div></section>
+<section class="slide"><p class="kicker">Fetch</p><h2>A Fetch Call Returns a Promise</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>fetch(&quot;data/topics.json&quot;)
+  .then((response) =&gt; response.json())
+  .then((topics) =&gt; console.log(topics))
+  .catch((error) =&gt; console.error(error));</code></pre></div><p>A Promise represents work that may finish later. This is the bridge syntax from the source callback examples.</p></section>
+<section class="slide"><p class="kicker">Fetch</p><h2>Always Check response.ok</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const response = await fetch(&quot;data/topics.json&quot;);
+
+if (!response.ok) {
+  throw new Error(`HTTP error: ${response.status`);
+}
+
+const topics = await response.json();</code></pre></div><p>Fetch rejects for network failures, but a 404 response still needs an explicit status check.</p></section>
+<section class="slide"><p class="kicker">Async</p><h2>async and await Read Like Steps</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>async function loadTopics() {
+  const response = await fetch(&quot;data/topics.json&quot;);
+  const topics = await response.json();
+  return topics;
+}
+
+loadTopics().then(console.log);</code></pre></div><p><code>await</code> pauses this function, not the whole browser.</p></section>
+<section class="slide"><p class="kicker">Errors</p><h2>try, catch, finally</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>async function loadTopics() {
+  setStatus(&quot;Loading topics...&quot;);
+
+  try {
+    const response = await fetch(&quot;data/topics.json&quot;);
+    if (!response.ok) throw new Error(&quot;Request failed&quot;);
+    const topics = await response.json();
+    renderTopics(topics);
+  } catch (error) {
+    showError(&quot;Could not load topics.&quot;);
+  } finally {
+    setLoading(false);
+  }
+}</code></pre></div></section>
+<section class="slide"><p class="kicker">JSON</p><h2>A Small Local Dataset</h2><div class="code-card"><div class="code-label"><span>JSON</span><span>Example</span></div><pre><code>[
+  {
+    &quot;title&quot;: &quot;HTML&quot;,
+    &quot;status&quot;: &quot;complete&quot;,
+    &quot;minutes&quot;: 45
+  },
+  {
+    &quot;title&quot;: &quot;Fetch&quot;,
+    &quot;status&quot;: &quot;current&quot;,
+    &quot;minutes&quot;: 60
+  }
+]</code></pre></div><p>JSON uses quoted property names, arrays in square brackets, and objects in curly braces.</p></section>
+<section class="slide"><p class="kicker">Diagram</p><h2>Fetch Is a Pipeline with Visible States</h2><figure class="browser-preview"><img src="../../../assets/images/week09-fetch-flow.svg" alt="Diagram showing loading, fetch, response checking, success rendering, and error retry states." style="width:100%;height:auto"><figcaption>Good asynchronous UI tells the user what is happening.</figcaption></figure></section>
+<section class="slide"><p class="kicker">DOM</p><h2>Render JSON with textContent</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>function renderTopics(topics) {
+  const list = document.querySelector(&quot;#topics&quot;);
+  list.replaceChildren();
+
+  topics.forEach((topic) =&gt; {
+    const item = document.createElement(&quot;li&quot;);
+    item.textContent = `${topic.title&quot;}: ${topic.status`;
+    list.append(item);
+  });
+}</code></pre></div><p>Build nodes and insert text; do not inject untrusted JSON into <code>innerHTML</code>.</p></section>
+<section class="slide"><p class="kicker">UX state</p><h2>Loading Is a Real State</h2><div class="code-card"><div class="code-label"><span>HTML</span><span>Example</span></div><pre><code>&lt;p id=&quot;status&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;
+  Loading topics...
+&lt;/p&gt;</code></pre></div><p>Set a visible message before the request starts. Keep it until success or failure is known.</p></section>
+<section class="slide"><p class="kicker">UX state</p><h2>Empty Is Not an Error</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>if (topics.length === 0) {
+  list.textContent = &quot;No topics are available yet.&quot;;
+  return;
+}</code></pre></div><p>An empty dataset can be a valid result. Say what the user can do next.</p></section>
+<section class="slide"><p class="kicker">UX state</p><h2>Errors Need a Recovery Path</h2><div class="code-card"><div class="code-label"><span>HTML</span><span>Example</span></div><pre><code>&lt;p id=&quot;error&quot; role=&quot;alert&quot; hidden&gt;
+  We could not load the topics.
+&lt;/p&gt;
+&lt;button id=&quot;retry&quot; type=&quot;button&quot;&gt;Try again&lt;/button&gt;</code></pre></div><p>Keep the error short, expose it to assistive technology, and give the user a retry or reload action.</p></section>
+<section class="slide"><p class="kicker">Retry</p><h2>A Small Retry Pattern</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>retryButton.addEventListener(&quot;click&quot;, () =&gt; {
+  loadTopics();
+});</code></pre></div><p>Reuse the same loading function. Do not duplicate the request logic in the click handler.</p></section>
+<section class="slide"><p class="kicker">Local server</p><h2>Why file:// Can Fail</h2><div class="two-col"><div class="card gold"><h3>file://</h3><p>Browsers may block local Fetch requests because the page has no HTTP origin.</p></div><div class="card accent"><h3>http://localhost</h3><p>A local server gives the page an origin and lets the browser request the JSON file normally.</p></div></div><p class="callout">Run the lab from its folder with <code>python3 -m http.server 8090</code>.</p></section>
+<section class="slide"><p class="kicker">DevTools</p><h2>Network Panel: Ask What Happened</h2><ol><li>Open Network before clicking Load.</li><li>Filter to Fetch/XHR.</li><li>Inspect request URL, status, response, and timing.</li><li>Compare the Network result with the Console error.</li></ol></section>
+<section class="slide"><p class="kicker">GET</p><h2>GET Reads Data</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const response = await fetch(&quot;data/topics.json&quot;, {
+  method: &quot;GET&quot;,
+  headers: { Accept: &quot;application/json&quot; }
+});</code></pre></div><p>GET should not change server data. It is the normal local-dataset path in this lab.</p></section>
+<section class="slide"><p class="kicker">POST</p><h2>A Carefully Scoped POST Preview</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const response = await fetch(&quot;/api/topics&quot;, {
+  method: &quot;POST&quot;,
+  headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+  body: JSON.stringify({ title: &quot;New topic&quot; })
+});</code></pre></div><p>This is a conceptual demonstration only. The Week 9 lab does not require a server endpoint.</p></section>
+<section class="slide"><p class="kicker">Security</p><h2>CORS and Trust Boundaries</h2><div class="visual-grid"><div class="card accent"><h3>Same-origin rule</h3><p>Browsers restrict cross-origin reads unless the server permits them.</p></div><div class="card gold"><h3>CORS</h3><p>Cross-Origin Resource Sharing is the server response policy that can allow a different origin.</p></div><div class="card"><h3>Safety</h3><p>Validate on the server and escape untrusted content before inserting it.</p></div></div></section>
+<section class="slide"><p class="kicker">Complete flow</p><h2>A Reliable Loader</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>async function loadTopics() {
+  status.textContent = &quot;Loading topics...&quot;;
+  retry.hidden = true;
+
+  try {
+    const response = await fetch(&quot;data/topics.json&quot;);
+    if (!response.ok) throw new Error(String(response.status));
+    const topics = await response.json();
+    renderTopics(topics);
+    status.textContent = topics.length
+      ? `Loaded ${topics.length&quot;} topics.`
+      : &quot;No topics are available.&quot;;
+  } catch (error) {
+    status.textContent = &quot;Load failed. Try again.&quot;;
+    retry.hidden = false;
+  }
+}</code></pre></div></section>
+<section class="slide"><p class="kicker">Predict</p><h2>What Happens First?</h2><ol><li>When should the loading message appear?</li><li>What happens if the JSON is valid but the array is empty?</li><li>What happens if the server returns 404?</li></ol><details class="callout"><summary>Reveal answer</summary><p>Loading appears before Fetch, empty gets a purposeful empty state, and 404 must be turned into an error after checking <code>response.ok</code>.</p></details></section>
+<section class="slide"><p class="kicker">Debug</p><h2>Find the Fetch Bug</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>async function load() {
+  const response = await fetch(&quot;data/topics.json&quot;);
+  const data = response.json();
+  document.querySelector(&quot;#output&quot;).textContent = data[0].title;
+}</code></pre></div><p>What value is <code>data</code> at the moment it is indexed?</p><details class="callout"><summary>Reveal a repair</summary><p><code>const data = await response.json();</code> is required. JSON parsing is asynchronous.</p></details></section>
+<section class="slide"><p class="kicker">Your turn</p><h2>Choose Your Project Dataset</h2><div class="turn-card"><ol><li>Choose a small local JSON dataset related to your project.</li><li>Write one loading, empty, success, and error message.</li><li>Sketch the DOM region that receives records.</li><li>List one Network panel check you will perform.</li></ol></div></section>
+<section class="slide"><p class="kicker">Lab</p><h2>Build the Local JSON Loader</h2><div class="two-col"><div class="card accent"><h3>Required</h3><ul><li>Local JSON dataset.</li><li>Loading message.</li><li>Success rendering.</li><li>Empty state.</li><li>Error and retry.</li></ul></div><div class="card gold"><h3>Testing</h3><ul><li>Run through HTTP, not file://.</li><li>Test valid JSON.</li><li>Test an empty array.</li><li>Temporarily break the path.</li></ul></div></div></section>
+<section class="slide"><p class="kicker">Recap</p><h2>Asynchronous Does Not Mean Invisible</h2><p class="lede">A good Fetch feature makes the waiting, success, empty, and error states visible and understandable.</p><div class="visual-grid"><div class="card accent"><h3>History</h3><p>XHR explains where Ajax came from.</p></div><div class="card gold"><h3>Modern</h3><p>Fetch plus async/await reads clearly.</p></div><div class="card"><h3>Practice</h3><p>Local JSON keeps the lab reliable.</p></div></div></section>
+<section class="slide"><p class="kicker">Exit ticket</p><h2>Before You Leave</h2><ol><li>Why does Fetch not reject every 404 response?</li><li>What does <code>response.json()</code> return?</li><li>Why can file:// cause a Fetch failure?</li><li>What are your four visible interface states?</li></ol><p class="callout">The official Quiz 2 remains on the schedule; no quiz questions or answers are included here.</p></section></div><div class="controls" aria-label="Slide controls"><a class="home-link" href="../../../index.html">Course Home</a><div class="slide-status"><div>Week 9 - <span data-current-slide>1</span>/<span data-total-slides></span></div><div class="progress-track" aria-hidden="true"><span data-progress-bar></span></div></div><div class="control-buttons"><button type="button" data-prev aria-label="Previous slide">Prev</button><button type="button" data-next aria-label="Next slide">Next</button></div></div></main></body></html>

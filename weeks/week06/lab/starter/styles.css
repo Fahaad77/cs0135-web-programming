@@ -1,0 +1,13 @@
+:root { --ink: #101820; --accent: #007c6c; --paper: #fbfaf7; --line: #d7dfdc; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+.page { width: min(100% - 2rem, 56rem); margin: 0 auto; padding: 3rem 0; }
+.media-card { padding: 1.25rem; border: 2px solid var(--line); border-radius: .8rem; background: white; }
+audio, video, .visual { display: block; max-width: 100%; }
+.visual { margin-top: 1rem; border-radius: .6rem; transition: transform 180ms ease; }
+.visual:hover, .visual:focus-visible { transform: scale(1.02); }
+@keyframes signal { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+.eyebrow { color: var(--accent); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

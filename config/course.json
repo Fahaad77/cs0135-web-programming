@@ -145,9 +145,12 @@
       "learn": "What Flash was, why it ended, HTML media, SVG, CSS animation, Canvas demo.",
       "buildsOn": "HTML and CSS",
       "duration": "3 contact hours",
-      "status": "Planned",
-      "resources": "Flash deck modernized, MDN media/SVG/Canvas",
-      "milestone": "Project media plan"
+      "status": "Ready",
+      "resources": "Modern HTML media, SVG, CSS animation, and accessibility practice",
+      "milestone": "Project media plan",
+      "slides": "weeks/week06/slides/index.html",
+      "lab": "weeks/week06/lab/index.html",
+      "activity": "weeks/week06/activity/index.html"
     },
     {
       "week": 7,
@@ -156,9 +159,12 @@
       "learn": "Variables, types, operators, conditionals, loops, console debugging.",
       "buildsOn": "Static pages",
       "duration": "3 contact hours",
-      "status": "Planned",
-      "resources": "MDN JavaScript guide",
-      "milestone": "Midterm exam"
+      "status": "Ready",
+      "resources": "Modern JavaScript fundamentals and browser debugging practice",
+      "milestone": "Midterm exam",
+      "slides": "weeks/week07/slides/index.html",
+      "lab": "weeks/week07/lab/index.html",
+      "activity": "weeks/week07/activity/index.html"
     },
     {
       "week": 8,
@@ -167,9 +173,12 @@
       "learn": "Functions, arrays, objects, DOM selection, event handling, validation feedback.",
       "buildsOn": "JavaScript basics",
       "duration": "3 contact hours",
-      "status": "Planned",
-      "resources": "MDN DOM and events",
-      "milestone": "Interactive project feature"
+      "status": "Ready",
+      "resources": "DOM, events, functions, arrays, objects, and accessibility practice",
+      "milestone": "Interactive project feature",
+      "slides": "weeks/week08/slides/index.html",
+      "lab": "weeks/week08/lab/index.html",
+      "activity": "weeks/week08/activity/index.html"
     },
     {
       "week": 9,
@@ -178,9 +187,12 @@
       "learn": "XHR history, Fetch API, promises, async/await, loading states, error handling.",
       "buildsOn": "DOM and events",
       "duration": "3 contact hours",
-      "status": "Planned",
-      "resources": "Ajax deck modernized, MDN Fetch",
-      "milestone": "Quiz 2 and data-loading demo"
+      "status": "Ready",
+      "resources": "Fetch, local JSON, asynchronous UI states, and Network panel practice",
+      "milestone": "Quiz 2 and data-loading demo",
+      "slides": "weeks/week09/slides/index.html",
+      "lab": "weeks/week09/lab/index.html",
+      "activity": "weeks/week09/activity/index.html"
     },
     {
       "week": 10,
@@ -189,9 +201,12 @@
       "learn": "PHP 8 syntax, request data, validation, output escaping, sessions.",
       "buildsOn": "HTML forms",
       "duration": "3 contact hours",
-      "status": "Planned",
-      "resources": "PHP deck, PHP manual",
-      "milestone": "Lab/class assignment checkpoint"
+      "status": "Ready",
+      "resources": "PHP 8 form processing, validation, escaping, and sessions practice",
+      "milestone": "Lab/class assignment checkpoint",
+      "slides": "weeks/week10/slides/index.html",
+      "lab": "weeks/week10/lab/index.html",
+      "activity": "weeks/week10/activity/index.html"
     },
     {
       "week": 11,

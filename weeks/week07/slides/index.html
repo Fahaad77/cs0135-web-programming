@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 7 Slides - CS 0135</title><link rel="stylesheet" href="../../../assets/css/slides.css"><script src="../../../assets/js/slides.js" defer></script></head><body><a class="skip-link" href="#slides">Skip to slides</a><main class="deck-shell" aria-label="Week 7 Slides"><div id="slides" class="slide-frame"><section class="slide slide--cover"><p class="kicker">Week 7 - CS 0135</p><h1>JavaScript Fundamentals</h1><p class="lede">Make a static page respond to data, decisions, and user actions.</p><p class="callout">Source anchor: CS361 PDF page 301, printed slide 1</p></section>
+<section class="slide"><p class="kicker">Source anchor</p><h2>What We Preserve and Modernize</h2><div class="two-col"><div class="card accent"><h3>From CS361</h3><p>Program modules, function vocabulary, variables, expressions, arrays, objects, and the document object.</p></div><div class="card gold"><h3>Modern course code</h3><p>External files, <code>defer</code>, <code>const</code>/<code>let</code>, strict equality, and console-first debugging.</p></div></div></section>
+<section class="slide"><p class="kicker">Learning outcomes</p><h2>By the End You Can</h2><ul><li>Explain the roles of HTML, CSS, and JavaScript.</li><li>Write a deferred external script with variables, types, operators, and conditions.</li><li>Use <code>for</code> and <code>while</code> loops for small browser tasks.</li><li>Predict output and distinguish syntax, runtime, and logic errors.</li><li>Use the DevTools Console to test a short script.</li></ul></section>
+<section class="slide"><p class="kicker">Agenda</p><h2>From Values to Decisions</h2><ol class="agenda-list"><li>Where JavaScript fits</li><li>Variables, types, and strings</li><li>Operators and comparisons</li><li>Conditions and loops</li><li>Console debugging</li></ol></section>
+<section class="slide"><p class="kicker">Mental model</p><h2>Three Jobs, One Browser</h2><figure class="browser-preview"><img src="../../../assets/images/week07-js-model.svg" alt="Diagram showing HTML structure, CSS presentation, and JavaScript behavior coming together in the browser." style="width:100%;height:auto"><figcaption>Do not ask JavaScript to do a job that belongs in HTML or CSS.</figcaption></figure></section>
+<section class="slide"><p class="kicker">Script placement</p><h2>From Inline to External</h2><div class="two-col"><div class="card gold"><h3>Historical/source pattern</h3><div class="code-card"><div class="code-label"><span>HTML</span><span>Example</span></div><pre><code>&lt;button onclick=&quot;sayHello()&quot;&gt;Say hello&lt;/button&gt;
+&lt;script&gt;
+  function sayHello() {
+    alert(&quot;Hello&quot;);
+  }
+&lt;/script&gt;</code></pre></div></div><div class="card accent"><h3>Modern course pattern</h3><div class="code-card"><div class="code-label"><span>HTML</span><span>Example</span></div><pre><code>&lt;button id=&quot;helloButton&quot;&gt;Say hello&lt;/button&gt;
+&lt;script src=&quot;script.js&quot; defer&gt;&lt;/script&gt;</code></pre></div><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const button = document.querySelector(&quot;#helloButton&quot;);
+button.addEventListener(&quot;click&quot;, () =&gt; {
+  console.log(&quot;Hello&quot;);
+});</code></pre></div></div></div></section>
+<section class="slide"><p class="kicker">Statements</p><h2>A Script Is a Sequence of Statements</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>// A statement performs an action.
+const course = &quot;CS 0135&quot;;
+console.log(course);
+console.log(&quot;Ready&quot;);</code></pre></div><p>Semicolons are optional in many cases, but consistent endings help beginners read statements.</p></section>
+<section class="slide"><p class="kicker">Variables</p><h2>const, let, and Historical var</h2><div class="visual-grid"><div class="card accent"><h3>const</h3><p>Use when the binding will not be reassigned.</p></div><div class="card gold"><h3>let</h3><p>Use when the value will change.</p></div><div class="card"><h3>var</h3><p>The source deck uses it. Recognize it as historical function-scoped syntax; do not choose it for new course code.</p></div></div></section>
+<section class="slide"><p class="kicker">Identifiers</p><h2>Names Help Humans Debug</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const studentName = &quot;Aisha&quot;;
+let visitCount = 1;
+visitCount = visitCount + 1;</code></pre></div><ul><li>Start with a letter, underscore, or dollar sign.</li><li>Use meaningful camelCase names.</li><li>JavaScript is case-sensitive.</li></ul></section>
+<section class="slide"><p class="kicker">Types</p><h2>Primitive Values at a Glance</h2><div class="visual-grid"><div class="card accent"><h3>string</h3><p>Text such as <code>"Week 7"</code>.</p></div><div class="card gold"><h3>number</h3><p>Integers and decimal values.</p></div><div class="card"><h3>boolean</h3><p><code>true</code> or <code>false</code>.</p></div><div class="card"><h3>undefined</h3><p>A missing value; handle it intentionally.</p></div></div></section>
+<section class="slide"><p class="kicker">Types</p><h2>Ask the Runtime with typeof</h2><div class="code-card"><div class="code-label"><span>Console</span><span>Example</span></div><pre><code>const title = &quot;Web Programming&quot;;
+const hours = 3;
+const ready = true;
+
+console.log(typeof title);
+console.log(typeof hours);
+console.log(typeof ready);</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>string
+number
+boolean</code></pre></div></section>
+<section class="slide"><p class="kicker">Strings</p><h2>Template Literals Read Like Sentences</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const name = &quot;Maha&quot;;
+const week = 7;
+const message = `Hello ${name} - Week ${week`;
+console.log(message);</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>Hello Maha - Week 7</code></pre></div><p>Use backticks when a string needs embedded expressions or line breaks.</p></section>
+<section class="slide"><p class="kicker">Numbers</p><h2>Arithmetic Is Still an Expression</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const price = 24;
+const quantity = 3;
+const subtotal = price * quantity;
+const tax = subtotal * 0.15;
+console.log(subtotal + tax);</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>82.8</code></pre></div><p>Choose names that expose the calculation, then format output at the boundary.</p></section>
+<section class="slide"><p class="kicker">Booleans</p><h2>Comparisons Produce true or false</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const score = 78;
+console.log(score &gt;= 50);
+console.log(score === 100);
+console.log(score !== 0);</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>true
+false
+true</code></pre></div></section>
+<section class="slide"><p class="kicker">Operators</p><h2>Assignment Is Not Comparison</h2><div class="two-col"><div class="card gold"><h3>Assignment</h3><p><code>=</code> stores a value: <code>score = 80</code>.</p></div><div class="card accent"><h3>Comparison</h3><p><code>===</code> asks whether value and type match: <code>score === 80</code>.</p></div></div><p class="callout">A single <code>=</code> inside a condition is usually a bug.</p></section>
+<section class="slide"><p class="kicker">Operators</p><h2>== Versus ===</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>console.log(5 == &quot;5&quot;);
+console.log(5 === &quot;5&quot;);
+console.log(5 !== &quot;5&quot;);</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>true
+false
+true</code></pre></div><p>Loose equality converts types. Strict equality is predictable and is the course default.</p></section>
+<section class="slide"><p class="kicker">Precedence</p><h2>Read the Expression in Steps</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const result = 2 + 3 * 4;
+const grouped = (2 + 3) * 4;
+console.log(result);
+console.log(grouped);</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>14
+20</code></pre></div><p>Parentheses make the intended order visible.</p></section>
+<section class="slide"><p class="kicker">Input</p><h2>User Input: Source and Modern Boundaries</h2><div class="two-col"><div class="card gold"><h3>Source/demo</h3><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const name = prompt(&quot;Your name?&quot;);
+alert(&quot;Hello &quot; + name);</code></pre></div></div><div class="card accent"><h3>Course practice</h3><p>Use a labeled HTML input and read its value after an event. It is easier to test, style, and make accessible.</p></div></div></section>
+<section class="slide"><p class="kicker">Conditions</p><h2>if Chooses One Path</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const score = 72;
+
+if (score &gt;= 50) {
+  console.log(&quot;Pass&quot;);
+}</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>Pass</code></pre></div></section>
+<section class="slide"><p class="kicker">Conditions</p><h2>else if Checks in Order</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const score = 86;
+let grade;
+
+if (score &gt;= 90) {
+  grade = &quot;A&quot;;
+} else if (score &gt;= 75) {
+  grade = &quot;B&quot;;
+} else {
+  grade = &quot;C or below&quot;;
+}
+
+console.log(grade);</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>B</code></pre></div><p>Put the most specific or highest threshold first when ranges overlap.</p></section>
+<section class="slide"><p class="kicker">Conditions</p><h2>switch for One Known Choice</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const day = &quot;Monday&quot;;
+
+switch (day) {
+  case &quot;Monday&quot;:
+    console.log(&quot;Start&quot;);
+    break;
+  case &quot;Friday&quot;:
+    console.log(&quot;Finish&quot;);
+    break;
+  default:
+    console.log(&quot;Regular day&quot;);
+}</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>Start</code></pre></div><p><code>break</code> prevents accidental fall-through.</p></section>
+<section class="slide"><p class="kicker">Loops</p><h2>for Repeats a Known Count</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>for (let count = 1; count &lt;= 3; count += 1) {
+  console.log(`Step ${count`);
+}</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>Step 1
+Step 2
+Step 3</code></pre></div></section>
+<section class="slide"><p class="kicker">Loops</p><h2>while Repeats Until a Condition Changes</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>let attempts = 0;
+
+while (attempts &lt; 3) {
+  console.log(attempts);
+  attempts += 1;
+}</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>0
+1
+2</code></pre></div><p>Initialization, condition, body, and update must work together.</p></section>
+<section class="slide"><p class="kicker">Trace</p><h2>Predict Before You Run</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>let total = 0;
+
+for (let n = 1; n &lt;= 4; n += 1) {
+  total += n;
+}
+console.log(total);</code></pre></div><details class="callout"><summary>Reveal answer</summary><p>The values added are 1, 2, 3, and 4. The final output is <code>10</code>.</p></details></section>
+<section class="slide"><p class="kicker">Errors</p><h2>Three Useful Error Categories</h2><div class="visual-grid"><div class="card gold"><h3>Syntax</h3><p>The code cannot be parsed, such as a missing brace.</p></div><div class="card accent"><h3>Runtime</h3><p>The script starts but fails during execution, such as calling a missing function.</p></div><div class="card"><h3>Logic</h3><p>The script runs but computes or displays the wrong result.</p></div></div></section>
+<section class="slide"><p class="kicker">DevTools</p><h2>Console as a Scratchpad</h2><div class="code-card"><div class="code-label"><span>Console</span><span>Example</span></div><pre><code>const price = 12;
+const quantity = 4;
+price * quantity</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>48</code></pre></div><ul><li>Read the first error, not the last symptom.</li><li>Log one value at a time.</li><li>Reload after changing the script.</li></ul></section>
+<section class="slide"><p class="kicker">Debug</p><h2>Repair the Missing Update</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>let count = 1;
+
+while (count &lt;= 3) {
+  console.log(count);
+  // What line is missing?
+}</code></pre></div><details class="callout"><summary>Reveal a repair</summary><p>Add <code>count += 1;</code>. Without an update, the condition never becomes false.</p></details></section>
+<section class="slide"><p class="kicker">Modern script</p><h2>A Complete Small Script</h2><div class="code-card"><div class="code-label"><span>script.js</span><span>Example</span></div><pre><code>const priceInput = document.querySelector(&quot;#price&quot;);
+const quantityInput = document.querySelector(&quot;#quantity&quot;);
+const output = document.querySelector(&quot;#output&quot;);
+
+const price = Number(priceInput.value);
+const quantity = Number(quantityInput.value);
+const total = price * quantity;
+
+output.textContent = `Total: ${total.toFixed(2)}`;</code></pre></div><p>Week 8 will add events and validation around this pattern.</p></section>
+<section class="slide"><p class="kicker">Your turn</p><h2>Modify, Test, Explain</h2><div class="turn-card"><ol><li>Change the pass mark from 50 to 60.</li><li>Predict the output for scores 49, 60, and 90.</li><li>Replace a repeated message with a template literal.</li><li>Use the Console to verify each case.</li></ol></div></section>
+<section class="slide"><p class="kicker">Lab</p><h2>Build the Browser Calculator</h2><div class="two-col"><div class="card accent"><h3>Student lab</h3><ul><li>Use an external deferred script.</li><li>Read two values from the page.</li><li>Calculate subtotal and a simple status.</li><li>Log intermediate values.</li></ul></div><div class="card gold"><h3>Private notes</h3><p>Do not expose midterm questions or answers. Keep the official midterm label in the schedule only.</p></div></div></section>
+<section class="slide"><p class="kicker">Recap</p><h2>JavaScript Makes a Decision Visible</h2><p class="lede">Values become expressions; expressions become conditions; conditions and loops become behavior.</p><div class="visual-grid"><div class="card accent"><h3>Next</h3><p>Functions, arrays, objects, and the DOM.</p></div><div class="card gold"><h3>Habit</h3><p>Predict, run, inspect, explain.</p></div><div class="card"><h3>Rule</h3><p>Prefer clear modern code over clever shortcuts.</p></div></div></section>
+<section class="slide"><p class="kicker">Exit ticket</p><h2>Before You Leave</h2><ol><li>Why use <code>defer</code> on an external script?</li><li>What is the difference between <code>==</code> and <code>===</code>?</li><li>What makes a loop terminate?</li><li>Which error category is hardest to see without testing?</li></ol><p class="callout">The official Midterm Exam remains on the course schedule; no exam questions are included here.</p></section></div><div class="controls" aria-label="Slide controls"><a class="home-link" href="../../../index.html">Course Home</a><div class="slide-status"><div>Week 7 - <span data-current-slide>1</span>/<span data-total-slides></span></div><div class="progress-track" aria-hidden="true"><span data-progress-bar></span></div></div><div class="control-buttons"><button type="button" data-prev aria-label="Previous slide">Prev</button><button type="button" data-next aria-label="Next slide">Next</button></div></div></main></body></html>

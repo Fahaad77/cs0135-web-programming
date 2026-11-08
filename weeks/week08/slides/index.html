@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 8 Slides - CS 0135</title><link rel="stylesheet" href="../../../assets/css/slides.css"><script src="../../../assets/js/slides.js" defer></script></head><body><a class="skip-link" href="#slides">Skip to slides</a><main class="deck-shell" aria-label="Week 8 Slides"><div id="slides" class="slide-frame"><section class="slide slide--cover"><p class="kicker">Week 8 - CS 0135</p><h1>JavaScript DOM, Events, Functions, Arrays, and Objects</h1><p class="lede">Turn page structure into an interactive, testable interface.</p><p class="callout">Project checkpoint: interactive feature</p></section>
+<section class="slide"><p class="kicker">Source anchor</p><h2>What This Week Connects</h2><div class="visual-grid"><div class="card accent"><h3>CS361 functions</h3><p>Reusable actions with parameters, return values, and local scope.</p></div><div class="card gold"><h3>CS361 arrays and objects</h3><p>Collections and named data that can become interface records.</p></div><div class="card"><h3>DOM deck</h3><p>Nodes, trees, selection, modification, and events from PDF pages 393-410.</p></div></div></section>
+<section class="slide"><p class="kicker">Learning outcomes</p><h2>By the End You Can</h2><ul><li>Write functions with parameters and return values.</li><li>Use arrays and objects to organize project data.</li><li>Connect HTML structure to the DOM tree.</li><li>Select, update, and create elements with modern DOM methods.</li><li>Handle events and provide accessible validation feedback.</li></ul></section>
+<section class="slide"><p class="kicker">Agenda</p><h2>From Reusable Code to User Action</h2><ol class="agenda-list"><li>Functions and scope</li><li>Arrays and objects</li><li>HTML as a DOM tree</li><li>Selection and updates</li><li>Events and form validation</li></ol></section>
+<section class="slide"><p class="kicker">Functions</p><h2>Modular Programming</h2><div class="two-col"><div class="card accent"><h3>Source idea</h3><p>Build large programs from small, simple pieces. Write a function once, invoke it where needed.</p></div><div class="card gold"><h3>Project payoff</h3><p>A function such as <code>renderCard()</code> gives one place to improve a repeated interface.</p></div></div></section>
+<section class="slide"><p class="kicker">Functions</p><h2>Declaration, Call, and Return</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>function square(number) {
+  return number * number;
+}
+
+const result = square(5);
+console.log(result);</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>25</code></pre></div><p>Parameters are local names; arguments are the values supplied at the call.</p></section>
+<section class="slide"><p class="kicker">Functions</p><h2>Parameters Make Code Reusable</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>function greet(name, course) {
+  return `Hello ${name} - welcome to ${course}.`;
+}
+
+console.log(greet(&quot;Aisha&quot;, &quot;CS 0135&quot;));</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>Hello Aisha - welcome to CS 0135.</code></pre></div></section>
+<section class="slide"><p class="kicker">Functions</p><h2>Scope: Where a Name Exists</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>function makeMessage() {
+  const message = &quot;Inside&quot;;
+  return message;
+}
+
+console.log(makeMessage());
+// console.log(message); // ReferenceError</code></pre></div><p>A local variable belongs to its function block. Keep shared state small and obvious.</p></section>
+<section class="slide"><p class="kicker">Arrays</p><h2>Arrays Are Ordered Collections</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const topics = [&quot;HTML&quot;, &quot;CSS&quot;, &quot;JavaScript&quot;];
+console.log(topics[0]);
+console.log(topics.length);</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>HTML
+3</code></pre></div><p>Indexes start at 0. The last index is <code>length - 1</code>.</p></section>
+<section class="slide"><p class="kicker">Arrays</p><h2>Adding and Removing Values</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const tasks = [&quot;HTML&quot;, &quot;CSS&quot;];
+
+tasks.push(&quot;JavaScript&quot;);
+const first = tasks.shift();
+
+console.log(first);
+console.log(tasks);</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>HTML
+[ 'CSS', 'JavaScript' ]</code></pre></div></section>
+<section class="slide"><p class="kicker">Arrays</p><h2>Iteration: forEach</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const scores = [72, 84, 91];
+
+scores.forEach((score, index) =&gt; {
+  console.log(`Score ${index + 1}: ${score}`);
+});</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>Score 1: 72
+Score 2: 84
+Score 3: 91</code></pre></div><p>Use <code>forEach()</code> when you want an action for each item.</p></section>
+<section class="slide"><p class="kicker">Arrays</p><h2>map and filter: Two Small Transformations</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const scores = [48, 72, 91];
+
+const doubled = scores.map((score) =&gt; score * 2);
+const passes = scores.filter((score) =&gt; score &gt;= 50);
+
+console.log(doubled);
+console.log(passes);</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>[ 96, 144, 182 ]
+[ 72, 91 ]</code></pre></div><p>These methods return new arrays; they do not silently change the original.</p></section>
+<section class="slide"><p class="kicker">Arrays</p><h2>push, pop, and Replacement</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>let students = ["Yehia", "Dina", "Ali"];
+students.push("Habiba");
+students.pop();
+students[1] = "Sara";
+console.log(students);</code></pre><div class="code-label"><span>Console Output</span></div><pre><code>[ "Yehia", "Sara", "Ali" ]</code></pre></div><p class="callout">Use <code>push()</code> to append and <code>pop()</code> to remove the last value. Avoid assigning far beyond the current length when you mean to append.</p></section>
+<section class="slide"><p class="kicker">Arrays of objects</p><h2>filter() Versus find()</h2><div class="two-col"><div class="card accent"><h3>filter()</h3><p>Returns every matching object in a new array. The result can be empty.</p></div><div class="card gold"><h3>find()</h3><p>Returns the first matching object, or <code>undefined</code> when there is no match.</p></div></div><pre><code>const students = [
+  { name: "Yehia", gender: "male", mark: 85 },
+  { name: "Dina", gender: "female", mark: 92 },
+  { name: "Ali", gender: "male", mark: 55 }
+];
+const males = students.filter((s) =&gt; s.gender === "male");
+const found = students.find((s) =&gt; s.name === "Yehia");</code></pre></section>
+<section class="slide"><p class="kicker">Modern syntax</p><h2>Spread and Destructuring</h2><div class="two-col"><div class="card accent"><h3>Spread</h3><p><code>...</code> expands values into a new array.</p><pre><code>const names = ["Yehia", "Dina"];
+const extendedNames = [...names, "Ali"];
+console.log(extendedNames);</code></pre></div><div class="card gold"><h3>Destructuring</h3><p>Extracts named properties into variables.</p><pre><code>const userData = {
+  name: "Yehia",
+  address: "Riyadh",
+  phone: "0501234567"
+};
+const { name, address, phone } = userData;
+console.log(name);
+console.log(address);</code></pre></div></div><p class="callout">The property names must match. An absent property produces <code>undefined</code>.</p></section>
+<section class="slide"><p class="kicker">Objects</p><h2>Object Literals Describe One Record</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const student = {
+  name: &quot;Maha&quot;,
+  section: &quot;120&quot;,
+  active: true
+};
+
+console.log(student.name);
+console.log(student[&quot;section&quot;]);</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>Maha
+120</code></pre></div></section>
+<section class="slide"><p class="kicker">Objects</p><h2>Nested Properties</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const student = {
+  name: "Yehia",
+  age: 18,
+  marks: { science: 20, math: 75 }
+};
+
+console.log(student.name);
+console.log(student.marks.math);
+console.log(student.marks.science);</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>Yehia
+75
+20</code></pre></div><p>Use another dot to reach a property inside a nested object, such as <code>student.marks.science</code>.</p></section>
+<section class="slide"><p class="kicker">Objects</p><h2>Properties and Methods</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const card = {
+  title: &quot;Week 8&quot;,
+  describe() {
+    return `Learning ${this.title}`;
+  }
+};
+
+console.log(card.describe());</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>Learning Week 8</code></pre></div><p>Keep the object example small. <code>this</code> refers to the object during this method call.</p></section>
+<section class="slide"><p class="kicker">Bridge</p><h2>From CSS Inheritance to the DOM</h2><div class="two-col"><div class="card gold"><h3>Careful connection</h3><p>The supplied tree figure explains CSS inheritance. It is not itself a complete DOM lesson.</p></div><div class="card accent"><h3>New question</h3><p>How can JavaScript use the browser's document tree to find and update a node?</p></div></div></section>
+<section class="slide"><p class="kicker">DOM</p><h2>HTML Becomes a Tree</h2><figure class="browser-preview"><img src="../../../assets/images/week08-dom-tree.svg" alt="Original DOM diagram showing document branching to body, main, button, heading, paragraph, text, and attributes." style="width:100%;height:auto"><figcaption>Elements, text, and attributes are represented as nodes with relationships.</figcaption></figure></section>
+<section class="slide"><p class="kicker">DOM</p><h2>Selecting Elements</h2><div class="two-col"><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const title = document.getElementById(&quot;page-title&quot;);
+const button = document.querySelector(&quot;.save-button&quot;);
+const cards = document.querySelectorAll(&quot;.card&quot;);</code></pre></div><div class="card accent"><h3>Modern default</h3><p>Use <code>querySelector()</code> for one match and <code>querySelectorAll()</code> for a collection. Recognize <code>getElementById()</code> from the source deck.</p></div></div></section>
+<section class="slide"><p class="kicker">DOM</p><h2>Read and Update textContent</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const output = document.querySelector(&quot;#output&quot;);
+const name = &quot;Aisha&quot;;
+
+output.textContent = `Hello, ${name}!`;</code></pre></div><p><code>textContent</code> inserts text safely. It does not interpret the value as HTML.</p></section>
+<section class="slide"><p class="kicker">DOM</p><h2>Classes Are State</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const panel = document.querySelector(&quot;.panel&quot;);
+
+panel.classList.add(&quot;is-visible&quot;);
+panel.classList.toggle(&quot;is-highlighted&quot;);
+panel.classList.remove(&quot;is-hidden&quot;);</code></pre></div><p>Let CSS describe the appearance of a state; let JavaScript add or remove the state class.</p></section>
+<section class="slide"><p class="kicker">DOM</p><h2>Create and Insert a Node</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const item = document.createElement(&quot;li&quot;);
+item.textContent = &quot;Test with DevTools&quot;;
+
+document.querySelector(&quot;#tasks&quot;).append(item);</code></pre></div><p>The source deck also shows <code>createTextNode()</code> and <code>appendChild()</code>. Modern <code>append()</code> is convenient for this beginner case.</p></section>
+<section class="slide"><p class="kicker">Events</p><h2>An Event Is Something That Happened</h2><div class="visual-grid"><div class="card accent"><h3>click</h3><p>A user activates a button or link.</p></div><div class="card gold"><h3>input</h3><p>A field's value changes as the user types.</p></div><div class="card"><h3>change</h3><p>A control commits a new value.</p></div><div class="card"><h3>submit</h3><p>A form is submitted and needs a clear response.</p></div></div></section>
+<section class="slide"><p class="kicker">Events</p><h2>Listen with addEventListener</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const button = document.querySelector(&quot;#save&quot;);
+
+button.addEventListener(&quot;click&quot;, (event) =&gt; {
+  console.log(&quot;Saved&quot;, event.currentTarget.id);
+});</code></pre></div><p>Keep behavior in JavaScript instead of inline <code>onclick</code> attributes.</p></section>
+<section class="slide"><p class="kicker">Events</p><h2>The Event Object Gives Context</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const field = document.querySelector(&quot;#name&quot;);
+
+field.addEventListener(&quot;input&quot;, (event) =&gt; {
+  console.log(event.target.value);
+});</code></pre></div><p><code>event.target</code> is the element that produced the event. <code>currentTarget</code> is the element whose listener is running.</p></section>
+<section class="slide"><p class="kicker">Forms</p><h2>Submit Without Losing the Page</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const form = document.querySelector(&quot;#signup&quot;);
+const message = document.querySelector(&quot;#message&quot;);
+
+form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+  event.preventDefault();
+  message.textContent = &quot;Form checked.&quot;;
+});</code></pre></div><p>Prevent the default navigation only when your script will provide an equivalent, accessible result.</p></section>
+<section class="slide"><p class="kicker">Validation</p><h2>Clear Feedback Is Part of the Interface</h2><div class="two-col"><div class="card accent"><h3>Good feedback</h3><ul><li>Names the field.</li><li>Explains what to change.</li><li>Appears near the field.</li><li>Is available as text.</li></ul></div><div class="card gold"><h3>Avoid</h3><ul><li>Color alone.</li><li>Only an icon.</li><li>Silently blocking submit.</li><li>Clearing the user's input.</li></ul></div></div></section>
+<section class="slide"><p class="kicker">Forms</p><h2>A Small Accessible Validator</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const form = document.querySelector(&quot;#contact&quot;);
+const nameField = document.querySelector(&quot;#name&quot;);
+const error = document.querySelector(&quot;#name-error&quot;);
+
+form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+  error.textContent = &quot;&quot;;
+  nameField.removeAttribute(&quot;aria-invalid&quot;);
+
+  if (nameField.value.trim() === &quot;&quot;) {
+    event.preventDefault();
+    error.textContent = &quot;Enter your name.&quot;;
+    nameField.setAttribute(&quot;aria-invalid&quot;, &quot;true&quot;);
+    nameField.focus();
+  }
+});</code></pre></div></section>
+<section class="slide"><p class="kicker">Integrated</p><h2>Render Records into the Page</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const topics = [
+  { title: &quot;HTML&quot;, status: &quot;complete&quot; },
+  { title: &quot;JavaScript&quot;, status: &quot;current&quot; }
+];
+
+const list = document.querySelector(&quot;#topics&quot;);
+
+topics.forEach((topic) =&gt; {
+  const item = document.createElement(&quot;li&quot;);
+item.textContent = `${topic.title}: ${topic.status}`;
+  list.append(item);
+});</code></pre></div><p>Use text nodes for untrusted data. Avoid building HTML strings from user input.</p></section>
+<section class="slide"><p class="kicker">Predict</p><h2>What Is the Final Text?</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const values = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;];
+const selected = values.filter((value) =&gt; value !== &quot;B&quot;);
+console.log(selected.join(&quot; - &quot;));</code></pre></div><details class="callout"><summary>Reveal answer</summary><p><code>A - C</code>. <code>filter()</code> keeps values that pass the condition.</p></details></section>
+<section class="slide"><p class="kicker">Debug</p><h2>Find the Event Bug</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const button = document.querySelector(&quot;#open&quot;);
+const panel = document.querySelector(&quot;#panel&quot;);
+
+button.addEventListener(&quot;click&quot;, showPanel);
+
+function showPanel() {
+  panel.classList.add(&quot;open&quot;);
+}</code></pre></div><ol><li>What must exist in the HTML for this to work?</li><li>What would <code>querySelector()</code> return if the id is wrong?</li><li>Which DevTools panel helps inspect the class change?</li></ol></section>
+<section class="slide"><p class="kicker">Your turn</p><h2>Add a Meaningful Project Feature</h2><div class="turn-card"><ol><li>Choose a repeated project record: cards, tasks, events, or resources.</li><li>Represent one record as an object and several as an array.</li><li>Render the records with text nodes.</li><li>Add one event and one validation message.</li></ol></div></section>
+<section class="slide"><p class="kicker">Your turn</p><h2>Delivered Student Practice</h2><div class="turn-card"><ol><li>Create an array containing three student objects with <code>name</code> and <code>mark</code>.</li><li>Print all names with a loop or <code>forEach()</code>.</li><li>Use <code>filter()</code> to select marks of 60 or above.</li><li>Use <code>map()</code> to create a new array with marks increased by five.</li><li>Use <code>find()</code> to locate one named student.</li></ol></div><p class="callout">Predict the output before running the program.</p></section>
+<section class="slide"><p class="kicker">Lab</p><h2>Make the Project Interactive</h2><div class="two-col"><div class="card accent"><h3>Required</h3><ul><li>External deferred JavaScript.</li><li>At least one function.</li><li>Array of student objects, including filter(), map(), find(), and forEach().</li><li>DOM update and event listener.</li></ul></div><div class="card gold"><h3>Accessibility</h3><ul><li>Use real buttons and labels.</li><li>Keep keyboard focus visible.</li><li>Use text feedback with clear wording.</li><li>Do not make color the only status.</li></ul></div></div></section>
+<section class="slide"><p class="kicker">Recap</p><h2>The Interaction Loop</h2><p class="lede">Select a node, listen for an event, update state, and render a clear result.</p><div class="visual-grid"><div class="card accent"><h3>Data</h3><p>Arrays and objects hold project information.</p></div><div class="card gold"><h3>DOM</h3><p>Selectors and textContent change the page.</p></div><div class="card"><h3>Events</h3><p>Listeners connect user action to behavior.</p></div></div></section>
+<section class="slide"><p class="kicker">Exit ticket</p><h2>Before You Leave</h2><ol><li>What is the difference between a parameter and an argument? Which method returns the first matching student?</li><li>Why does an index start at 0?</li><li>Why is <code>textContent</code> safer than inserting untrusted HTML?</li><li>When should a submit handler call <code>preventDefault()</code>?</li></ol><p class="callout">Submit: one interactive project feature with a short explanation.</p></section></div><div class="controls" aria-label="Slide controls"><a class="home-link" href="../../../index.html">Course Home</a><div class="slide-status"><div>Week 8 - <span data-current-slide>1</span>/<span data-total-slides></span></div><div class="progress-track" aria-hidden="true"><span data-progress-bar></span></div></div><div class="control-buttons"><button type="button" data-prev aria-label="Previous slide">Prev</button><button type="button" data-next aria-label="Next slide">Next</button></div></div></main></body></html>

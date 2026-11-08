@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Modern media pipeline</title>
+  <desc id="desc">A browser loads media, presents controls and captions, and adapts the media container to the viewport.</desc>
+  <rect width="1200" height="430" fill="#fbfaf7"/>
+  <g font-family="Arial, sans-serif" fill="#101820">
+    <text x="70" y="65" font-size="30" font-weight="700">One accessible media component</text>
+    <g stroke="#007c6c" stroke-width="4" fill="#e5f3ef">
+      <rect x="70" y="130" width="220" height="150" rx="16"/>
+      <rect x="370" y="130" width="220" height="150" rx="16"/>
+      <rect x="670" y="130" width="220" height="150" rx="16"/>
+      <rect x="970" y="130" width="160" height="150" rx="16" fill="#fff3d6" stroke="#b78b20"/>
+    </g>
+    <g font-size="23" text-anchor="middle">
+      <text x="180" y="185">HTML media</text><text x="180" y="222">audio/video</text>
+      <text x="480" y="185">Sources</text><text x="480" y="222">formats + poster</text>
+      <text x="780" y="185">Access</text><text x="780" y="222">controls + captions</text>
+      <text x="1050" y="185">Responsive</text><text x="1050" y="222">layout</text>
+    </g>
+    <g fill="#b78b20" font-size="46" font-weight="700" text-anchor="middle"><text x="330" y="220">&#8594;</text><text x="630" y="220">&#8594;</text><text x="930" y="220">&#8594;</text></g>
+    <text x="70" y="365" font-size="22">The browser handles playback; HTML, captions, and CSS make the experience usable.</text>
+  </g>
+</svg>

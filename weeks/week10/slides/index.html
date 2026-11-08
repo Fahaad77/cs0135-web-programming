@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 10 Slides - CS 0135</title><link rel="stylesheet" href="../../../assets/css/slides.css"><script src="../../../assets/js/slides.js" defer></script></head><body><a class="skip-link" href="#slides">Skip to slides</a><main class="deck-shell" aria-label="Week 10 Slides"><div id="slides" class="slide-frame"><section class="slide slide--cover"><p class="kicker">Week 10 - CS 0135</p><h1>PHP Fundamentals and Form Processing</h1><p class="lede">Move from browser-only pages to validated, escaped server responses.</p><p class="callout">Project checkpoint: lab/class assignment</p></section>
+<section class="slide"><p class="kicker">Learning outcomes</p><h2>By the End You Can</h2><ul><li>Explain client-side versus server-side execution.</li><li>Write a PHP 8 file with variables, conditions, loops, and functions.</li><li>Receive GET or POST form data safely.</li><li>Validate, trim, and escape user input.</li><li>Use a small session feature with <code>session_start()</code>.</li></ul></section>
+<section class="slide"><p class="kicker">Agenda</p><h2>A Form Crosses a Trust Boundary</h2><ol class="agenda-list"><li>What PHP does on the server</li><li>PHP syntax and control flow</li><li>Forms and request data</li><li>Validation and escaping</li><li>Sessions, testing, and lab checkpoint</li></ol></section>
+<section class="slide"><p class="kicker">Mental model</p><h2>Client Side vs Server Side</h2><figure class="browser-preview"><img src="../../../assets/images/week10-server-form-flow.svg" alt="Diagram showing a browser form, request, PHP validation and escaping, and returned HTML." style="width:100%;height:auto"><figcaption>The browser sends input; PHP decides what the response contains.</figcaption></figure></section>
+<section class="slide"><p class="kicker">PHP role</p><h2>What PHP Does</h2><div class="visual-grid"><div class="card accent"><h3>Runs on the server</h3><p>The PHP interpreter executes before the browser receives the response.</p></div><div class="card gold"><h3>Builds HTML</h3><p>The output sent to the browser is normally HTML, not PHP source code.</p></div><div class="card"><h3>Processes input</h3><p>PHP can read request values, validate them, and choose a response.</p></div></div></section>
+<section class="slide"><p class="kicker">PHP structure</p><h2>A PHP File Has Two Languages</h2><div class="code-card"><div class="code-label"><span>PHP + HTML</span><span>Example</span></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;body&gt;
+  &lt;h1&gt;&lt;?php echo &quot;Hello, PHP!&quot;; ?&gt;&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><p>PHP blocks begin with <code>&lt;?php</code>. Modern PHP code in this course uses PHP 8 syntax.</p></section>
+<section class="slide"><p class="kicker">Output</p><h2>echo Sends Output to the Response</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php
+$name = &quot;Aisha&quot;;
+echo &quot;Hello, &quot; . $name . &quot;!&quot;;
+?&gt;</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>Hello, Aisha!</code></pre></div><p><code>print</code> also exists in the source presentation; use <code>echo</code> for ordinary output.</p></section>
+<section class="slide"><p class="kicker">Variables</p><h2>Variables Begin with $</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php
+$course = &quot;CS 0135&quot;;
+$hours = 3;
+$ready = true;
+
+echo $course;
+?&gt;</code></pre></div><ul><li>PHP variable names are case-sensitive.</li><li>The value determines the type at runtime.</li><li>Use meaningful names.</li></ul></section>
+<section class="slide"><p class="kicker">Types</p><h2>Basic Values and Arrays</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php
+$title = &quot;Web&quot;;
+$count = 3;
+$active = true;
+$topics = [&quot;HTML&quot;, &quot;CSS&quot;, &quot;JavaScript&quot;];
+echo $topics[0];
+?&gt;</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>HTML</code></pre></div><p>Keep associative arrays for named fields and indexed arrays for ordered values.</p></section>
+<section class="slide"><p class="kicker">Conditions</p><h2>Choose a Server Response</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php
+$mark = 72;
+
+if ($mark &gt;= 50) {
+    echo &quot;Pass&quot;;
+} else {
+    echo &quot;Review&quot;;
+}
+?&gt;</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>Pass</code></pre></div></section>
+<section class="slide"><p class="kicker">Loops</p><h2>Repeat on the Server</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php
+$topics = [&quot;HTML&quot;, &quot;CSS&quot;, &quot;JavaScript&quot;];
+
+foreach ($topics as $topic) {
+    echo htmlspecialchars($topic) . &quot;&lt;br&gt;&quot;;
+}
+?&gt;</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>HTML
+CSS
+JavaScript</code></pre></div><p>Loops can generate repeated HTML, but every value still needs safe output handling.</p></section>
+<section class="slide"><p class="kicker">Functions</p><h2>Small Functions Reduce Repetition</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php
+function greeting(string $name): string {
+    return &quot;Hello, &quot; . $name;
+}
+
+echo greeting(&quot;Maha&quot;);
+?&gt;</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>Hello, Maha</code></pre></div><p>Type declarations are shown as a modern PHP 8 option; students may first focus on parameters and return values.</p></section>
+<section class="slide"><p class="kicker">Forms</p><h2>GET and POST Are Request Methods</h2><div class="two-col"><div class="card gold"><h3>GET</h3><p>Values appear in the URL. Useful for simple searches and links.</p></div><div class="card accent"><h3>POST</h3><p>Values are sent in the request body. Useful for form submissions; it is not automatically secure.</p></div></div><p class="callout">Neither method validates input for you.</p></section>
+<section class="slide"><p class="kicker">Forms</p><h2>An Accessible HTML Form</h2><div class="code-card"><div class="code-label"><span>HTML</span><span>Example</span></div><pre><code>&lt;form action=&quot;process.php&quot; method=&quot;post&quot;&gt;
+  &lt;label for=&quot;name&quot;&gt;Name&lt;/label&gt;
+  &lt;input id=&quot;name&quot; name=&quot;name&quot; required&gt;
+
+  &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+  &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; required&gt;
+
+  &lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+&lt;/form&gt;</code></pre></div><p>Labels, names, and an explicit method make the server contract visible.</p></section>
+<section class="slide"><p class="kicker">Request data</p><h2>Read POST Data Deliberately</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php
+$name = filter_input(
+    INPUT_POST,
+    &quot;name&quot;,
+    FILTER_UNSAFE_RAW
+);
+
+$name = trim($name ?? &quot;&quot;);
+?&gt;</code></pre></div><p><code>filter_input()</code> retrieves a request value. The null coalescing fallback handles a missing field; validation still follows.</p></section>
+<section class="slide"><p class="kicker">Validation</p><h2>Required Fields Need Rules</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php
+$errors = [];
+$name = trim(filter_input(
+    INPUT_POST, &quot;name&quot;, FILTER_UNSAFE_RAW
+) ?? &quot;&quot;);
+
+if ($name === &quot;&quot;) {
+    $errors[&quot;name&quot;] = &quot;Enter your name.&quot;;
+}
+?&gt;</code></pre></div><p>Server validation is required even when HTML uses <code>required</code>.</p></section>
+<section class="slide"><p class="kicker">Security</p><h2>Escape Before Rendering</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php
+$safeName = htmlspecialchars(
+    $name,
+    ENT_QUOTES | ENT_SUBSTITUTE,
+    &quot;UTF-8&quot;
+);
+
+echo &quot;&lt;p&gt;Hello, &quot; . $safeName . &quot;&lt;/p&gt;&quot;;
+?&gt;</code></pre></div><p><code>htmlspecialchars()</code> prevents a submitted value from becoming executable HTML in this output context.</p></section>
+<section class="slide"><p class="kicker">Security</p><h2>Unsafe Source Pattern, Safe Replacement</h2><div class="two-col"><div class="card gold"><div class="code-card"><div class="code-label"><span>Unsafe pattern</span><span>Example</span></div><pre><code>echo &quot;Hello &quot; . $_POST[&quot;name&quot;];</code></pre></div><p>Directly printing request data treats it as trusted.</p></div><div class="card accent"><div class="code-card"><div class="code-label"><span>Modern replacement</span><span>Example</span></div><pre><code>$name = trim(filter_input(
+    INPUT_POST, &quot;name&quot;, FILTER_UNSAFE_RAW
+) ?? &quot;&quot;);
+echo htmlspecialchars($name, ENT_QUOTES, &quot;UTF-8&quot;);</code></pre></div><p>Retrieve, normalize, validate, then escape.</p></div></div></section>
+<section class="slide"><p class="kicker">Forms</p><h2>Sticky Values Help the User</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;input
+  id=&quot;name&quot;
+  name=&quot;name&quot;
+  value=&quot;&lt;?= htmlspecialchars($name, ENT_QUOTES, &quot;UTF-8&quot;) ?&gt;&quot;
+&gt;</code></pre></div><p>When validation fails, preserve safe user input so the form is easier to correct.</p></section>
+<section class="slide"><p class="kicker">Forms</p><h2>Show Errors Near the Field</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php if (isset($errors[&quot;name&quot;])): ?&gt;
+  &lt;p id=&quot;name-error&quot; class=&quot;error&quot; role=&quot;alert&quot;&gt;
+    &lt;?= htmlspecialchars($errors[&quot;name&quot;], ENT_QUOTES, &quot;UTF-8&quot;) ?&gt;
+  &lt;/p&gt;
+&lt;?php endif; ?&gt;</code></pre></div><p>Connect the message with <code>aria-describedby</code> when appropriate.</p></section>
+<section class="slide"><p class="kicker">Sessions</p><h2>A Session Remembers One Visitor</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php
+session_start();
+
+$_SESSION[&quot;displayName&quot;] = &quot;Maha&quot;;
+echo &quot;Hello, &quot; . htmlspecialchars(
+    $_SESSION[&quot;displayName&quot;],
+    ENT_QUOTES,
+    &quot;UTF-8&quot;
+);
+?&gt;</code></pre></div><p>Call <code>session_start()</code> before output. Sessions are useful for a small preference or status message; they are not a database.</p></section>
+<section class="slide"><p class="kicker">Sessions</p><h2>A Small Session Feature</h2><div class="visual-grid"><div class="card accent"><h3>Request 1</h3><p>Validate a display name and store it in the session.</p></div><div class="card gold"><h3>Request 2</h3><p>Read the stored name and show a welcome message.</p></div><div class="card"><h3>Reset</h3><p>Offer a clear action that unsets the preference.</p></div></div></section>
+<section class="slide"><p class="kicker">Run</p><h2>Start the PHP Development Server</h2><div class="code-card"><div class="code-label"><span>Terminal</span><span>Example</span></div><pre><code>cd week10/lab/starter
+php -S localhost:8000</code></pre></div><p>Open <code>http://localhost:8000</code>. PHP must be served; opening a PHP file directly does not execute it.</p></section>
+<section class="slide"><p class="kicker">Test</p><h2>Use a Small Test Table</h2><div class="table-wrap"><table><thead><tr><th>Case</th><th>Input</th><th>Expected result</th></tr></thead><tbody><tr><td>Valid</td><td>Name + email</td><td>Success message</td></tr><tr><td>Missing</td><td>Blank name</td><td>Field error, value preserved</td></tr><tr><td>Unsafe text</td><td>&lt;strong&gt;test&lt;/strong&gt;</td><td>Displayed as text, not markup</td></tr><tr><td>Session</td><td>Valid name, reload</td><td>Preference remains</td></tr></tbody></table></div></section>
+<section class="slide"><p class="kicker">Predict</p><h2>What Will the Browser Receive?</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php
+$name = &quot;&lt;em&gt;Maha&lt;/em&gt;&quot;;
+echo htmlspecialchars($name, ENT_QUOTES, &quot;UTF-8&quot;);
+?&gt;</code></pre></div><details class="callout"><summary>Reveal answer</summary><p>The response contains visible text such as <code>&amp;lt;em&amp;gt;Maha&amp;lt;/em&amp;gt;</code>. The browser does not interpret the submitted value as an element.</p></details></section>
+<section class="slide"><p class="kicker">Debug</p><h2>Find the Form Bugs</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php
+session_start();
+$name = $_POST[&quot;name&quot;];
+echo &quot;&lt;p&gt;&quot; . $name . &quot;&lt;/p&gt;&quot;;
+?&gt;</code></pre></div><ol><li>What if the request is not POST?</li><li>What if the field is missing?</li><li>What if the value contains markup?</li></ol><details class="callout"><summary>Reveal a review</summary><p>Use <code>filter_input()</code>, a null fallback, <code>trim()</code>, validation, and <code>htmlspecialchars()</code>.</p></details></section>
+<section class="slide"><p class="kicker">Your turn</p><h2>Design the Registration Checkpoint</h2><div class="turn-card"><ol><li>Choose two fields for your project form.</li><li>Write the validation rule for each.</li><li>Decide which values should remain sticky after an error.</li><li>Choose one small session preference.</li></ol></div></section>
+<section class="slide"><p class="kicker">Lab</p><h2>Build and Process the Secure Form</h2><div class="two-col"><div class="card accent"><h3>Required</h3><ul><li>PHP 8 form handler.</li><li>GET/POST explanation.</li><li>Required-field validation.</li><li>Escaped output.</li><li>Sticky values and errors.</li></ul></div><div class="card gold"><h3>Boundary</h3><ul><li>No database.</li><li>No real email.</li><li>No external service.</li><li>Run with <code>php -S</code>.</li></ul></div></div></section>
+<section class="slide"><p class="kicker">Recap</p><h2>Server-Side Work Has a Contract</h2><p class="lede">The browser sends data; the server validates and escapes it; the response explains the result.</p><div class="visual-grid"><div class="card accent"><h3>Retrieve</h3><p>Use named fields and request methods.</p></div><div class="card gold"><h3>Validate</h3><p>Reject missing or invalid values.</p></div><div class="card"><h3>Render safely</h3><p>Escape output in the correct context.</p></div></div></section>
+<section class="slide"><p class="kicker">Exit ticket</p><h2>Before You Leave</h2><ol><li>Where does PHP execute?</li><li>Why is HTML <code>required</code> not enough?</li><li>What does <code>htmlspecialchars()</code> protect in this lab?</li><li>Why must <code>session_start()</code> happen before output?</li></ol><p class="callout">Submit: the Week 10 lab/class assignment checkpoint.</p></section></div><div class="controls" aria-label="Slide controls"><a class="home-link" href="../../../index.html">Course Home</a><div class="slide-status"><div>Week 10 - <span data-current-slide>1</span>/<span data-total-slides></span></div><div class="progress-track" aria-hidden="true"><span data-progress-bar></span></div></div><div class="control-buttons"><button type="button" data-prev aria-label="Previous slide">Prev</button><button type="button" data-next aria-label="Next slide">Next</button></div></div></main></body></html>
