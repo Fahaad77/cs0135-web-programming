@@ -12,7 +12,7 @@
 <section class="slide"><p class="kicker">Output</p><h2>echo Sends Output to the Response</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php
 $name = &quot;Aisha&quot;;
 echo &quot;Hello, &quot; . $name . &quot;!&quot;;
-?&gt;</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>Hello, Aisha!</code></pre></div><p><code>print</code> also exists in the source presentation; use <code>echo</code> for ordinary output.</p></section>
+?&gt;</code></pre><div class="code-label"><span>Browser Output</span></div><pre><code>Hello, Aisha!</code></pre></div><p><code>print</code> also sends output to the response; use <code>echo</code> for ordinary output.</p></section>
 <section class="slide"><p class="kicker">Variables</p><h2>Variables Begin with $</h2><div class="code-card"><div class="code-label"><span>PHP</span><span>Example</span></div><pre><code>&lt;?php
 $course = &quot;CS 0135&quot;;
 $hours = 3;
@@ -90,7 +90,7 @@ $safeName = htmlspecialchars(
 
 echo &quot;&lt;p&gt;Hello, &quot; . $safeName . &quot;&lt;/p&gt;&quot;;
 ?&gt;</code></pre></div><p><code>htmlspecialchars()</code> prevents a submitted value from becoming executable HTML in this output context.</p></section>
-<section class="slide"><p class="kicker">Security</p><h2>Unsafe Source Pattern, Safe Replacement</h2><div class="two-col"><div class="card gold"><div class="code-card"><div class="code-label"><span>Unsafe pattern</span><span>Example</span></div><pre><code>echo &quot;Hello &quot; . $_POST[&quot;name&quot;];</code></pre></div><p>Directly printing request data treats it as trusted.</p></div><div class="card accent"><div class="code-card"><div class="code-label"><span>Modern replacement</span><span>Example</span></div><pre><code>$name = trim(filter_input(
+<section class="slide"><p class="kicker">Security</p><h2>Untrusted Input and Safe Output</h2><div class="two-col"><div class="card gold"><div class="code-card"><div class="code-label"><span>Unsafe pattern</span><span>Example</span></div><pre><code>echo &quot;Hello &quot; . $_POST[&quot;name&quot;];</code></pre></div><p>Directly printing request data treats it as trusted.</p></div><div class="card accent"><div class="code-card"><div class="code-label"><span>Modern replacement</span><span>Example</span></div><pre><code>$name = trim(filter_input(
     INPUT_POST, &quot;name&quot;, FILTER_UNSAFE_RAW
 ) ?? &quot;&quot;);
 echo htmlspecialchars($name, ENT_QUOTES, &quot;UTF-8&quot;);</code></pre></div><p>Retrieve, normalize, validate, then escape.</p></div></div></section>
