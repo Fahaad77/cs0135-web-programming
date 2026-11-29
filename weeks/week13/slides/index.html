@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 13 Slides · CS 0135</title>
+  <link rel="stylesheet" href="../../../assets/css/slides.css">
+  <link rel="stylesheet" href="../../../assets/css/interactive-components.css"><script type="module" src="../../../assets/js/aspnet-demos.js"></script><script type="module" src="../../../assets/js/quiz.js"></script>
+  <script defer src="../../../assets/js/slides.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#slides">Skip to slides</a>
+<main class="deck-shell" aria-label="ASP.NET Web Forms slides">
+  <div id="slides" class="slide-frame" tabindex="-1">
+    <section class="slide slide--cover"><p class="kicker">Week 13 · CS 0135</p><h1>Introduction to ASP.NET Web Forms</h1><p class="lede">Follow a request from a browser form to server-side C# and back to rendered HTML.</p></section>
+<section class="slide"><p class="kicker">Web applications</p><h2>From a Static Page to a Web Application</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="card accent"><h3>Static website</h3><p>A timetable file returns the same saved content to every visitor.</p></div></div><div class="slide-content"><div class="card accent"><h3>Dynamic application</h3><p>A login form sends values. A server checks them and generates a page for that request.</p></div></div></div>
+<p>Classic ASP.NET Web Forms is a Microsoft framework for building dynamic web applications on .NET Framework.</p>
+<div class="diagram flow"><span class="node">Browser request</span><span class="arrow" aria-hidden="true">→</span><span class="node">Server processes input</span><span class="arrow" aria-hidden="true">→</span><span class="node">HTML response</span><span class="arrow" aria-hidden="true">→</span><span class="node">Browser renders page</span></div></div></section>
+<section class="slide"><p class="kicker">Server-side processing</p><h2>PHP versus ASP.NET</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="code-card"><div class="code-label">PHP</div><pre class="lesson-code"><code>&lt;html&gt;
+&lt;body&gt;
+&lt;?php
+echo &quot;Hello Students&quot;;
+?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div><div class="slide-content"><div class="code-card"><div class="code-label">ASPX with C#</div><pre class="lesson-code"><code>&lt;%@ Page Language=&quot;C#&quot; %&gt;
+&lt;html&gt;
+&lt;body&gt;
+&lt;% Response.Write(&quot;Hello Students&quot;); %&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div></div>
+<div class="lesson-demo" data-demo="server-output" ><p>Server simulation. Choose the engine that produces the page.</p><label>Engine <select name="language"><option value="PHP">PHP</option><option value="C#">ASP.NET Web Forms</option></select></label><button type="button" data-action="run" >Run on Simulated Server</button><p class="demo-output" data-part="trace" role="status"></p><p class="demo-output" data-part="output" role="status"></p></div></div></section>
+<section class="slide"><p class="kicker">C# basics</p><h2>PHP versus C# Syntax</h2><div class="slide-content"><div class="table-wrap"><table><thead><tr><th scope="col">Operation</th><th scope="col">PHP</th><th scope="col">C#</th></tr></thead><tbody><tr><td>String</td><td><code>$name = "Ahmed";</code></td><td><code>string name = "Ahmed";</code></td></tr><tr><td>Integer</td><td><code>$age = 21;</code></td><td><code>int age = 21;</code></td></tr><tr><td>Output</td><td><code>echo $name;</code></td><td><code>Response.Write(name);</code></td></tr><tr><td>Condition</td><td><code>if ($age &gt;= 18)</code></td><td><code>if (age &gt;= 18)</code></td></tr></tbody></table></div>
+<p>C# declares a variable type before its name. In both examples the server evaluates the condition before it sends a response.</p></div></section>
+<section class="slide"><p class="kicker">ASPX structure</p><h2>My First ASP.NET Page</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="code-card"><div class="code-label">Default.aspx</div><pre class="lesson-code"><code>&lt;%@ Page Language=&quot;C#&quot; %&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;My First ASP.NET Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Introduction to ASP.NET&lt;/h1&gt;
+    &lt;% Response.Write(&quot;Hello Students!&quot;); %&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div><div class="slide-content"><div class="card accent"><h3>How the server reads it</h3><ol><li><code>&lt;%@ Page Language="C#" %&gt;</code> selects C# for code in this page.</li><li>The HTML lays out the heading.</li><li><code>Response.Write()</code> inserts text into the HTTP response.</li></ol><p>Expected output</p><p><strong>Introduction to ASP.NET</strong><br>Hello Students!</p><p><a href="../examples/downloads/web-forms.zip" download>Download Example (web-forms.zip)</a></p></div></div></div></div></section>
+<section class="slide"><p class="kicker">Server controls</p><h2>From ASPX to Browser Controls</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="table-wrap"><table><thead><tr><th scope="col">ASPX control</th><th scope="col">Browser equivalent</th></tr></thead><tbody><tr><td><code>asp:Button</code></td><td>Button</td></tr><tr><td><code>asp:TextBox</code></td><td>Text input</td></tr><tr><td><code>asp:Label</code></td><td>Span or label</td></tr><tr><td><code>asp:CheckBox</code></td><td>Checkbox</td></tr><tr><td><code>asp:DropDownList</code></td><td>Select</td></tr></tbody></table></div><p><code>runat="server"</code> makes ASP.NET create and process the control. <code>ID</code> lets C# refer to it.</p><details class="callout"><summary>Show the five ASPX examples</summary><div class="slide-content"><div class="code-card"><div class="code-label">ASPX</div><pre class="lesson-code"><code>&lt;asp:TextBox
+    ID=&quot;TextBox1&quot;
+    runat=&quot;server&quot; /&gt;</code></pre></div><div class="code-card"><div class="code-label">ASPX</div><pre class="lesson-code"><code>&lt;asp:Button
+    ID=&quot;Button1&quot;
+    Text=&quot;Submit&quot;
+    runat=&quot;server&quot; /&gt;</code></pre></div><div class="code-card"><div class="code-label">ASPX</div><pre class="lesson-code"><code>&lt;asp:Label
+    ID=&quot;Label1&quot;
+    runat=&quot;server&quot; /&gt;</code></pre></div><div class="code-card"><div class="code-label">ASPX</div><pre class="lesson-code"><code>&lt;asp:CheckBox
+    ID=&quot;CheckBox1&quot;
+    Text=&quot;I agree&quot;
+    runat=&quot;server&quot; /&gt;</code></pre></div><div class="code-card"><div class="code-label">ASPX</div><pre class="lesson-code"><code>&lt;asp:DropDownList
+    ID=&quot;DropDownList1&quot;
+    runat=&quot;server&quot;&gt;
+    &lt;asp:ListItem&gt;HTML&lt;/asp:ListItem&gt;
+    &lt;asp:ListItem&gt;CSS&lt;/asp:ListItem&gt;
+    &lt;asp:ListItem&gt;JavaScript&lt;/asp:ListItem&gt;
+&lt;/asp:DropDownList&gt;</code></pre></div></div></details></div><div class="slide-content"><div class="lesson-demo" data-demo="controls" ><p>Web Forms simulation. Change the control and its text, then try the browser element.</p><label>Control <select name="type"><option value="Button">Button</option><option value="TextBox">TextBox</option><option value="Label">Label</option><option value="CheckBox">CheckBox</option><option value="DropDownList">DropDownList</option></select></label><label>Text or first option <input name="value" value="HTML"></label><h3>Generated ASPX</h3><pre><code data-part="markup"></code></pre><h3>Browser equivalent</h3><p><code data-part="tag"></code></p><div data-part="output"></div><p class="demo-output" data-part="event" role="status"></p></div></div></div></div></section>
+<section class="slide"><p class="kicker">Student Greeting</p><h2>Handle a Server Control Event</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="code-card"><div class="code-label">C# in Greeting.aspx</div><pre class="lesson-code"><code>protected void Button1_Click(object sender, EventArgs e)
+{
+    Label1.Text = &quot;Welcome, &quot; + Server.HtmlEncode(TextBox1.Text);
+}</code></pre></div><ol><li>The browser submits the form.</li><li><code>OnClick</code> selects the handler.</li><li>The handler assigns encoded text to the label.</li></ol></div><div class="slide-content"><div class="lesson-demo" data-demo="webforms-greeting" ><p>Server control simulation. Submit a name to follow the postback and response.</p><form><label>Name <input name="name" value="Ahmed"></label><div><button type="submit">Submit</button></div></form><p class="demo-output" data-part="output" role="status"></p><p class="demo-output" data-part="trace" role="status"></p></div></div></div>
+<details class="callout"><summary>Show complete Greeting.aspx</summary><div class="slide-content"><div class="code-card"><div class="code-label">Greeting.aspx</div><pre class="lesson-code"><code>&lt;%@ Page Language=&quot;C#&quot; %&gt;
+&lt;script runat=&quot;server&quot;&gt;
+    protected void Button1_Click(
+        object sender, EventArgs e)
+    {
+        Label1.Text =
+            &quot;Welcome, &quot; +
+            Server.HtmlEncode(TextBox1.Text);
+    }
+&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Student Greeting&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form runat=&quot;server&quot;&gt;
+        &lt;h2&gt;Student Greeting&lt;/h2&gt;
+        &lt;asp:Label AssociatedControlID=&quot;TextBox1&quot; Text=&quot;Name&quot; runat=&quot;server&quot; /&gt;
+        &lt;asp:TextBox
+            ID=&quot;TextBox1&quot;
+            runat=&quot;server&quot; /&gt;
+        &lt;asp:Button
+            ID=&quot;Button1&quot;
+            Text=&quot;Submit&quot;
+            OnClick=&quot;Button1_Click&quot;
+            runat=&quot;server&quot; /&gt;
+        &lt;br&gt;&lt;br&gt;
+        &lt;asp:Label
+            ID=&quot;Label1&quot;
+            runat=&quot;server&quot; /&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><p><a href="../examples/downloads/web-forms.zip" download>Download Example (web-forms.zip)</a></p></div></details></div></section>
+<section class="slide"><p class="kicker">Code-Behind</p><h2>Pair the ASPX and C# Files</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="code-card"><div class="code-label">Student.aspx</div><pre class="lesson-code"><code>&lt;%@ Page Language=&quot;C#&quot;
+    CodeBehind=&quot;Student.aspx.cs&quot;
+    Inherits=&quot;WebFormsDemo.Student&quot; %&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Student Greeting&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;form runat=&quot;server&quot;&gt;
+    &lt;asp:Label AssociatedControlID=&quot;TextBox1&quot; Text=&quot;Name&quot; runat=&quot;server&quot; /&gt;
+    &lt;asp:TextBox
+        ID=&quot;TextBox1&quot;
+        runat=&quot;server&quot; /&gt;
+    &lt;asp:Button
+        ID=&quot;Button1&quot;
+        Text=&quot;Submit&quot;
+        OnClick=&quot;Button1_Click&quot;
+        runat=&quot;server&quot; /&gt;
+    &lt;asp:Label
+        ID=&quot;Label1&quot;
+        runat=&quot;server&quot; /&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div><div class="slide-content"><div class="code-card"><div class="code-label">Student.aspx.cs</div><pre class="lesson-code"><code>using System;
+namespace WebFormsDemo
+{
+    public partial class Student
+        : System.Web.UI.Page
+    {
+        protected void Button1_Click(
+            object sender, EventArgs e)
+        {
+            Label1.Text =
+                &quot;Welcome, &quot; +
+                Server.HtmlEncode(TextBox1.Text);
+        }
+    }
+}</code></pre></div></div></div>
+<p><code>CodeBehind</code> identifies the source file in a Visual Studio Web Application. <code>Inherits</code> links ASPX to the compiled class. The designer partial class declares the fields for the controls.</p><p><a href="../examples/downloads/web-forms.zip" download>Download Example (web-forms.zip)</a></p></div></section>
+<section class="slide"><p class="kicker">Activity</p><h2>Predict the Output</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="code-card"><div class="code-label">Button click handler</div><pre class="lesson-code"><code>protected void Button1_Click(
+    object sender, EventArgs e)
+{
+    int mark = 85;
+    if (mark &gt;= 60)
+    {
+        Label1.Text = &quot;Pass&quot;;
+    }
+    else
+    {
+        Label1.Text = &quot;Fail&quot;;
+    }
+}</code></pre></div></div><div class="slide-content"><div class="lesson-demo" data-demo="predict" ><p>Choose a mark, predict the label text, then reveal the answer.</p><label>Student mark <input name="mark" type="range" min="0" max="100" value="85"></label><p>Selected mark <strong data-part="mark">85</strong></p><pre><code data-part="code"></code></pre><button type="button" data-action="reveal" >Reveal Output</button><p class="demo-output" data-part="output" role="status"></p></div></div></div></div></section>
+<section class="slide"><p class="kicker">PostBack</p><h2>First Visit or Postback?</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="code-card"><div class="code-label">Page_Load in PostBack.aspx</div><pre class="lesson-code"><code>protected void Page_Load(
+    object sender, EventArgs e)
+{
+    if (IsPostBack)
+    {
+        Label1.Text = &quot;Welcome back!&quot;;
+    }
+    else
+    {
+        Label1.Text = &quot;First visit!&quot;;
+    }
+}</code></pre></div><p>A postback sends the form to the same Web Forms page. The server creates a page instance, runs <code>Page_Load</code>, then handles the button event.</p></div><div class="slide-content"><div class="lesson-demo" data-demo="postback" ><p>Simulated Web Forms requests. Open the page, then submit the form.</p><div class="demo-actions"><button type="button" data-action="open" >Open Page</button><button type="button" data-action="submit" data-part="submit" disabled>Submit Form</button></div><p class="demo-output" data-part="trace" role="status"></p><p class="demo-output" data-part="output" role="status"></p></div></div></div></div></section>
+<section class="slide"><p class="kicker">ViewState</p><h2>Preserve a Counter Between Requests</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="code-card"><div class="code-label">Conceptual browser HTML</div><pre class="lesson-code"><code>&lt;input type=&quot;hidden&quot; name=&quot;__VIEWSTATE&quot; value=&quot;…&quot;&gt;</code></pre></div><p>ViewState stores serialized page and control state in hidden field data. The browser submits that state with the next postback. Keep confidential values out of ViewState.</p><details class="callout"><summary>Show complete Counter.aspx</summary><div class="slide-content"><div class="code-card"><div class="code-label">Counter.aspx</div><pre class="lesson-code"><code>&lt;%@ Page Language=&quot;C#&quot;
+    AutoEventWireup=&quot;true&quot; %&gt;
+&lt;script runat=&quot;server&quot;&gt;
+    protected void Page_Load(
+        object sender, EventArgs e)
+    {
+        if (!IsPostBack)
+        {
+            ViewState[&quot;count&quot;] = 0;
+            Label1.Text = &quot;0&quot;;
+        }
+    }
+    protected void Button1_Click(
+        object sender, EventArgs e)
+    {
+        int count = 0;
+        if (ViewState[&quot;count&quot;] != null)
+        {
+            count = (int)ViewState[&quot;count&quot;];
+        }
+        count++;
+        ViewState[&quot;count&quot;] = count;
+        Label1.Text = count.ToString();
+    }
+&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;ViewState Counter&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form runat=&quot;server&quot;&gt;
+        &lt;h2&gt;Counter Application&lt;/h2&gt;
+        &lt;asp:Label
+            ID=&quot;Label1&quot;
+            Text=&quot;0&quot;
+            runat=&quot;server&quot; /&gt;
+        &lt;asp:Button
+            ID=&quot;Button1&quot;
+            Text=&quot;Increase&quot;
+            OnClick=&quot;Button1_Click&quot;
+            runat=&quot;server&quot; /&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><p><a href="../examples/downloads/web-forms.zip" download>Download Example (web-forms.zip)</a></p></div></details></div><div class="slide-content"><div class="lesson-demo" data-demo="viewstate" ><p>Simulation. Increase the counter twice, then turn off ViewState and repeat.</p><label>Enable ViewState <input name="enabled" type="checkbox" checked></label><dl><div><dt>Current counter</dt><dd data-part="count">0</dd></div><div><dt>ViewState</dt><dd data-part="mode">Enabled</dd></div><div><dt>Preserved value</dt><dd data-part="saved">0</dd></div></dl><div class="demo-actions"><button type="button" data-action="increase" >Increase Counter</button><button type="button" data-action="reset" >Reset</button></div><p class="demo-output" data-part="output" role="status"></p></div></div></div></div></section>
+<section class="slide"><p class="kicker">Page lifecycle</p><h2>Follow a Web Forms Request</h2><div class="slide-content"><div class="diagram flow"><span class="node">Request</span><span class="arrow" aria-hidden="true">→</span><span class="node">Initialize and load</span><span class="arrow" aria-hidden="true">→</span><span class="node">Handle events</span><span class="arrow" aria-hidden="true">→</span><span class="node">Render response</span></div>
+<div class="lesson-demo" data-demo="lifecycle" ><p>Simulation of the stages for a button postback.</p><div class="demo-actions"><button type="button" data-stage="0">Init</button><button type="button" data-stage="1">Restore</button><button type="button" data-stage="2">Load</button><button type="button" data-stage="3">Events</button><button type="button" data-stage="4">Render</button><button type="button" data-stage="5">Unload</button></div><h3 data-part="heading"></h3><p><code data-part="event"></code></p><p class="demo-output" data-part="output" role="status"></p><div class="demo-actions"><button type="button" data-action="previous" data-part="previous">Previous</button><span data-part="progress" role="status"></span><button type="button" data-action="next" data-part="next">Next Stage</button><button type="button" data-action="reset" >Reset</button></div></div></div></section>
+<section class="slide"><p class="kicker">Run locally</p><h2>Open the Web Forms Project in Visual Studio</h2><div class="slide-content"><ol><li>On Windows, install Visual Studio with ASP.NET and web development, IIS Express, and the .NET Framework 4.8 targeting pack.</li><li>Extract the example and open <code>WebFormsDemo.csproj</code>.</li><li>Set <code>Default.aspx</code> as the Start Page and run with IIS Express.</li><li>Open <code>Greeting.aspx</code>, <code>Student.aspx</code>, <code>PostBack.aspx</code> and <code>Counter.aspx</code> at the same local address.</li></ol>
+<p><a href="../examples/downloads/web-forms.zip" download>Download Example (web-forms.zip)</a></p>
+<p>The course site demonstrates the request cycle in JavaScript simulations.</p><p><a href="https://learn.microsoft.com/en-us/aspnet/web-forms/what-is-web-forms">Microsoft Learn · What is Web Forms?</a></p></div></section>
+<section class="slide"><p class="kicker">Practice</p><h2>Test an ASP.NET Request</h2><div class="slide-content"><p>Predict what happens when you submit a name, submit a mark of 59 and 60, or increase the counter twice with ViewState on and off.</p>
+<p class="demo-actions"><a class="button" href="../activity/index.html">Open Activity</a><a class="button" href="../lab/index.html">Open Web Forms Lab</a></p></div></section>
+<section class="slide"><p class="kicker">Review</p><h2>ASP.NET Review</h2><div class="slide-content"><div class="lesson-demo" data-demo="quiz" data-questions="aspnet"><p>Loading review questions…</p></div></div></section>
+<section class="slide"><p class="kicker">Summary</p><h2>What Web Forms Sends Back</h2><div class="slide-content"><p>The browser sends a request. ASP.NET runs C# and generates HTML. PostBack sends form data to the same page. ViewState can preserve a counter while each request gets a new page instance.</p></div></section>
+  </div>
+  <nav class="controls" aria-label="Slide controls">
+    <a class="home-link" href="../../../index.html">Course Home</a>
+    <div class="slide-status"><div>Week 13 - <span data-current-slide>1</span>/<span data-total-slides>16</span></div><div class="progress-track" aria-hidden="true"><span data-progress-bar></span></div></div>
+    <div class="control-buttons"><button type="button" data-prev aria-label="Previous slide">Prev</button><button type="button" data-next aria-label="Next slide">Next</button></div>
+  </nav>
+</main>
+</body>
+</html>

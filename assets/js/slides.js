@@ -5,8 +5,14 @@ const progress = document.querySelector('[data-progress-bar]');
 const notesButton = document.querySelector('[data-notes]');
 const notesPanel = document.querySelector('[data-notes-panel]');
 const notesContent = document.querySelector('[data-notes-content]');
-let index = Number(new URLSearchParams(location.search).get('slide') || 1) - 1;
+const requested = Number(new URLSearchParams(location.search).get('slide'));
+let index = Number.isInteger(requested) ? requested - 1 : 0;
+
+import('./lesson-tools.js').then(({ enhanceCode }) => enhanceCode(document));
 let fragmentIndex = 0;
+
+document.querySelector('.slide-frame')?.setAttribute('tabindex', '-1');
+current?.parentElement.setAttribute('aria-live', 'polite');
 
 function fragmentsFor(slide) {
   return Array.from(slide.querySelectorAll('.fragment'));
@@ -36,6 +42,8 @@ function show(nextIndex, options = {}) {
   if (current) current.textContent = String(index + 1);
   if (total) total.textContent = String(slides.length);
   if (progress) progress.style.width = `${((index + 1) / slides.length) * 100}%`;
+  slides[index].scrollTop = 0;
+  slides[index].tabIndex = 0;
   updateNotes();
   syncFragments();
   history.replaceState(null, '', `?slide=${index + 1}`);
@@ -73,8 +81,9 @@ if (prevButton) prevButton.addEventListener('click', prev);
 if (notesButton) notesButton.addEventListener('click', toggleNotes);
 
 document.addEventListener('keydown', (event) => {
-  const tag = event.target && event.target.tagName;
-  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target.closest('input, textarea, select, pre, [contenteditable], [data-demo]')) return;
+  if (event.key === ' ' && event.target.closest('button, a, summary')) return;
   if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') {
     event.preventDefault();
     next();

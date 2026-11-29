@@ -1,17 +1,177 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 9 Slides - CS 0135</title><link rel="stylesheet" href="../../../assets/css/slides.css"><script src="../../../assets/js/slides.js" defer></script></head><body><a class="skip-link" href="#slides">Skip to slides</a><main class="deck-shell" aria-label="Week 9 Slides"><div id="slides" class="slide-frame"><section class="slide slide--cover"><p class="kicker">Week 9 - CS 0135</p><h1>AJAX with Fetch, Async/Await, and JSON</h1><p class="lede">Request data without replacing the whole page, then show every state clearly.</p><p class="callout">Project checkpoint: data-loading demonstration</p></section>
-<section class="slide"><p class="kicker">Concept connections</p><h2>What Ajax Means</h2><div class="two-col"><div class="card accent"><h3>Historical meaning</h3><p>Asynchronous JavaScript and XML: client-side code requests data and updates part of a page.</p></div><div class="card gold"><h3>Modern practice</h3><p>The response may be JSON, and the Fetch API is the course default.</p></div></div></section>
-<section class="slide"><p class="kicker">Learning outcomes</p><h2>By the End You Can</h2><ul><li>Explain the difference between a full-page request and a partial update.</li><li>Use <code>fetch()</code> to request local JSON.</li><li>Check <code>response.ok</code> and parse JSON.</li><li>Use <code>async</code>/<code>await</code> with <code>try</code>/<code>catch</code>/<code>finally</code>.</li><li>Render loading, success, empty, and error states accessibly.</li></ul></section>
-<section class="slide"><p class="kicker">Agenda</p><h2>One Request, Many States</h2><ol class="agenda-list"><li>Ajax history and XHR</li><li>Fetch and Promises</li><li>Async/await and JSON</li><li>Loading, empty, and error UI</li><li>Network panel and project demo</li></ol></section>
-<section class="slide"><p class="kicker">History</p><h2>Traditional Page Request</h2><div class="step-list"><div class="step"><h3>1</h3><p>User submits a form.</p></div><div class="step"><h3>2</h3><p>Browser requests a new page.</p></div><div class="step"><h3>3</h3><p>Server builds a full response.</p></div><div class="step"><h3>4</h3><p>Browser replaces the document.</p></div></div><p class="callout">The Ajax goal is a useful partial update without losing the whole page.</p></section>
-<section class="slide"><p class="kicker">History</p><h2>From XMLHttpRequest to Fetch</h2><div class="two-col"><div class="card gold"><h3>XMLHttpRequest callbacks</h3><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const xhr = new XMLHttpRequest();
-xhr.open(&quot;GET&quot;, &quot;/api/ping&quot;, true);
-xhr.onreadystatechange = function () {
-  if (xhr.readyState === 4 &amp;&amp; xhr.status === 200) {
-    console.log(xhr.responseText);
-  }
-};
-xhr.send();</code></pre></div></div><div class="card accent"><h3>Modern equivalent</h3><p>Fetch returns a Promise and reads more clearly with <code>async</code>/<code>await</code>. The historical callback idea still matters.</p></div></div></section>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 9 Slides - CS 0135</title><link rel="stylesheet" href="../../../assets/css/slides.css"><script src="../../../assets/js/slides.js" defer></script><link rel="stylesheet" href="../../../assets/css/interactive-components.css"><script type="module" src="../../../assets/js/ajax-demos.js"></script><script type="module" src="../../../assets/js/quiz.js"></script></head><body><a class="skip-link" href="#slides">Skip to slides</a><main class="deck-shell" aria-label="Week 9 Slides"><div id="slides" class="slide-frame"><section class="slide slide--cover"><p class="kicker">Week 9 - CS 0135</p><h1>AJAX with XMLHttpRequest and Fetch</h1><p class="lede">Request data without replacing the whole page, then show every state clearly.</p><p class="callout">Project checkpoint: data-loading demonstration</p></section>
+<section class="slide"><p class="kicker">Concept connections</p><h2>What Is AJAX?</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><p>Asynchronous JavaScript and XML lets a page request data in the background and update one part of the page. Think of search suggestions while you are still typing.</p><p>Responses can contain text, HTML, XML or JSON.</p></div><div class="slide-content"><div class="lesson-demo" data-demo="comparison" ><p>Simulation. Type a draft, then try both ways of loading suggestions.</p><label>Unsaved draft <input name="draft" value="My first topic"></label><div class="demo-actions"><button type="button" data-action="traditional" >Full-page Request</button><button type="button" data-action="ajax" >AJAX Request</button></div><p class="demo-output" data-part="output" role="status">The page and draft are ready.</p></div></div></div>
+<div class="diagram flow"><span class="node">HTML page</span><span class="arrow" aria-hidden="true">→</span><span class="node">JavaScript request</span><span class="arrow" aria-hidden="true">→</span><span class="node">Server-side program or file</span><span class="arrow" aria-hidden="true">→</span><span class="node">JavaScript response handler</span></div></div></section>
+<section class="slide"><p class="kicker">Learning outcomes</p><h2>By the End You Can</h2><ul><li>Explain the difference between a full-page request and a partial update.</li><li>Use XMLHttpRequest and Fetch to request local data.</li><li>Check <code>response.ok</code> and parse JSON.</li><li>Use <code>async</code>/<code>await</code> with <code>try</code>/<code>catch</code>/<code>finally</code>.</li><li>Render loading, success, empty, and error states accessibly.</li></ul></section>
+<section class="slide"><p class="kicker">Agenda</p><h2>One Request, Many States</h2><ol class="agenda-list"><li>AJAX with XMLHttpRequest and response formats</li><li>Fetch and Promises</li><li>Async/await and JSON</li><li>Loading, empty, and error UI</li><li>Network panel and project demo</li></ol></section>
+<section class="slide"><p class="kicker">Request flow</p><h2>Traditional Page Request</h2><div class="slide-content"><div class="diagram flow"><span class="node">Submit form</span><span class="arrow" aria-hidden="true">→</span><span class="node">Server receives request</span><span class="arrow" aria-hidden="true">→</span><span class="node">Server returns HTML</span><span class="arrow" aria-hidden="true">→</span><span class="node">Browser replaces page</span></div>
+<p>A normal navigation replaces the full document. AJAX lets JavaScript leave the rest of the page in place while it updates a region.</p></div></section>
+<section class="slide"><p class="kicker">XMLHttpRequest</p><h2>JavaScript without AJAX</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="code-card"><div class="code-label">HTML + JavaScript</div><pre class="lesson-code"><code>&lt;h2 id=&quot;result&quot;&gt;Welcome&lt;/h2&gt;
+&lt;button onclick=&quot;changeText()&quot;&gt;Click Me&lt;/button&gt;
+&lt;script&gt;
+function changeText() {
+    document.getElementById(&quot;result&quot;).textContent =
+        &quot;Hello Students&quot;;
+}
+&lt;/script&gt;</code></pre></div></div><div class="slide-content"><div class="lesson-demo" data-demo="dom" ><p>Click to update the heading. Watch the Network panel stay unchanged.</p><h3 data-part="output" role="status">Welcome</h3><div class="demo-actions"><button type="button" data-action="change" >Click Me</button><button type="button" data-action="reset" >Reset</button></div></div></div></div>
+<p><code>getElementById()</code> finds the heading. <code>textContent</code> replaces its text. This is a DOM update with no request to a server.</p></div></section>
 <section class="slide"><p class="kicker">Architecture</p><h2>Four Parts of an Ajax Feature</h2><div class="visual-grid"><div class="card accent"><h3>1. HTML</h3><p>Initial interface and controls.</p></div><div class="card gold"><h3>2. JavaScript</h3><p>Creates the request.</p></div><div class="card"><h3>3. Server/data</h3><p>Processes or returns records.</p></div><div class="card"><h3>4. Renderer</h3><p>Places new data in the page.</p></div></div></section>
+<section class="slide"><p class="kicker">XMLHttpRequest</p><h2>My First AJAX Application</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><p>A click asks the server for a neighboring file. The XHR callback puts the returned text into the current page.</p><div class="code-card"><div class="code-label">Project structure</div><pre class="lesson-code"><code>ajax-example/
+├── index.html
+└── message.txt</code></pre></div><div class="code-card"><div class="code-label">message.txt</div><pre class="lesson-code"><code>Welcome to Web Programming and Design!</code></pre></div><p><a href="../examples/downloads/ajax-example.zip" download>Download Example (ajax-example.zip)</a></p></div><div class="slide-content"><div class="lesson-demo" data-demo="message" ><p>Load the text file and watch this panel update.</p><div class="demo-actions"><button type="button" data-action="load" >Load Message</button><button type="button" data-action="reset" >Reset</button></div><p class="demo-output" data-part="output" role="status">Waiting for data…</p></div></div></div>
+<details class="callout"><summary>Show complete index.html</summary><div class="slide-content"><div class="code-card"><div class="code-label">index.html</div><pre class="lesson-code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Introduction to AJAX&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;My First AJAX Application&lt;/h1&gt;
+    &lt;button onclick=&quot;loadMessage()&quot;&gt;
+        Load Message
+    &lt;/button&gt;
+    &lt;p id=&quot;result&quot;&gt;Waiting for data...&lt;/p&gt;
+    &lt;script&gt;
+        function loadMessage() {
+            const xhr = new XMLHttpRequest();
+            xhr.open(&quot;GET&quot;, &quot;message.txt&quot;, true);
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4 &amp;&amp;
+                    xhr.status === 200) {
+                    document.getElementById(&quot;result&quot;)
+                        .textContent = xhr.responseText;
+                }
+            };
+            xhr.send();
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div></details></div></section>
+<section class="slide"><p class="kicker">XHR walkthrough</p><h2>Create and Configure the Request</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="card accent"><h3>1. Create an XHR object</h3><div class="code-card"><div class="code-label">JavaScript</div><pre class="lesson-code"><code>const xhr = new XMLHttpRequest();</code></pre></div><p>The browser creates an object in state 0.</p></div></div><div class="slide-content"><div class="card accent"><h3>2. Configure the request</h3><div class="code-card"><div class="code-label">JavaScript</div><pre class="lesson-code"><code>xhr.open(&quot;GET&quot;, &quot;message.txt&quot;, true);</code></pre></div><p><code>GET</code> asks for a file. The path is relative to the page. <code>true</code> lets the browser continue while waiting.</p></div></div></div></div></section>
+<section class="slide"><p class="kicker">XHR walkthrough</p><h2>Register the Callback and Send</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="card accent"><h3>3. Register the callback</h3><div class="code-card"><div class="code-label">JavaScript</div><pre class="lesson-code"><code>xhr.onreadystatechange = function () {
+    // Handle each state change.
+};</code></pre></div><p>The browser calls this function as the request advances.</p></div></div><div class="slide-content"><div class="card accent"><h3>4. Send the configured request</h3><div class="code-card"><div class="code-label">JavaScript</div><pre class="lesson-code"><code>xhr.send();</code></pre></div><p>Register the callback first, then start the request.</p></div></div></div></div></section>
+<section class="slide"><p class="kicker">XHR walkthrough</p><h2>Read the Completed Response</h2><div class="slide-content"><div class="code-card"><div class="code-label">JavaScript</div><pre class="lesson-code"><code>if (xhr.readyState === 4 &amp;&amp; xhr.status === 200) {
+    result.textContent = xhr.responseText;
+}</code></pre></div>
+<div class="two-col "><div class="slide-content"><div class="card accent"><h3>Completion and status</h3><p><code>readyState === 4</code> means the request finished. <code>status === 200</code> means HTTP OK. A finished request can also carry an error status.</p></div></div><div class="slide-content"><div class="card accent"><h3>Response body</h3><p><code>responseText</code> holds the returned text. Assigning it to <code>textContent</code> shows it as plain text.</p></div></div></div></div></section>
+<section class="slide"><p class="kicker">XMLHttpRequest</p><h2>Understanding readyState and HTTP Status</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="lesson-demo" data-demo="states" ><p>Step through the simulated states, then make a real request for a file.</p><label>Request state <input name="state" type="range" min="0" max="4" value="0"></label><div class="demo-actions"><button type="button" data-state="0">0</button><button type="button" data-state="1">1</button><button type="button" data-state="2">2</button><button type="button" data-state="3">3</button><button type="button" data-state="4">4</button></div><p class="demo-output" data-part="state" role="status"></p><label>File <select name="resource"><option value="existing">message.txt</option><option value="missing">not-found.txt</option></select></label><button type="button" data-action="request" >Check HTTP Status</button><p class="demo-output" data-part="output" role="status"></p></div></div><div class="slide-content"><div class="card accent"><h3>Common status codes</h3><ul><li>200 OK</li><li>400 Bad Request</li><li>403 Forbidden</li><li>404 Not Found</li><li>500 Internal Server Error</li></ul><p>A local server may complete several ready states too quickly to observe by eye.</p></div></div></div></div></section>
+<section class="slide"><p class="kicker">Practice</p><h2>University Information</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><p>Create three text files. Write one function, <code>loadData(file)</code>, and call it with the selected file name.</p><details class="callout"><summary>Show complete solution</summary><div class="slide-content"><div class="code-card"><div class="code-label">index.html</div><pre class="lesson-code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;University Information&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;University Information&lt;/h2&gt;
+    &lt;button onclick=&quot;loadData(&#x27;university.txt&#x27;)&quot;&gt;
+        Show University
+    &lt;/button&gt;
+    &lt;button onclick=&quot;loadData(&#x27;college.txt&#x27;)&quot;&gt;
+        Show College
+    &lt;/button&gt;
+    &lt;button onclick=&quot;loadData(&#x27;course.txt&#x27;)&quot;&gt;
+        Show Course
+    &lt;/button&gt;
+    &lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+    &lt;script&gt;
+        function loadData(file) {
+            const xhr = new XMLHttpRequest();
+            xhr.open(&quot;GET&quot;, file, true);
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        document.getElementById(&quot;result&quot;)
+                            .textContent = xhr.responseText;
+                    } else {
+                        document.getElementById(&quot;result&quot;)
+                            .textContent = &quot;Unable to load data.&quot;;
+                    }
+                }
+            };
+            xhr.send();
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="code-card"><div class="code-label">university.txt</div><pre class="lesson-code"><code>Imam Mohammad Ibn Saud Islamic University</code></pre></div><div class="code-card"><div class="code-label">college.txt</div><pre class="lesson-code"><code>Applied College</code></pre></div><div class="code-card"><div class="code-label">course.txt</div><pre class="lesson-code"><code>CS0135 - Web Programming and Design</code></pre></div><p><a href="../examples/downloads/university.zip" download>Download Example (university.zip)</a></p></div></details></div><div class="slide-content"><div class="lesson-demo" data-demo="university" ><p>Each button sends a request for a different file.</p><div class="demo-actions"><button type="button" data-action="load" data-file="university">Show University</button><button type="button" data-action="load" data-file="college">Show College</button><button type="button" data-action="load" data-file="course">Show Course</button></div><p class="demo-output" data-part="output" role="status">Choose a file.</p></div></div></div></div></section>
+<section class="slide"><p class="kicker">Response data</p><h2>AJAX with JSON</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="code-card"><div class="code-label">JavaScript</div><pre class="lesson-code"><code>let student = JSON.parse(xhr.responseText);
+document.getElementById(&quot;result&quot;).textContent =
+    student.name;</code></pre></div><p>The response body is text. <code>JSON.parse()</code> builds an object, and <code>student.name</code> reads its name. The DOM then displays the values.</p><p><a href="../examples/downloads/student-profile.zip" download>Download Example (student-profile.zip)</a></p></div><div class="slide-content"><div class="lesson-demo" data-demo="profile" ><button type="button" data-action="load" >Load Student</button><h3>Raw JSON</h3><pre data-part="raw">Waiting for data…</pre><h3>JavaScript object</h3><p class="demo-output" data-part="object" role="status"></p><h3>Rendered HTML</h3><p class="demo-output" data-part="output" role="status"></p></div></div></div>
+<details class="callout"><summary>Show complete files</summary><div class="slide-content"><div class="code-card"><div class="code-label">student.json</div><pre class="lesson-code"><code>{
+    &quot;name&quot;: &quot;Ahmed&quot;,
+    &quot;age&quot;: 21,
+    &quot;program&quot;: &quot;Web Development&quot;,
+    &quot;grade&quot;: 95
+}</code></pre></div><div class="code-card"><div class="code-label">index.html</div><pre class="lesson-code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;AJAX with JSON&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Student Profile&lt;/h1&gt;
+    &lt;button onclick=&quot;loadStudent()&quot;&gt;
+        Load Student
+    &lt;/button&gt;
+    &lt;p id=&quot;name&quot;&gt;&lt;/p&gt;
+    &lt;p id=&quot;age&quot;&gt;&lt;/p&gt;
+    &lt;p id=&quot;program&quot;&gt;&lt;/p&gt;
+    &lt;p id=&quot;grade&quot;&gt;&lt;/p&gt;
+    &lt;script&gt;
+        function loadStudent() {
+            const xhr = new XMLHttpRequest();
+            xhr.open(&quot;GET&quot;, &quot;student.json&quot;, true);
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4 &amp;&amp;
+                    xhr.status === 200) {
+                    const student =
+                        JSON.parse(xhr.responseText);
+                    document.getElementById(&quot;name&quot;)
+                        .textContent =
+                        &quot;Name: &quot; + student.name;
+                    document.getElementById(&quot;age&quot;)
+                        .textContent =
+                        &quot;Age: &quot; + student.age;
+                    document.getElementById(&quot;program&quot;)
+                        .textContent =
+                        &quot;Program: &quot; + student.program;
+                    document.getElementById(&quot;grade&quot;)
+                        .textContent =
+                        &quot;Grade: &quot; + student.grade;
+                }
+            };
+            xhr.send();
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div></details></div></section>
+<section class="slide"><p class="kicker">Response data</p><h2>AJAX Response Formats</h2><div class="slide-content"><div class="lesson-demo" data-demo="formats" ><p>Select a tab to request a real local file.</p><div class="demo-actions" role="tablist" aria-label="Response format"><button type="button" role="tab" id="response-text" aria-controls="response-panel" aria-selected="false" tabindex="-1">Text</button><button type="button" role="tab" id="response-html" aria-controls="response-panel" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="response-xml" aria-controls="response-panel" aria-selected="false" tabindex="-1">XML</button><button type="button" role="tab" id="response-json" aria-controls="response-panel" aria-selected="false" tabindex="-1">JSON</button></div><div data-part="panel" role="tabpanel" id="response-panel" tabindex="0" class="slide-content"><div class="two-col"><div><h3>Raw response</h3><pre data-part="raw"></pre></div><div><h3>JavaScript</h3><pre><code data-part="code"></code></pre></div></div><h3>Rendered output</h3><div class="demo-output" data-part="output" role="status"></div></div></div>
+<p>Text uses <code>responseText</code>. XML can use a parsed <code>responseXML</code> document, JSON becomes a JavaScript value, and trusted HTML can become DOM elements.</p></div></section>
+<section class="slide"><p class="kicker">Modern alternatives</p><h2>XMLHttpRequest versus Fetch</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="code-card"><div class="code-label">Fetch with Promises</div><pre class="lesson-code"><code>fetch(&quot;message.txt&quot;)
+    .then(response =&gt; {
+        if (!response.ok) {
+            throw new Error(&quot;Request failed&quot;);
+        }
+        return response.text();
+    })
+    .then(data =&gt; {
+        document.getElementById(&quot;result&quot;)
+            .textContent = data;
+    })
+    .catch(error =&gt; {
+        console.log(error);
+    });</code></pre></div></div><div class="slide-content"><div class="code-card"><div class="code-label">Fetch with async/await</div><pre class="lesson-code"><code>async function loadMessage() {
+    const response = await fetch(&quot;message.txt&quot;);
+    if (!response.ok) {
+        throw new Error(&quot;Request failed&quot;);
+    }
+    const data = await response.text();
+    document.getElementById(&quot;result&quot;).textContent =
+        data;
+}</code></pre></div></div></div>
+<p>XHR reports state through callbacks. Both Fetch versions await a response, check <code>response.ok</code>, and read its body. The next slides cover Fetch responses and error handling.</p></div></section>
 <section class="slide"><p class="kicker">Fetch</p><h2>A Fetch Call Returns a Promise</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>fetch(&quot;data/topics.json&quot;)
   .then((response) =&gt; response.json())
   .then((topics) =&gt; console.log(topics))
@@ -44,6 +204,263 @@ loadTopics().then(console.log);</code></pre></div><p><code>await</code> pauses t
     setLoading(false);
   }
 }</code></pre></div></section>
+<section class="slide"><p class="kicker">GET</p><h2>GET Reads Data</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const response = await fetch(&quot;data/topics.json&quot;, {
+  method: &quot;GET&quot;,
+  headers: { Accept: &quot;application/json&quot; }
+});</code></pre></div><p>GET should not change server data. It is the normal local-dataset path in this lab.</p></section>
+<section class="slide"><p class="kicker">POST</p><h2>A Carefully Scoped POST Preview</h2><div class="slide-content"><p>Use GET to retrieve topics and POST to submit a new topic for processing.</p>
+<div class="diagram flow"><span class="node">Browser</span><span class="arrow" aria-hidden="true">→</span><span class="node">POST with JSON</span><span class="arrow" aria-hidden="true">→</span><span class="node">Server handler</span><span class="arrow" aria-hidden="true">→</span><span class="node">201 response (example)</span></div>
+<div class="two-col "><div class="slide-content"><div class="code-card"><div class="code-label">JavaScript</div><pre class="lesson-code"><code>fetch(&quot;/api/topics&quot;, {
+  method: &quot;POST&quot;,
+  headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+  body: JSON.stringify({ title: &quot;New topic&quot; })
+});</code></pre></div><ol><li><code>method</code> selects POST.</li><li><code>Content-Type</code> describes the request body.</li><li><code>JSON.stringify()</code> turns the object into JSON text.</li></ol></div><div class="slide-content"><div class="lesson-demo" data-demo="http" ><p>Simulate a request. The example endpoint <code>/api/topics</code> is unavailable on GitHub Pages.</p><div class="demo-fields"><label>Method <select name="method"><option value="POST">POST</option><option value="GET">GET</option></select></label><label>URL <input name="url" value="/api/topics"></label><label>Headers<textarea name="headers" rows="1">Content-Type: application/json</textarea></label><label>Body<textarea name="body" rows="1">{"title":"New topic"}</textarea></label></div><div><button type="button" data-action="send">Simulate Request</button></div><pre data-part="output" aria-label="Request preview"></pre><p class="demo-output" data-part="response" role="status"></p></div></div></div></div></section>
+<section class="slide"><p class="kicker">Security</p><h2>CORS and Trust Boundaries</h2><div class="slide-content"><p>An origin is the combination of scheme, host and port. Browsers enforce rules about which responses a page can read.</p>
+<div class="visual-grid three"><div class="card accent"><h3>Same-origin request</h3><p>Course page → course server</p><p><strong>Readable.</strong> The origins match.</p></div><div class="card gold"><h3>Cross-origin request</h3><p>Course page → data server</p><p><strong>Read blocked.</strong> The server gave no matching CORS permission.</p></div><div class="card accent"><h3>Permitted cross-origin</h3><p>Course page → data server</p><p><strong>Readable.</strong> The server allows the page’s origin in a response header.</p></div></div>
+<div class="lesson-demo" data-demo="cors" ><p>Browser policy simulation. Choose which request to inspect.</p><label>Scenario <select name="origin"><option value="same">Same origin</option><option value="blocked">Cross-origin without permission</option><option value="allowed">Cross-origin with permission</option></select></label><p data-part="route"></p><p class="demo-output" data-part="output" role="status"></p></div>
+<p>Apply server-side validation and use safe DOM methods for untrusted content.</p></div></section>
+<section class="slide"><p class="kicker">Security</p><h2>Render Server Content Safely</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><p>Validate input on the server. Cross-site scripting (XSS) can result when untrusted content is interpreted as active page markup.</p><div class="code-card"><div class="code-label">JavaScript</div><pre class="lesson-code"><code>result.textContent = serverText;
+// Only use with trusted or properly sanitized HTML.
+result.innerHTML = trustedHTML;</code></pre></div></div><div class="slide-content"><div class="lesson-demo" data-demo="markup" ><p>Compare how the browser treats the same fixed sample: <code>&lt;strong&gt;Welcome Students&lt;/strong&gt;</code>.</p><div class="demo-actions"><button type="button" data-action="text" >Use textContent</button><button type="button" data-action="html" >Use innerHTML</button></div><div class="demo-output" data-part="output" role="status"></div></div></div></div></div></section>
+<section class="slide"><p class="kicker">Server-side programs</p><h2>AJAX with PHP</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="code-card"><div class="code-label">server.php</div><pre class="lesson-code"><code>&lt;?php
+header(&quot;Content-Type: text/plain; charset=UTF-8&quot;);
+echo &quot;Hello from the PHP server!&quot;;
+?&gt;</code></pre></div><p>With a static file, the server returns saved bytes. With PHP, it runs the script and returns its generated text.</p><p>Extract the example, then run <code>php -S localhost:8000</code> in its folder and open <code>http://localhost:8000</code>.</p><p><a href="../examples/downloads/ajax-php.zip" download>Download Example (ajax-php.zip)</a></p></div><div class="slide-content"><div class="lesson-demo" data-demo="php" ><p>PHP server simulation for GitHub Pages.</p><button type="button" data-action="load" >Load Message</button><p class="demo-output" data-part="output" role="status"></p></div></div></div>
+<details class="callout"><summary>Show complete index.html</summary><div class="slide-content"><div class="code-card"><div class="code-label">index.html</div><pre class="lesson-code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;AJAX with PHP&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;AJAX with PHP&lt;/h2&gt;
+    &lt;button onclick=&quot;loadMessage()&quot;&gt;
+        Load Message
+    &lt;/button&gt;
+    &lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+    &lt;script&gt;
+        function loadMessage() {
+            const xhr = new XMLHttpRequest();
+            xhr.open(&quot;GET&quot;, &quot;server.php&quot;, true);
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4 &amp;&amp;
+                    xhr.status === 200) {
+                    document.getElementById(&quot;result&quot;)
+                        .textContent = xhr.responseText;
+                }
+            };
+            xhr.send();
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div></details></div></section>
+<section class="slide"><p class="kicker">Server-side programs</p><h2>Sending Data to PHP</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="code-card"><div class="code-label">server.php</div><pre class="lesson-code"><code>&lt;?php
+header(&quot;Content-Type: text/plain; charset=UTF-8&quot;);
+$name = $_GET[&quot;name&quot;] ?? &quot;Student&quot;;
+if (!is_string($name)) {
+    http_response_code(400);
+    exit(&quot;Invalid name&quot;);
+}
+echo &quot;Welcome, &quot; . $name;
+?&gt;</code></pre></div><p><code>encodeURIComponent()</code> keeps characters such as spaces and ampersands inside one query parameter. PHP reads the decoded value from <code>$_GET</code>.</p><p><a href="../examples/downloads/ajax-php-greeting.zip" download>Download Example (ajax-php-greeting.zip)</a></p></div><div class="slide-content"><div class="lesson-demo" data-demo="greeting" ><p>PHP request simulation. Try a name with a space or ampersand.</p><form><label>Student name <input name="name" value="Ahmed Ali"></label><div><button type="submit">Submit</button></div></form><dl><div><dt>Input value</dt><dd data-part="input">—</dd></div><div><dt>Request URL</dt><dd data-part="url">—</dd></div><div><dt>PHP variable $name</dt><dd data-part="php">—</dd></div><div><dt>Server response</dt><dd data-part="response">—</dd></div><div><dt>Updated webpage</dt><dd data-part="output">—</dd></div></dl></div></div></div>
+<details class="callout"><summary>Show complete index.html</summary><div class="slide-content"><div class="code-card"><div class="code-label">index.html</div><pre class="lesson-code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Student Greeting&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;Student Greeting&lt;/h2&gt;
+    &lt;input type=&quot;text&quot; id=&quot;name&quot;&gt;
+    &lt;button onclick=&quot;sendName()&quot;&gt;
+        Submit
+    &lt;/button&gt;
+    &lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+    &lt;script&gt;
+        function sendName() {
+            const name =
+                document.getElementById(&quot;name&quot;).value;
+            const xhr = new XMLHttpRequest();
+            xhr.open(
+                &quot;GET&quot;,
+                &quot;server.php?name=&quot; +
+                    encodeURIComponent(name),
+                true
+            );
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4 &amp;&amp;
+                    xhr.status === 200) {
+                    document.getElementById(&quot;result&quot;)
+                        .textContent = xhr.responseText;
+                }
+            };
+            xhr.send();
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div></details></div></section>
+<section class="slide"><p class="kicker">Mini project</p><h2>Student Information Portal</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><p>Load a list of student records and use <code>find()</code> to match a typed ID to an object. Try a missing ID to see the empty state.</p><div class="code-card"><div class="code-label">JavaScript</div><pre class="lesson-code"><code>const students = JSON.parse(xhr.responseText);
+const student = students.find(s =&gt; s.id === id);</code></pre></div><p><a href="../examples/downloads/student-portal.zip" download>Download Example (student-portal.zip)</a></p></div><div class="slide-content"><div class="lesson-demo" data-demo="lookup" ><p>Search the course’s sample JSON data. Try 101, 102, 103 or 999.</p><form><label>Student ID <input name="lookup" inputmode="numeric" value="101"></label><div><button type="submit">Search</button></div></form><p class="demo-output" data-part="output" role="status">Search for a student.</p></div></div></div>
+<details class="callout"><summary>Show complete files</summary><div class="slide-content"><div class="code-card"><div class="code-label">students.json</div><pre class="lesson-code"><code>[
+    {
+        &quot;id&quot;: &quot;101&quot;,
+        &quot;name&quot;: &quot;Ahmed&quot;,
+        &quot;program&quot;: &quot;Web Development&quot;,
+        &quot;grade&quot;: 95
+    },
+    {
+        &quot;id&quot;: &quot;102&quot;,
+        &quot;name&quot;: &quot;Mohammed&quot;,
+        &quot;program&quot;: &quot;Computer Science&quot;,
+        &quot;grade&quot;: 87
+    },
+    {
+        &quot;id&quot;: &quot;103&quot;,
+        &quot;name&quot;: &quot;Khalid&quot;,
+        &quot;program&quot;: &quot;Information Technology&quot;,
+        &quot;grade&quot;: 91
+    }
+]</code></pre></div><div class="code-card"><div class="code-label">index.html</div><pre class="lesson-code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Student Information Portal&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Student Information Portal&lt;/h1&gt;
+  &lt;form id=&quot;lookup&quot;&gt;
+    &lt;label&gt;Student ID &lt;input id=&quot;studentId&quot; value=&quot;101&quot; inputmode=&quot;numeric&quot; required&gt;&lt;/label&gt;
+    &lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;p id=&quot;studentResult&quot; role=&quot;status&quot;&gt;Try IDs 101, 102 and 103.&lt;/p&gt;
+  &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="code-card"><div class="code-label">script.js</div><pre class="lesson-code"><code>function searchStudent() {
+    const id =
+        document.getElementById(&quot;studentId&quot;).value;
+    const result =
+        document.getElementById(&quot;studentResult&quot;);
+    const xhr = new XMLHttpRequest();
+    xhr.open(&quot;GET&quot;, &quot;students.json&quot;, true);
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+                const students =
+                    JSON.parse(xhr.responseText);
+                const student =
+                    students.find(s =&gt; s.id === id);
+                if (student) {
+                    result.textContent =
+                        student.name + &quot; | &quot; +
+                        student.program + &quot; | Grade: &quot; +
+                        student.grade;
+                } else {
+                    result.textContent =
+                        &quot;Student not found.&quot;;
+                }
+            } else {
+                result.textContent =
+                    &quot;Unable to retrieve student data.&quot;;
+            }
+        }
+    };
+    xhr.send();
+}
+
+document.getElementById(&quot;lookup&quot;).addEventListener(&quot;submit&quot;, event =&gt; {
+    event.preventDefault();
+    searchStudent();
+});</code></pre></div></div></details></div></section>
+<section class="slide"><p class="kicker">History</p><h2>AJAX Toolkits</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><div class="card accent"><h3>Dojo Toolkit</h3><p>Dojo bundled asynchronous requests, DOM operations, animation and widgets. Prototype wrapped requests in <code>Ajax.Request</code> with success and failure callbacks.</p><p>This historical example uses Prototype syntax. The labs use browser APIs.</p></div></div><div class="slide-content"><div class="code-card"><div class="code-label">Historical Prototype JavaScript</div><pre class="lesson-code"><code>new Ajax.Request(&quot;server.php&quot;, {
+    method: &quot;get&quot;,
+    parameters: &quot;zip=12345&quot;,
+    onSuccess: function(response) {
+        alert(response.responseText);
+    },
+    onFailure: function() {
+        alert(&quot;Request failed.&quot;);
+    }
+});</code></pre></div></div></div></div></section>
+<section class="slide"><p class="kicker">Mini project</p><h2>ZIP Code Lookup</h2><div class="slide-content"><div class="two-col "><div class="slide-content"><p>Enter a five-digit ZIP and retrieve a matching city and state. The browser version reads course JSON over HTTP. With PHP, the server looks up the query parameter and returns JSON.</p><p><a href="../examples/downloads/zip-browser.zip" download>Download Example (zip-browser.zip)</a></p><p><a href="../examples/downloads/zip-php.zip" download>Download Example (zip-php.zip)</a></p><p><a href="../lab/extended.html">Open the extended lab</a></p></div><div class="slide-content"><div class="lesson-demo" data-demo="lookup" data-lookup="zip"><p>Search the course’s sample JSON data. Try 10001, 90210, 60601 or 00000.</p><form><label>ZIP Code <input name="lookup" inputmode="numeric" value="10001"></label><div><button type="submit">Search</button></div></form><dl><div><dt>City</dt><dd data-part="output" aria-live="polite">Waiting for input</dd></div><div><dt>State</dt><dd data-part="state">Waiting for input</dd></div></dl></div></div></div>
+<details class="callout"><summary>Show PHP source</summary><div class="slide-content"><div class="code-card"><div class="code-label">lookup.php</div><pre class="lesson-code"><code>&lt;?php
+header(&quot;Content-Type: application/json&quot;);
+$zip = $_GET[&quot;zip&quot;] ?? &quot;&quot;;
+if (!is_string($zip)) {
+    http_response_code(400);
+    exit(json_encode([
+        &quot;city&quot; =&gt; &quot;Invalid input&quot;,
+        &quot;state&quot; =&gt; &quot;&quot;
+    ]));
+}
+$locations = [
+    &quot;10001&quot; =&gt; [
+        &quot;city&quot; =&gt; &quot;New York&quot;,
+        &quot;state&quot; =&gt; &quot;NY&quot;
+    ],
+    &quot;90210&quot; =&gt; [
+        &quot;city&quot; =&gt; &quot;Beverly Hills&quot;,
+        &quot;state&quot; =&gt; &quot;CA&quot;
+    ],
+    &quot;60601&quot; =&gt; [
+        &quot;city&quot; =&gt; &quot;Chicago&quot;,
+        &quot;state&quot; =&gt; &quot;IL&quot;
+    ]
+];
+if (isset($locations[$zip])) {
+    echo json_encode($locations[$zip]);
+} else {
+    echo json_encode([
+        &quot;city&quot; =&gt; &quot;Not found&quot;,
+        &quot;state&quot; =&gt; &quot;&quot;
+    ]);
+}
+?&gt;</code></pre></div><div class="code-card"><div class="code-label">index.html</div><pre class="lesson-code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;ZIP Code Lookup&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;ZIP Code Lookup&lt;/h2&gt;
+    ZIP Code:
+    &lt;input type=&quot;text&quot;
+           id=&quot;zip&quot;
+           onchange=&quot;searchZip()&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+    City:
+    &lt;input type=&quot;text&quot; id=&quot;city&quot; readonly&gt;
+    &lt;br&gt;&lt;br&gt;
+    State:
+    &lt;input type=&quot;text&quot; id=&quot;state&quot; readonly&gt;
+    &lt;script&gt;
+        function searchZip() {
+            const zip =
+                document.getElementById(&quot;zip&quot;).value;
+            const xhr = new XMLHttpRequest();
+            xhr.open(
+                &quot;GET&quot;,
+                &quot;lookup.php?zip=&quot; +
+                    encodeURIComponent(zip),
+                true
+            );
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4 &amp;&amp;
+                    xhr.status === 200) {
+                    const data =
+                        JSON.parse(xhr.responseText);
+                    document.getElementById(&quot;city&quot;)
+                        .value = data.city;
+                    document.getElementById(&quot;state&quot;)
+                        .value = data.state;
+                }
+            };
+            xhr.send();
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div></details></div></section>
 <section class="slide"><p class="kicker">JSON</p><h2>A Small Local Dataset</h2><div class="code-card"><div class="code-label"><span>JSON</span><span>Example</span></div><pre><code>[
   {
     &quot;title&quot;: &quot;HTML&quot;,
@@ -83,16 +500,6 @@ loadTopics().then(console.log);</code></pre></div><p><code>await</code> pauses t
 });</code></pre></div><p>Reuse the same loading function. Do not duplicate the request logic in the click handler.</p></section>
 <section class="slide"><p class="kicker">Local server</p><h2>Why file:// Can Fail</h2><div class="two-col"><div class="card gold"><h3>file://</h3><p>Browsers may block local Fetch requests because the page has no HTTP origin.</p></div><div class="card accent"><h3>http://localhost</h3><p>A local server gives the page an origin and lets the browser request the JSON file normally.</p></div></div><p class="callout">Run the lab from its folder with <code>python3 -m http.server 8090</code>.</p></section>
 <section class="slide"><p class="kicker">DevTools</p><h2>Network Panel: Ask What Happened</h2><ol><li>Open Network before clicking Load.</li><li>Filter to Fetch/XHR.</li><li>Inspect request URL, status, response, and timing.</li><li>Compare the Network result with the Console error.</li></ol></section>
-<section class="slide"><p class="kicker">GET</p><h2>GET Reads Data</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const response = await fetch(&quot;data/topics.json&quot;, {
-  method: &quot;GET&quot;,
-  headers: { Accept: &quot;application/json&quot; }
-});</code></pre></div><p>GET should not change server data. It is the normal local-dataset path in this lab.</p></section>
-<section class="slide"><p class="kicker">POST</p><h2>A Carefully Scoped POST Preview</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>const response = await fetch(&quot;/api/topics&quot;, {
-  method: &quot;POST&quot;,
-  headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
-  body: JSON.stringify({ title: &quot;New topic&quot; })
-});</code></pre></div><p>This is a conceptual demonstration only. The Week 9 lab does not require a server endpoint.</p></section>
-<section class="slide"><p class="kicker">Security</p><h2>CORS and Trust Boundaries</h2><div class="visual-grid"><div class="card accent"><h3>Same-origin rule</h3><p>Browsers restrict cross-origin reads unless the server permits them.</p></div><div class="card gold"><h3>CORS</h3><p>Cross-Origin Resource Sharing is the server response policy that can allow a different origin.</p></div><div class="card"><h3>Safety</h3><p>Validate on the server and escape untrusted content before inserting it.</p></div></div></section>
 <section class="slide"><p class="kicker">Complete flow</p><h2>A Reliable Loader</h2><div class="code-card"><div class="code-label"><span>JavaScript</span><span>Example</span></div><pre><code>async function loadTopics() {
   status.textContent = &quot;Loading topics...&quot;;
   retry.hidden = true;
@@ -119,4 +526,5 @@ loadTopics().then(console.log);</code></pre></div><p><code>await</code> pauses t
 <section class="slide"><p class="kicker">Your turn</p><h2>Choose Your Project Dataset</h2><div class="turn-card"><ol><li>Choose a small local JSON dataset related to your project.</li><li>Write one loading, empty, success, and error message.</li><li>Sketch the DOM region that receives records.</li><li>List one Network panel check you will perform.</li></ol></div></section>
 <section class="slide"><p class="kicker">Lab</p><h2>Build the Local JSON Loader</h2><div class="two-col"><div class="card accent"><h3>Required</h3><ul><li>Local JSON dataset.</li><li>Loading message.</li><li>Success rendering.</li><li>Empty state.</li><li>Error and retry.</li></ul></div><div class="card gold"><h3>Testing</h3><ul><li>Run through HTTP, not file://.</li><li>Test valid JSON.</li><li>Test an empty array.</li><li>Temporarily break the path.</li></ul></div></div></section>
 <section class="slide"><p class="kicker">Recap</p><h2>Asynchronous Does Not Mean Invisible</h2><p class="lede">A good Fetch feature makes the waiting, success, empty, and error states visible and understandable.</p><div class="visual-grid"><div class="card accent"><h3>History</h3><p>XHR explains where Ajax came from.</p></div><div class="card gold"><h3>Modern</h3><p>Fetch plus async/await reads clearly.</p></div><div class="card"><h3>Practice</h3><p>Local JSON keeps the lab reliable.</p></div></div></section>
+<section class="slide"><p class="kicker">Review</p><h2>AJAX Knowledge Check</h2><div class="slide-content"><div class="lesson-demo" data-demo="quiz" data-questions="ajax"><p>Loading review questions…</p></div></div></section>
 <section class="slide"><p class="kicker">Exit ticket</p><h2>Before You Leave</h2><ol><li>Why does Fetch not reject every 404 response?</li><li>What does <code>response.json()</code> return?</li><li>Why can file:// cause a Fetch failure?</li><li>What are your four visible interface states?</li></ol><p class="callout">Review asynchronous requests and interface states before Quiz 2 in Week 9.</p></section></div><div class="controls" aria-label="Slide controls"><a class="home-link" href="../../../index.html">Course Home</a><div class="slide-status"><div>Week 9 - <span data-current-slide>1</span>/<span data-total-slides></span></div><div class="progress-track" aria-hidden="true"><span data-progress-bar></span></div></div><div class="control-buttons"><button type="button" data-prev aria-label="Previous slide">Prev</button><button type="button" data-next aria-label="Next slide">Next</button></div></div></main></body></html>

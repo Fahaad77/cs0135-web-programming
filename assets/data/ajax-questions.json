@@ -1,0 +1,72 @@
+[
+  {
+    "question": "Which action is AJAX?",
+    "options": [
+      "Change a heading without requesting data",
+      "Request suggestions and update one list",
+      "Navigate to a new HTML document"
+    ],
+    "answer": 1,
+    "explanation": "AJAX sends a request and handles the response in an existing page."
+  },
+  {
+    "question": "XHR reports readyState 4 and status 404. What happened?",
+    "options": [
+      "The request is still downloading",
+      "The request completed and the file was missing",
+      "The file was loaded successfully"
+    ],
+    "answer": 1,
+    "explanation": "State 4 means done. HTTP 404 identifies a missing resource."
+  },
+  {
+    "question": "What does JSON.parse(xhr.responseText) produce for {\"name\":\"Ahmed\"}?",
+    "options": [
+      "A JavaScript object",
+      "An HTML element",
+      "An HTTP status"
+    ],
+    "answer": 0,
+    "explanation": "JSON.parse converts JSON text into a JavaScript value."
+  },
+  {
+    "question": "Which XHR method starts the request?",
+    "options": [
+      "open()",
+      "send()",
+      "responseText"
+    ],
+    "answer": 1,
+    "explanation": "open() configures it. send() starts it."
+  },
+  {
+    "question": "Which DOM property displays untrusted content as literal text?",
+    "options": [
+      "innerHTML",
+      "textContent",
+      "readyState"
+    ],
+    "answer": 1,
+    "explanation": "textContent creates text without interpreting markup."
+  },
+  {
+    "question": "Which common method submits a new topic for processing?",
+    "options": [
+      "POST",
+      "GET",
+      "CORS"
+    ],
+    "answer": 0,
+    "explanation": "POST sends data for server processing, frequently in a request body."
+  },
+  {
+    "question": "What allows a page to read an eligible cross-origin response?",
+    "options": [
+      "A matching server CORS permission",
+      "Adding more JavaScript callbacks",
+      "A JSON instead of XML response"
+    ],
+    "answer": 0,
+    "explanation": "The server must allow the page origin through the CORS response headers."
+  }
+]

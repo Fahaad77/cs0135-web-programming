@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AJAX with JSON</title>
+</head>
+<body>
+    <h1>Student Profile</h1>
+    <button onclick="loadStudent()">
+        Load Student
+    </button>
+    <p id="name"></p>
+    <p id="age"></p>
+    <p id="program"></p>
+    <p id="grade"></p>
+    <script>
+        function loadStudent() {
+            const xhr = new XMLHttpRequest();
+            xhr.open("GET", "student.json", true);
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4 &&
+                    xhr.status === 200) {
+                    const student =
+                        JSON.parse(xhr.responseText);
+                    document.getElementById("name")
+                        .textContent =
+                        "Name: " + student.name;
+                    document.getElementById("age")
+                        .textContent =
+                        "Age: " + student.age;
+                    document.getElementById("program")
+                        .textContent =
+                        "Program: " + student.program;
+                    document.getElementById("grade")
+                        .textContent =
+                        "Grade: " + student.grade;
+                }
+            };
+            xhr.send();
+        }
+    </script>
+</body>
+</html>

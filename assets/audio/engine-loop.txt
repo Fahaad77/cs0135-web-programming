@@ -1,0 +1,1 @@
+CS 0135 original synthesized engine sound. The loop uses harmonics and was created for this course.

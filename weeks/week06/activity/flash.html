@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flash Shapes and Animation · CS 0135</title>
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/interactive-components.css"><script type="module" src="../../../assets/js/flash-demos.js"></script><script type="module" src="../../../assets/js/quiz.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main class="section-inner" id="main">
+    <header class="page-hero">
+      <p><a href="../../../index.html">Course Home</a> · <a href="../index.html">Week 6</a></p>
+      <p class="eyebrow">Week 6 · CS 0135</p>
+      <h1>Flash Shapes and Animation</h1>
+    </header>
+    <section class="instruction-section"><h2>Try it</h2>
+<p>Try a ring shape, then use the frame slider to compare motion and shape tweens.</p><div class="lesson-demo" data-demo="shapes" ><p>Choose a shape and change its properties. The SVG preview updates as you edit.</p><div class="shape-editor"><svg data-part="canvas" viewBox="0 0 400 290" role="img" aria-label="Shape preview"></svg><form><label>Shape <select name="shape"><option value="rectangle">Rectangle</option><option value="oval">Oval</option><option value="star">PolyStar</option></select></label><label>Fill color <input name="fill" type="color" value="#0d9488"></label><p>Fill hex <code data-part="color">#0D9488</code></p><label>Stroke color <input name="stroke" type="color" value="#334155"></label><label>Stroke thickness <span data-reading="width" data-unit=" px">3 px</span> <input name="width" type="range" min="0" max="15" value="3"></label><label>Alpha <span data-reading="alpha" data-unit="%">100%</span> <input name="alpha" type="range" min="0" max="100" value="100"></label><div data-part="rectangle" class="demo-fields"><label>Corner radius <span data-reading="radius" data-unit=" px">10 px</span> <input name="radius" type="range" min="0" max="90" value="10"></label></div><div data-part="oval" class="demo-fields" hidden><label>Start angle <span data-reading="start" data-unit="°">0°</span> <input name="start" type="range" min="0" max="359" value="0"></label><label>End angle <span data-reading="end" data-unit="°">360°</span> <input name="end" type="range" min="0" max="360" value="360"></label><label>Inner radius <span data-reading="inner" data-unit="%">0%</span> <input name="inner" type="range" min="0" max="95" value="0"></label><label>Close path <input name="closed" type="checkbox" checked></label></div><div><button type="reset">Reset Properties</button></div></form></div></div><div class="lesson-demo" data-demo="tween" ><p>Choose a tween and scrub the timeline or play the 24 frames.</p><svg viewBox="0 0 400 110" role="img" aria-label="Animation preview"><rect width="400" height="110" fill="#edf6f2"></rect><path d="M30 91H370" stroke="#819992"></path><rect data-part="shape" x="30" y="23" width="60" height="60" fill="#007c6c"></rect></svg><form><label>Tween <select name="mode"><option value="motion">Motion Tween</option><option value="shape">Shape Tween</option></select></label><label>Frame slider <input name="frame" type="range" min="1" max="24" value="1"></label><label>Animation speed <select name="speed"><option value="12">12 frames per second</option><option value="6">6 frames per second</option><option value="24">24 frames per second</option></select></label></form><div class="demo-row"><strong data-part="frame">Frame 1/24</strong><progress max="24" value="1" data-part="timeline" aria-label="Timeline indicator"></progress></div><div class="demo-actions"><button type="button" data-action="play" data-part="play">Play</button><button type="button" data-action="pause" data-part="pause">Pause</button><button type="button" data-action="previous" >Previous Frame</button><button type="button" data-action="next" >Next Frame</button><button type="button" data-action="reset" >Reset</button></div><p class="demo-output" data-part="output" role="status"></p></div></section>
+<section class="instruction-section"><h2>Knowledge check</h2>
+<div class="lesson-demo" data-demo="quiz" data-questions="flash"><p>Loading review questions…</p></div></section>
+<p class="demo-actions"><a class="button" href="../slides/index.html?slide=32">Flash Slides</a><a class="button" href="../lab/flash.html">Flash Lab</a></p>
+  </main>
+</body>
+</html>

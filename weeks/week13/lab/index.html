@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab · Server Controls, PostBack and ViewState · CS 0135</title>
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/interactive-components.css"><script type="module" src="../../../assets/js/aspnet-demos.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main class="section-inner" id="main">
+    <header class="page-hero">
+      <p><a href="../../../index.html">Course Home</a> · <a href="../index.html">Week 13</a></p>
+      <p class="eyebrow">Week 13 · CS 0135</p>
+      <h1>Lab · Server Controls, PostBack and ViewState</h1>
+    </header>
+    <section class="instruction-section"><h2>Objectives and time</h2>
+<p>45 minutes. Trace a server control event, predict <code>IsPostBack</code>, and explain when a server counter preserves its value.</p><p class="demo-actions"><a class="button" href="downloads/week13-starter.zip">Download Starter Files</a><a class="button" href="../slides/index.html?slide=13">Local Visual Studio Instructions</a></p></section>
+<section class="instruction-section"><h2>Instructions</h2>
+<ol><li>Open the trace worksheet. Predict what happens in each row.</li><li>In the Greeting simulation, enter Ahmed and submit. Record the resulting label and the server event.</li><li>Open the PostBack page in the simulation and then submit. Record IsPostBack for both requests.</li><li>Increase the counter twice with ViewState enabled. Disable ViewState and repeat. Fill in the last two worksheet rows.</li></ol><div class="lesson-demo" data-demo="webforms-greeting" ><p>Server control simulation. Submit a name to follow the postback and response.</p><form><label>Name <input name="name" value="Ahmed"></label><div><button type="submit">Submit</button></div></form><p class="demo-output" data-part="output" role="status"></p><p class="demo-output" data-part="trace" role="status"></p></div><div class="lesson-demo" data-demo="postback" ><p>Simulated Web Forms requests. Open the page, then submit the form.</p><div class="demo-actions"><button type="button" data-action="open" >Open Page</button><button type="button" data-action="submit" data-part="submit" disabled>Submit Form</button></div><p class="demo-output" data-part="trace" role="status"></p><p class="demo-output" data-part="output" role="status"></p></div><div class="lesson-demo" data-demo="viewstate" ><p>Simulation. Increase the counter twice, then turn off ViewState and repeat.</p><label>Enable ViewState <input name="enabled" type="checkbox" checked></label><dl><div><dt>Current counter</dt><dd data-part="count">0</dd></div><div><dt>ViewState</dt><dd data-part="mode">Enabled</dd></div><div><dt>Preserved value</dt><dd data-part="saved">0</dd></div></dl><div class="demo-actions"><button type="button" data-action="increase" >Increase Counter</button><button type="button" data-action="reset" >Reset</button></div><p class="demo-output" data-part="output" role="status"></p></div></section>
+<section class="instruction-section"><h2>Expected output and test cases</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Test</th><th scope="col">Expected result</th></tr></thead><tbody><tr><td>Submit Ahmed</td><td>Welcome, Ahmed</td></tr><tr><td>Initial request</td><td>IsPostBack = false</td></tr><tr><td>Submit form</td><td>IsPostBack = true</td></tr><tr><td>Click twice with ViewState enabled</td><td>2</td></tr><tr><td>Click twice with ViewState disabled</td><td>1</td></tr></tbody></table></div></section>
+<section class="instruction-section"><h2>Optional challenge</h2>
+<p>Run the complete Web Forms project in Visual Studio. Change the initial count to 10 and predict the result after two postbacks.</p></section>
+<section class="instruction-section"><h2>Review after attempting the lab</h2>
+<details class="callout"><summary>Show complete solution</summary><div class="slide-content"><p>Worksheet answers: false, true and Button1_Click, 2, 1.</p><div class="code-card"><div class="code-label">Counter.aspx</div><pre class="lesson-code"><code>&lt;%@ Page Language=&quot;C#&quot;
+    AutoEventWireup=&quot;true&quot; %&gt;
+&lt;script runat=&quot;server&quot;&gt;
+    protected void Page_Load(
+        object sender, EventArgs e)
+    {
+        if (!IsPostBack)
+        {
+            ViewState[&quot;count&quot;] = 0;
+            Label1.Text = &quot;0&quot;;
+        }
+    }
+    protected void Button1_Click(
+        object sender, EventArgs e)
+    {
+        int count = 0;
+        if (ViewState[&quot;count&quot;] != null)
+        {
+            count = (int)ViewState[&quot;count&quot;];
+        }
+        count++;
+        ViewState[&quot;count&quot;] = count;
+        Label1.Text = count.ToString();
+    }
+&lt;/script&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;ViewState Counter&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form runat=&quot;server&quot;&gt;
+        &lt;h2&gt;Counter Application&lt;/h2&gt;
+        &lt;asp:Label
+            ID=&quot;Label1&quot;
+            Text=&quot;0&quot;
+            runat=&quot;server&quot; /&gt;
+        &lt;asp:Button
+            ID=&quot;Button1&quot;
+            Text=&quot;Increase&quot;
+            OnClick=&quot;Button1_Click&quot;
+            runat=&quot;server&quot; /&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><p><a href="../examples/downloads/web-forms.zip" download>Download Example (web-forms.zip)</a></p></div></details></section>
+
+  </main>
+</body>
+</html>

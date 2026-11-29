@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab · Retrieve Text and JSON with XMLHttpRequest · CS 0135</title>
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/interactive-components.css"><script type="module" src="../../../assets/js/ajax-demos.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main class="section-inner" id="main">
+    <header class="page-hero">
+      <p><a href="../../../index.html">Course Home</a> · <a href="../index.html">Week 9</a></p>
+      <p class="eyebrow">Week 9 · CS 0135</p>
+      <h1>Lab · Retrieve Text and JSON with XMLHttpRequest</h1>
+    </header>
+    <section class="instruction-section"><h2>Objectives and time</h2>
+<p>40 minutes. Make an asynchronous GET request, detect success or failure, and display plain text and parsed JSON.</p><p class="demo-actions"><a class="button" href="downloads/week09-xhr-starter.zip">Download Starter Files</a><a class="button" href="extended.html">Extended Lab</a></p></section>
+<section class="instruction-section"><h2>Instructions</h2>
+<ol><li>Extract the starter and run <code>python3 -m http.server 8000</code> in its directory. Open <code>http://localhost:8000</code>.</li><li>Wire the buttons to request <code>message.txt</code> and <code>student.json</code>.</li><li>On each state change, wait for state 4. For a 200 response, pass the response text to the rendering function. Show an error for other outcomes.</li><li>Set the message with <code>textContent</code>. For the student, parse JSON then show the name and grade.</li><li>Use the browser Network panel to verify the request URL and status.</li></ol><div class="lesson-demo" data-demo="message" ><p>Load the text file and watch this panel update.</p><div class="demo-actions"><button type="button" data-action="load" >Load Message</button><button type="button" data-action="reset" >Reset</button></div><p class="demo-output" data-part="output" role="status">Waiting for data…</p></div></section>
+<section class="instruction-section"><h2>Expected output and test cases</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Test</th><th scope="col">Expected result</th></tr></thead><tbody><tr><td>Load Message</td><td>Welcome to Web Programming and Design!</td></tr><tr><td>Load Student</td><td>Ahmed · Grade 95</td></tr><tr><td>Temporarily rename message.txt</td><td>HTTP 404 and a readable message</td></tr></tbody></table></div></section>
+<section class="instruction-section"><h2>Optional challenge</h2>
+<p>Add a retry button or a button that requests one of the three university files.</p></section>
+<section class="instruction-section"><h2>Review after attempting the lab</h2>
+<details class="callout"><summary>Show complete solution</summary><div class="slide-content"><div class="code-card"><div class="code-label">index.html</div><pre class="lesson-code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;XHR Lab&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;XHR Lab&lt;/h1&gt;
+  &lt;button type=&quot;button&quot; id=&quot;load-text&quot;&gt;Load Message&lt;/button&gt;
+  &lt;button type=&quot;button&quot; id=&quot;load-json&quot;&gt;Load Student&lt;/button&gt;
+  &lt;p id=&quot;result&quot; role=&quot;status&quot;&gt;Waiting for data…&lt;/p&gt;
+  &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="code-card"><div class="code-label">script.js</div><pre class="lesson-code"><code>const result = document.querySelector(&quot;#result&quot;);
+let activeRequest;
+
+function load(file, render) {
+    activeRequest?.abort();
+    const xhr = new XMLHttpRequest();
+    activeRequest = xhr;
+    result.textContent = &quot;Loading…&quot;;
+    xhr.open(&quot;GET&quot;, file, true);
+    xhr.onreadystatechange = () =&gt; {
+        if (xhr.readyState !== 4 || xhr !== activeRequest) return;
+        if (xhr.status !== 200) {
+            result.textContent = xhr.status ? &quot;HTTP &quot; + xhr.status : &quot;Network error.&quot;;
+            return;
+        }
+        try {
+            render(xhr.responseText);
+        } catch {
+            result.textContent = &quot;Invalid response.&quot;;
+        }
+    };
+    xhr.send();
+}
+
+document.querySelector(&quot;#load-text&quot;).onclick = () =&gt;
+    load(&quot;message.txt&quot;, text =&gt; { result.textContent = text.trim(); });
+
+document.querySelector(&quot;#load-json&quot;).onclick = () =&gt;
+    load(&quot;student.json&quot;, text =&gt; {
+        const student = JSON.parse(text);
+        result.textContent = student.name + &quot; · Grade &quot; + student.grade;
+    });</code></pre></div><p><a href="../examples/downloads/xhr-lab.zip" download>Download Example (xhr-lab.zip)</a></p></div></details></section>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[
+    {
+        "id": "101",
+        "name": "Ahmed",
+        "program": "Web Development",
+        "grade": 95
+    },
+    {
+        "id": "102",
+        "name": "Mohammed",
+        "program": "Computer Science",
+        "grade": 87
+    },
+    {
+        "id": "103",
+        "name": "Khalid",
+        "program": "Information Technology",
+        "grade": 91
+    }
+]

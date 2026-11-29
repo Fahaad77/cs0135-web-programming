@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab · Shapes and Moving Car Animation · CS 0135</title>
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/interactive-components.css"><script type="module" src="../../../assets/js/flash-demos.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main class="section-inner" id="main">
+    <header class="page-hero">
+      <p><a href="../../../index.html">Course Home</a> · <a href="../index.html">Week 6</a></p>
+      <p class="eyebrow">Week 6 · CS 0135</p>
+      <h1>Lab · Shapes and Moving Car Animation</h1>
+    </header>
+    <section class="instruction-section"><h2>Objectives and time</h2>
+<p>50 minutes. Set SVG shape properties and apply motion, direction and playback controls with CSS and JavaScript.</p><p class="demo-actions"><a class="button" href="downloads/week06-flash-starter.zip">Download Starter Files</a><a class="button" href="../examples/moving-car/index.html">Open Working Example</a></p></section>
+<section class="instruction-section"><h2>Part 1 · Experiment with shapes</h2>
+<ol><li>Draw a rectangle with a 35 px corner radius.</li><li>Change stroke thickness and alpha.</li><li>Switch to Oval, set the end angle to 270°, and increase the inner radius. Toggle Close path.</li></ol><div class="lesson-demo" data-demo="shapes" ><p>Choose a shape and change its properties. The SVG preview updates as you edit.</p><div class="shape-editor"><svg data-part="canvas" viewBox="0 0 400 290" role="img" aria-label="Shape preview"></svg><form><label>Shape <select name="shape"><option value="rectangle">Rectangle</option><option value="oval">Oval</option><option value="star">PolyStar</option></select></label><label>Fill color <input name="fill" type="color" value="#0d9488"></label><p>Fill hex <code data-part="color">#0D9488</code></p><label>Stroke color <input name="stroke" type="color" value="#334155"></label><label>Stroke thickness <span data-reading="width" data-unit=" px">3 px</span> <input name="width" type="range" min="0" max="15" value="3"></label><label>Alpha <span data-reading="alpha" data-unit="%">100%</span> <input name="alpha" type="range" min="0" max="100" value="100"></label><div data-part="rectangle" class="demo-fields"><label>Corner radius <span data-reading="radius" data-unit=" px">10 px</span> <input name="radius" type="range" min="0" max="90" value="10"></label></div><div data-part="oval" class="demo-fields" hidden><label>Start angle <span data-reading="start" data-unit="°">0°</span> <input name="start" type="range" min="0" max="359" value="0"></label><label>End angle <span data-reading="end" data-unit="°">360°</span> <input name="end" type="range" min="0" max="360" value="360"></label><label>Inner radius <span data-reading="inner" data-unit="%">0%</span> <input name="inner" type="range" min="0" max="95" value="0"></label><label>Close path <input name="closed" type="checkbox" checked></label></div><div><button type="reset">Reset Properties</button></div></form></div></div></section>
+<section class="instruction-section"><h2>Part 2 · Modify the animation</h2>
+<ol><li>Set the animation duration to 2 seconds.</li><li>Change the Stage background.</li><li>Reverse the animation direction.</li><li>Add a second animated object on a different row.</li><li>Wire Start, Stop and Reset.</li></ol><div class="lesson-demo" data-demo="car" ><p>Browser adaptation. Start the car, then change speed, direction or color. Sound starts only when you enable it during playback.</p><div class="flash-stage" aria-label="Car stage"><div class="car-figure" data-part="car"><svg viewBox="0 0 80 45" role="img" aria-label="Car"><path fill="currentColor" d="M5 24h11l10-14h28l11 14h10v14H5z"></path><path fill="#d7e6e6" d="M24 24l7-10h18l8 10z"></path><circle cx="20" cy="37" r="7" fill="#101820"></circle><circle cx="61" cy="37" r="7" fill="#101820"></circle></svg></div></div><form><label>Speed <select name="speed"><option value="1">Normal</option><option value="0.5">Half speed</option><option value="2">Double speed</option></select></label><label>Direction <select name="direction"><option value="forward">Right</option><option value="reverse">Left</option></select></label><label>Car color <input name="color" type="color" value="#007c6c"></label><label>Enable engine sound <input name="sound" type="checkbox"></label></form><div class="demo-actions"><button type="button" data-action="play" >Start</button><button type="button" data-action="pause" >Stop</button><button type="button" data-action="reset" >Reset</button></div><p class="demo-output" data-part="output" role="status">Paused</p><p data-part="audio" data-src="../../../assets/audio/engine-loop.wav" role="status"></p></div></section>
+<section class="instruction-section"><h2>Expected output and test cases</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Test</th><th scope="col">Expected result</th></tr></thead><tbody><tr><td>Rectangle radius 35</td><td>Rounded corners</td></tr><tr><td>Oval with inner radius and closed path</td><td>Filled curve with a hole or cutout</td></tr><tr><td>Start</td><td>Both objects travel right to left</td></tr><tr><td>Stop</td><td>Both remain at their current positions</td></tr><tr><td>Reset</td><td>Both move back to their starting positions and stay paused</td></tr></tbody></table></div></section>
+<section class="instruction-section"><h2>Optional challenge</h2>
+<p>Add a speed control or use a second animation duration for the other vehicle.</p></section>
+<section class="instruction-section"><h2>Review after attempting the lab</h2>
+<details class="callout"><summary>Show complete solution</summary><div class="slide-content"><div class="code-card"><div class="code-label">index.html</div><pre class="lesson-code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Two Vehicles&lt;/title&gt;
+  &lt;style&gt;
+    .stage { position: relative; height: 150px; overflow: hidden; background: #e8e2f6; }
+    .object { position: absolute; font-size: 40px; animation: travel 2s linear infinite reverse; animation-play-state: paused; }
+    .bus { top: 70px; animation-duration: 3s; }
+    @keyframes travel { from { left: 0; } to { left: calc(100% - 60px); } }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Two Vehicles&lt;/h1&gt;
+  &lt;div class=&quot;stage&quot;&gt;
+    &lt;span class=&quot;object&quot; aria-label=&quot;Car&quot; role=&quot;img&quot;&gt;🚗&lt;/span&gt;
+    &lt;span class=&quot;object bus&quot; aria-label=&quot;Bus&quot; role=&quot;img&quot;&gt;🚌&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; id=&quot;start&quot;&gt;Start&lt;/button&gt;
+  &lt;button type=&quot;button&quot; id=&quot;stop&quot;&gt;Stop&lt;/button&gt;
+  &lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;Reset&lt;/button&gt;
+  &lt;script&gt;
+    const objects = document.querySelectorAll(&quot;.object&quot;);
+    document.querySelector(&quot;#start&quot;).onclick = () =&gt;
+      objects.forEach(object =&gt; { object.style.animationPlayState = &quot;running&quot;; });
+    document.querySelector(&quot;#stop&quot;).onclick = () =&gt;
+      objects.forEach(object =&gt; { object.style.animationPlayState = &quot;paused&quot;; });
+    document.querySelector(&quot;#reset&quot;).onclick = () =&gt; {
+      objects.forEach(object =&gt; { object.style.animation = &quot;none&quot;; });
+      void document.body.offsetWidth;
+      objects.forEach(object =&gt; {
+        object.style.animation = &quot;&quot;;
+        object.style.animationPlayState = &quot;paused&quot;;
+      });
+    };
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><p><a href="../examples/downloads/two-vehicles.zip" download>Download Example (two-vehicles.zip)</a></p></div></details></section>
+
+  </main>
+</body>
+</html>

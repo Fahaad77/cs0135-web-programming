@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>University Information</title>
+</head>
+<body>
+    <h2>University Information</h2>
+    <button onclick="loadData('university.txt')">
+        Show University
+    </button>
+    <button onclick="loadData('college.txt')">
+        Show College
+    </button>
+    <button onclick="loadData('course.txt')">
+        Show Course
+    </button>
+    <p id="result"></p>
+    <script>
+        function loadData(file) {
+            const xhr = new XMLHttpRequest();
+            xhr.open("GET", file, true);
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        document.getElementById("result")
+                            .textContent = xhr.responseText;
+                    } else {
+                        document.getElementById("result")
+                            .textContent = "Unable to load data.";
+                    }
+                }
+            };
+            xhr.send();
+        }
+    </script>
+</body>
+</html>

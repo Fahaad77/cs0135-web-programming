@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extended Lab · ZIP Code Lookup · CS 0135</title>
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/interactive-components.css"><script type="module" src="../../../assets/js/ajax-demos.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main class="section-inner" id="main">
+    <header class="page-hero">
+      <p><a href="../../../index.html">Course Home</a> · <a href="../index.html">Week 9</a></p>
+      <p class="eyebrow">Week 9 · CS 0135</p>
+      <h1>Extended Lab · ZIP Code Lookup</h1>
+    </header>
+    <section class="instruction-section"><h2>Objectives and time</h2>
+<p>45 minutes. Validate a lookup key, parse a JSON dataset and handle both a match and a missing result.</p><p class="demo-actions"><a class="button" href="downloads/week09-zip-starter.zip">Download Starter Files</a><a class="button" href="xhr.html">Basic XHR Lab</a></p></section>
+<section class="instruction-section"><h2>Instructions</h2>
+<ol><li>Extract the starter and serve the folder over HTTP with <code>python3 -m http.server 8000</code>.</li><li>Read the ZIP as a string so leading zeroes survive. Require exactly five digits.</li><li>Request <code>locations.json</code> with XHR and check its HTTP status.</li><li>Parse the response and use the ZIP to find a matching entry. Display its city and state using <code>textContent</code>.</li><li>Show a clear message for a missing ZIP or failed request.</li></ol><div class="lesson-demo" data-demo="lookup" data-lookup="zip"><p>Search the course’s sample JSON data. Try 10001, 90210, 60601 or 00000.</p><form><label>ZIP Code <input name="lookup" inputmode="numeric" value="10001"></label><div><button type="submit">Search</button></div></form><dl><div><dt>City</dt><dd data-part="output" aria-live="polite">Waiting for input</dd></div><div><dt>State</dt><dd data-part="state">Waiting for input</dd></div></dl></div></section>
+<section class="instruction-section"><h2>Expected output and test cases</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Input</th><th scope="col">City or status</th><th scope="col">State</th></tr></thead><tbody><tr><td>10001</td><td>New York</td><td>NY</td></tr><tr><td>90210</td><td>Beverly Hills</td><td>CA</td></tr><tr><td>60601</td><td>Chicago</td><td>IL</td></tr><tr><td>00000</td><td>ZIP not found</td><td>—</td></tr><tr><td>abc</td><td>Enter exactly five digits</td><td>—</td></tr></tbody></table></div></section>
+<section class="instruction-section"><h2>Hint and optional challenge</h2>
+<p>Use <code>Object.hasOwn(locations, zip)</code> before looking up a key. For a challenge, adapt the exercise to search the student JSON array using <code>find()</code>.</p></section>
+<section class="instruction-section"><h2>Review after attempting the lab</h2>
+<details class="callout"><summary>Show complete solution</summary><div class="slide-content"><div class="code-card"><div class="code-label">index.html</div><pre class="lesson-code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;ZIP Code Lookup&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;ZIP Code Lookup&lt;/h1&gt;
+  &lt;form id=&quot;lookup&quot;&gt;
+    &lt;label&gt;ZIP Code &lt;input id=&quot;zip&quot; inputmode=&quot;numeric&quot; maxlength=&quot;5&quot; required&gt;&lt;/label&gt;
+    &lt;button&gt;Search&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;p id=&quot;result&quot; role=&quot;status&quot;&gt;Try 10001, 90210 or 60601.&lt;/p&gt;
+  &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="code-card"><div class="code-label">script.js</div><pre class="lesson-code"><code>const form = document.querySelector(&quot;#lookup&quot;);
+const output = document.querySelector(&quot;#result&quot;);
+let currentRequest;
+form.addEventListener(&quot;submit&quot;, event =&gt; {
+    event.preventDefault();
+    currentRequest?.abort();
+    const zip = document.querySelector(&quot;#zip&quot;).value.trim();
+    if (!/^\d{5}$/.test(zip)) {
+        output.textContent = &quot;Enter exactly five digits.&quot;;
+        return;
+    }
+    output.textContent = &quot;Loading…&quot;;
+    const xhr = new XMLHttpRequest();
+    currentRequest = xhr;
+    xhr.open(&quot;GET&quot;, &quot;locations.json&quot;, true);
+    xhr.onload = () =&gt; {
+        if (xhr.status !== 200) {
+            output.textContent = &quot;Unable to retrieve ZIP data.&quot;;
+            return;
+        }
+        const locations = JSON.parse(xhr.responseText);
+        const location = Object.hasOwn(locations, zip) ? locations[zip] : null;
+        output.textContent = location ? location.city + &quot;, &quot; + location.state : &quot;ZIP not found.&quot;;
+    };
+    xhr.onerror = () =&gt; {
+        output.textContent = &quot;Network error. Try again.&quot;;
+    };
+    xhr.send();
+});</code></pre></div><div class="code-card"><div class="code-label">locations.json</div><pre class="lesson-code"><code>{
+  &quot;10001&quot;: {
+    &quot;city&quot;: &quot;New York&quot;,
+    &quot;state&quot;: &quot;NY&quot;
+  },
+  &quot;90210&quot;: {
+    &quot;city&quot;: &quot;Beverly Hills&quot;,
+    &quot;state&quot;: &quot;CA&quot;
+  },
+  &quot;60601&quot;: {
+    &quot;city&quot;: &quot;Chicago&quot;,
+    &quot;state&quot;: &quot;IL&quot;
+  }
+}</code></pre></div><p><a href="../examples/downloads/zip-browser.zip" download>Download Example (zip-browser.zip)</a></p><p>For the PHP variant, extract the PHP example and run <code>php -S localhost:8000</code>.</p><p><a href="../examples/downloads/zip-php.zip" download>Download Example (zip-php.zip)</a></p></div></details></section>
+
+  </main>
+</body>
+</html>

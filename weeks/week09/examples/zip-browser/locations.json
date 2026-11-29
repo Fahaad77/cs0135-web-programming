@@ -1,0 +1,14 @@
+{
+  "10001": {
+    "city": "New York",
+    "state": "NY"
+  },
+  "90210": {
+    "city": "Beverly Hills",
+    "state": "CA"
+  },
+  "60601": {
+    "city": "Chicago",
+    "state": "IL"
+  }
+}

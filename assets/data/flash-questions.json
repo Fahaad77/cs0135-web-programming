@@ -1,0 +1,72 @@
+[
+  {
+    "question": "Where are the objects visible in the published scene placed?",
+    "options": [
+      "Stage",
+      "Library",
+      "Properties panel"
+    ],
+    "answer": 0,
+    "explanation": "The Stage is the project’s visible drawing and playback area."
+  },
+  {
+    "question": "Which element organizes frames and layers?",
+    "options": [
+      "Color panel",
+      "Timeline",
+      "Properties panel"
+    ],
+    "answer": 1,
+    "explanation": "The Timeline orders frames over time and layers by depth."
+  },
+  {
+    "question": "What happens when the source star symbol color changes?",
+    "options": [
+      "Its instances can inherit the new color",
+      "Only the first instance changes",
+      "Every symbol in the library changes"
+    ],
+    "answer": 0,
+    "explanation": "Instances reference the shared symbol."
+  },
+  {
+    "question": "Which tween moves a symbol across the Stage?",
+    "options": [
+      "Shape tween",
+      "Motion tween",
+      "Text alignment"
+    ],
+    "answer": 1,
+    "explanation": "Motion tweening changes an instance’s position or other transform over time."
+  },
+  {
+    "question": "For (frame - 1) / (24 - 1), what is the progress at frame 24?",
+    "options": [
+      "0",
+      "0.5",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "The last frame gives 23/23, so the animation reaches its end value."
+  },
+  {
+    "question": "Which Flash sound mode follows the timeline?",
+    "options": [
+      "Event",
+      "Start",
+      "Stream"
+    ],
+    "answer": 2,
+    "explanation": "Stream synchronizes audio to timeline frames."
+  },
+  {
+    "question": "What does gotoAndStop(1) do?",
+    "options": [
+      "Play from frame 1",
+      "Jump to frame 1 and pause",
+      "Stop at the current frame"
+    ],
+    "answer": 1,
+    "explanation": "The method moves the playhead and leaves it stopped."
+  }
+]

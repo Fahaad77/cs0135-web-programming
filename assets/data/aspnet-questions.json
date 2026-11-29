@@ -1,0 +1,57 @@
+[
+  {
+    "question": "When a Web Forms page opens for the first time, IsPostBack is usually:",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explanation": "The initial request is a first visit."
+  },
+  {
+    "question": "Which mechanism preserves the counter value between postbacks?",
+    "options": [
+      "CSS",
+      "ViewState",
+      "HTML"
+    ],
+    "answer": 1,
+    "explanation": "ViewState restores page or control state saved during the previous request."
+  },
+  {
+    "question": "Where is C# Code-Behind executed?",
+    "options": [
+      "Browser",
+      "Server"
+    ],
+    "answer": 1,
+    "explanation": "The server executes C# and returns rendered HTML."
+  },
+  {
+    "question": "Which event generally executes before a button click event?",
+    "options": [
+      "Page_Load",
+      "Page_Unload"
+    ],
+    "answer": 0,
+    "explanation": "Page_Load occurs before postback control events."
+  },
+  {
+    "question": "Which technique can update part of a page without a full reload?",
+    "options": [
+      "Traditional full PostBack",
+      "AJAX"
+    ],
+    "answer": 1,
+    "explanation": "AJAX lets JavaScript update selected elements after a response."
+  },
+  {
+    "question": "The click handler displays Pass when mark >= 60. What appears at 60?",
+    "options": [
+      "Pass",
+      "Fail"
+    ],
+    "answer": 0,
+    "explanation": "The greater-than-or-equal comparison includes the boundary value."
+  }
+]

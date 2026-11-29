@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Introduction to AJAX</title>
+</head>
+<body>
+    <h1>My First AJAX Application</h1>
+    <button onclick="loadMessage()">
+        Load Message
+    </button>
+    <p id="result">Waiting for data...</p>
+    <script>
+        function loadMessage() {
+            const xhr = new XMLHttpRequest();
+            xhr.open("GET", "message.txt", true);
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4 &&
+                    xhr.status === 200) {
+                    document.getElementById("result")
+                        .textContent = xhr.responseText;
+                }
+            };
+            xhr.send();
+        }
+    </script>
+</body>
+</html>

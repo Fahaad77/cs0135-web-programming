@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two Vehicles</title>
+  <style>
+    .stage { position: relative; height: 150px; overflow: hidden; background: #e8e2f6; }
+    .object { position: absolute; font-size: 40px; animation: travel 2s linear infinite reverse; animation-play-state: paused; }
+    .bus { top: 70px; animation-duration: 3s; }
+    @keyframes travel { from { left: 0; } to { left: calc(100% - 60px); } }
+  </style>
+</head>
+<body>
+  <h1>Two Vehicles</h1>
+  <div class="stage">
+    <span class="object" aria-label="Car" role="img">🚗</span>
+    <span class="object bus" aria-label="Bus" role="img">🚌</span>
+  </div>
+  <button type="button" id="start">Start</button>
+  <button type="button" id="stop">Stop</button>
+  <button type="button" id="reset">Reset</button>
+  <script>
+    const objects = document.querySelectorAll(".object");
+    document.querySelector("#start").onclick = () =>
+      objects.forEach(object => { object.style.animationPlayState = "running"; });
+    document.querySelector("#stop").onclick = () =>
+      objects.forEach(object => { object.style.animationPlayState = "paused"; });
+    document.querySelector("#reset").onclick = () => {
+      objects.forEach(object => { object.style.animation = "none"; });
+      void document.body.offsetWidth;
+      objects.forEach(object => {
+        object.style.animation = "";
+        object.style.animationPlayState = "paused";
+      });
+    };
+  </script>
+</body>
+</html>
