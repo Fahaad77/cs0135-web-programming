@@ -2,6 +2,7 @@
 
 Student-facing static course site for CS 0135.
 
-Public URL: https://fahaad77.github.io/cs0135-web-programming/
+- [Public course website](https://fahaad77.github.io/cs0135-web-programming/)
+- [GitHub repository](https://github.com/Fahaad77/cs0135-web-programming)
 
 This repository contains the public student website for the course.
