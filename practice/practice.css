@@ -221,7 +221,7 @@ body {
 .options-list { display: grid; gap: 0.7rem; margin: 0; padding: 0; border: 0; }
 .option-label {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto auto minmax(0, 1fr);
   gap: 0.75rem;
   align-items: start;
   padding: 0.8rem 0.9rem;
@@ -234,7 +234,7 @@ body {
 .option-label:has(input:checked) { border-color: var(--practice-accent); box-shadow: 0 0 0 2px rgba(0, 124, 108, 0.12); background: #eef8f5; }
 .option-label input { width: 1.1rem; height: 1.1rem; margin-top: 0.15rem; accent-color: var(--practice-accent); }
 .option-letter { display: inline-block; min-width: 1.55rem; margin-right: 0.35rem; color: var(--practice-strong); font-weight: 850; }
-.option-text { white-space: pre-wrap; }
+.option-text { min-width: 0; white-space: pre-wrap; }
 
 .answer-feedback { margin-top: 1.2rem; padding: 1rem; border-left: 5px solid var(--practice-line); background: white; }
 .answer-feedback.is-correct { border-left-color: var(--practice-success); }
