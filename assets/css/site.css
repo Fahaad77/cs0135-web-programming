@@ -293,6 +293,7 @@ tr:last-child td { border-bottom: 0; }
 .exam-practice-inner h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.05; }
 .exam-practice-inner p:not(.exam-practice-kicker) { max-width: 62ch; margin: 0.55rem 0 0; color: var(--muted); }
 .exam-practice-actions { display: grid; justify-items: end; gap: 0.55rem; flex: 0 0 auto; }
+.exam-practice-actions-row { display: flex; flex-wrap: wrap; justify-content: end; gap: 0.55rem; }
 .exam-practice-count { color: var(--accent-strong); font-size: 0.82rem; font-weight: 850; }
 .band { background: #f4f7f4; border-block: 1px solid var(--line); }
 .footer { padding: 2rem 1.25rem; border-top: 1px solid var(--line); color: var(--muted); }
@@ -466,6 +467,7 @@ pre code { background: transparent; color: inherit; padding: 0; }
   .nav-list { gap: 0.55rem; }
   .exam-practice-inner { display: block; }
   .exam-practice-actions { justify-items: start; margin-top: 1rem; }
+  .exam-practice-actions-row { justify-content: start; }
 }
 
 @media (max-width: 620px) {

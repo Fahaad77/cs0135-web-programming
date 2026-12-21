@@ -18,6 +18,7 @@ function copy(relative) {
 for (const file of ['index.html', '404.html', '.nojekyll']) copy(file);
 for (const directory of ['assets', 'config', 'project', 'weeks']) copy(directory);
 for (const file of ['practice/index.html', 'practice/practice.css', 'practice/practice.js']) copy(file);
+for (const file of ['study-guide/index.html', 'study-guide/study-guide.css', 'study-guide/study-guide.js']) copy(file);
 copy('resources/CS0135_Study_Guide.docx');
 
 const forbidden = [

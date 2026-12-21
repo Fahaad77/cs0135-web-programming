@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive CS 0135 revision journey covering web development foundations, client-side programming, structured data and server-side concepts.">
+  <title>Interactive Study Guide - CS 0135</title>
+  <link rel="stylesheet" href="study-guide.css">
+  <script src="study-guide.js" defer></script>
+</head>
+<body class="study-guide-page">
+  <a class="skip-link" href="#main">Skip to study guide content</a>
+  <header class="guide-header">
+    <nav class="guide-nav" aria-label="Study guide navigation">
+      <a class="guide-brand" href="../index.html">CS 0135 <span>/ Interactive Study Guide</span></a>
+      <div class="guide-nav-links">
+        <a href="../index.html">Course home</a>
+        <a class="guide-nav-practice" href="../practice/index.html">Protected practice</a>
+      </div>
+    </nav>
+    <div class="guide-hero">
+      <div class="guide-hero-copy">
+        <p class="eyebrow">Revision journey · CS 0135</p>
+        <h1>Build your way<br>through the web.</h1>
+        <p class="guide-lede">A visual, practice-first revision route from the first browser request to interactive pages and server-side applications. Read a concept, inspect the model, try the demo, then mark the topic complete.</p>
+        <div class="guide-actions">
+          <a class="button primary" href="#journey">Start the journey</a>
+          <a class="button guide-light-button" href="../practice/index.html">Launch protected practice</a>
+        </div>
+      </div>
+      <div class="guide-hero-map" aria-label="Learning journey from browser to server">
+        <div class="map-node map-node-browser"><span>01</span><strong>Browser</strong><small>requests</small></div>
+        <div class="map-line map-line-one" aria-hidden="true"></div>
+        <div class="map-node map-node-code"><span>02</span><strong>Code</strong><small>structures</small></div>
+        <div class="map-line map-line-two" aria-hidden="true"></div>
+        <div class="map-node map-node-server"><span>03</span><strong>Server</strong><small>responds</small></div>
+        <div class="map-caption">Learn · test · explain · build</div>
+      </div>
+    </div>
+    <div class="guide-progress-wrap" aria-label="Study guide progress">
+      <div class="guide-progress-heading"><span id="progress-label">0 of 11 topics complete</span><button type="button" class="text-button" id="reset-progress">Reset progress</button></div>
+      <div class="guide-progress-track"><span id="journey-progress" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"></span></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="roadmap-section" id="journey" aria-labelledby="roadmap-title">
+      <div class="roadmap-inner">
+        <div class="section-kicker">Your route</div>
+        <div class="roadmap-heading">
+          <div>
+            <h2 id="roadmap-title">The Web Development Learning Journey</h2>
+            <p>Use the roadmap to jump to a topic. Each stop has a compact explanation, a visual model, an example, a mistake to avoid and a revision checklist.</p>
+          </div>
+          <span class="roadmap-count">11 learning stops</span>
+        </div>
+        <nav class="roadmap" aria-label="Learning roadmap">
+          <a href="#topic-foundations" data-roadmap-link="foundations"><span>01</span>Web foundations</a>
+          <a href="#topic-html" data-roadmap-link="html"><span>02</span>HTML and XHTML</a>
+          <a href="#topic-css" data-roadmap-link="css"><span>03</span>CSS and responsive design</a>
+          <a href="#topic-data" data-roadmap-link="data"><span>04</span>XML and JSON</a>
+          <a href="#topic-media" data-roadmap-link="media"><span>05</span>Multimedia and SVG</a>
+          <a href="#topic-js" data-roadmap-link="js"><span>06</span>JavaScript fundamentals</a>
+          <a href="#topic-dom" data-roadmap-link="dom"><span>07</span>Arrays, objects and DOM</a>
+          <a href="#topic-ajax" data-roadmap-link="ajax"><span>08</span>AJAX and Fetch</a>
+          <a href="#topic-php" data-roadmap-link="php"><span>09</span>PHP, forms, cookies and sessions</a>
+          <a href="#topic-aspnet" data-roadmap-link="aspnet"><span>10</span>ASP.NET Web Forms</a>
+          <a href="#topic-supplementary" data-roadmap-link="supplementary"><span>11</span>Supplementary concepts</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="journey-section" aria-label="Interactive revision topics">
+      <div class="journey-layout">
+        <aside class="journey-aside" aria-label="Journey tools">
+          <div class="journey-aside-card">
+            <p class="section-kicker">How to use this guide</p>
+            <ol><li>Read the essential idea.</li><li>Trace the visual model.</li><li>Run or modify the example.</li><li>Check the common mistake.</li><li>Mark the stop complete.</li></ol>
+            <a class="aside-practice-link" href="../practice/index.html">Open protected practice <span aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+
+        <div class="journey-content">
+          <article class="topic-card" id="topic-foundations" data-topic="foundations">
+            <div class="topic-number">01</div><div class="topic-body">
+              <div class="topic-heading"><div><p class="topic-kicker">Start here</p><h2>Web foundations</h2></div><span class="topic-tag">Browser ↔ server</span></div>
+              <p class="topic-intro">The Internet is the network infrastructure. The Web is a service that uses HTTP to request and deliver resources such as HTML, CSS, JavaScript and images.</p>
+              <div class="concept-grid"><div><h3>Essential definitions</h3><dl class="definition-list"><div><dt>Client</dt><dd>A program, usually a browser, that requests a resource.</dd></div><div><dt>Server</dt><dd>A computer or service that receives a request and sends a response.</dd></div><div><dt>HTTP</dt><dd>The request-and-response protocol used by the Web.</dd></div><div><dt>URL</dt><dd>The address that identifies a web resource.</dd></div></dl></div><div class="visual-card request-cycle"><h3>Request cycle</h3><div class="cycle-track"><span class="cycle-end">Browser</span><span class="cycle-arrow" id="request-arrow" aria-hidden="true">→</span><span class="cycle-end">Server</span></div><p id="request-cycle-status" class="demo-status" role="status">Select a step to trace the exchange.</p><div class="demo-controls"><button type="button" data-cycle-step="request">GET request</button><button type="button" data-cycle-step="response">HTTP response</button><button type="button" data-cycle-step="inspect">Inspect in DevTools</button></div></div></div>
+              <details class="explanation"><summary>See the exam-ready distinction</summary><p><strong>GET</strong> commonly retrieves a resource. <strong>POST</strong> commonly sends submitted data in the request body. A <strong>200 OK</strong> response means the request succeeded; <strong>404 Not Found</strong> means the server could not find the requested resource.</p></details>
+              <div class="mistake"><strong>Common mistake:</strong> Treating the Internet and the Web as the same thing. The Internet carries many services; the Web is one service built on top of it.</div>
+              <div class="topic-footer"><div><h3>Revision checklist</h3><ul class="checklist"><li>Explain client, server, HTTP and URL.</li><li>Trace a browser request and response.</li><li>Distinguish GET, POST, 200 and 404.</li><li>Know where Console and Network help.</li></ul></div><label class="complete-toggle"><input type="checkbox" data-complete="foundations"><span>Mark topic complete</span></label></div>
+            </div>
+          </article>
+
+          <article class="topic-card" id="topic-html" data-topic="html">
+            <div class="topic-number">02</div><div class="topic-body">
+              <div class="topic-heading"><div><p class="topic-kicker">Structure first</p><h2>HTML and XHTML</h2></div><span class="topic-tag">Meaningful markup</span></div>
+              <p class="topic-intro">HTML, the HyperText Markup Language, gives a document structure and meaning. XHTML applies stricter XML-style rules: lowercase elements, quoted attributes, correct nesting and closed empty elements.</p>
+              <div class="split-example"><div><h3>Key syntax</h3><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;&lt;title&gt;Profile&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;My profile&lt;/h1&gt;
+    &lt;p&gt;Welcome!&lt;/p&gt;
+    &lt;a href="about.html"&gt;About&lt;/a&gt;
+    &lt;img src="campus.jpg" alt="Campus"&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="visual-card dom-preview"><h3>Document structure</h3><div class="tree"><span class="tree-root">html</span><span>├─ head → title</span><span>└─ body</span><span class="tree-indent">├─ h1</span><span class="tree-indent">├─ p</span><span class="tree-indent">└─ img</span></div><p class="demo-caption">The browser builds a tree from nested elements.</p></div></div>
+              <details class="explanation"><summary>Expand the element quick reference</summary><div class="definition-grid"><p><code>h1</code>–<code>h6</code>: headings from most to least important.</p><p><code>a href</code>: a link destination.</p><p><code>img src alt</code>: an image source and accessible alternative text.</p><p><code>ul</code>/<code>ol</code> with <code>li</code>: unordered or ordered lists.</p><p><code>th</code>: table header cell; <code>td</code>: table data cell.</p><p><code>div</code>/<code>span</code>: generic block and inline grouping.</p></div></details>
+              <div class="mistake"><strong>Common mistake:</strong> Using <code>href</code> for an image or nesting closing tags in the wrong order. Links use <code>href</code>; images use <code>src</code> and meaningful <code>alt</code>.</div>
+              <div class="topic-footer"><div><h3>Revision checklist</h3><ul class="checklist"><li>Describe the roles of <code>head</code> and <code>body</code>.</li><li>Choose semantic elements for content.</li><li>Write a valid image, link, list and table cell.</li><li>Apply XHTML nesting and closing rules.</li></ul></div><label class="complete-toggle"><input type="checkbox" data-complete="html"><span>Mark topic complete</span></label></div>
+            </div>
+          </article>
+
+          <article class="topic-card" id="topic-css" data-topic="css">
+            <div class="topic-number">03</div><div class="topic-body">
+              <div class="topic-heading"><div><p class="topic-kicker">Make it readable</p><h2>CSS and responsive design</h2></div><span class="topic-tag">Cascade · layout · viewport</span></div>
+              <p class="topic-intro">CSS, or Cascading Style Sheets, controls presentation. Selectors choose elements; declarations provide properties and values; media queries adapt styles to the viewport.</p>
+              <div class="split-example"><div><h3>Key syntax</h3><pre><code class="language-css">.card {
+  padding: 20px;
+  border: 2px solid black;
+  margin: 10px;
+}
+
+@media (max-width: 600px) {
+  nav { flex-direction: column; }
+}</code></pre><p class="small-note"><code>padding</code> is inside the border. <code>margin</code> is outside it.</p></div><div class="visual-card box-model-demo"><h3>Box model explorer</h3><label>Padding <input id="padding-range" type="range" min="4" max="32" value="16"> <output id="padding-value">16px</output></label><label>Margin <input id="margin-range" type="range" min="4" max="28" value="12"> <output id="margin-value">12px</output></label><div class="box-model-stage"><div class="box-model-margin"><div class="box-model-border"><div class="box-model-padding"><div class="box-model-content">content</div></div></div></div></div><p class="demo-caption">Change the sliders and watch inside space and outside space change.</p></div></div>
+              <details class="explanation"><summary>Expand the cascade reminder</summary><p>For ordinary author rules, an ID selector is more specific than a class selector, which is more specific than an element selector. Inline styles usually override normal stylesheet declarations. Internal and external stylesheets do not have an automatic winner: specificity and source order still matter.</p></details>
+              <div class="mistake"><strong>Common mistake:</strong> Saying that internal CSS always beats external CSS. The cascade considers importance, specificity and source order.</div>
+              <div class="topic-footer"><div><h3>Revision checklist</h3><ul class="checklist"><li>Identify element, class and ID selectors.</li><li>Explain cascade and specificity.</li><li>Distinguish padding, border and margin.</li><li>Use Flexbox and a media query for responsive layout.</li></ul></div><label class="complete-toggle"><input type="checkbox" data-complete="css"><span>Mark topic complete</span></label></div>
+            </div>
+          </article>
+
+          <article class="topic-card" id="topic-data" data-topic="data">
+            <div class="topic-number">04</div><div class="topic-body">
+              <div class="topic-heading"><div><p class="topic-kicker">Organize information</p><h2>XML and JSON</h2></div><span class="topic-tag">Structured data</span></div>
+              <p class="topic-intro">XML stores and transports structured data with custom, case-sensitive tags. JSON represents objects and arrays using a compact text format that JavaScript can parse.</p>
+              <div class="split-example"><div><h3>Same idea, two formats</h3><pre><code class="language-xml">&lt;students&gt;
+  &lt;student id="1"&gt;
+    &lt;name&gt;Ali&lt;/name&gt;
+  &lt;/student&gt;
+&lt;/students&gt;</code></pre></div><div><h3>JSON version</h3><pre><code class="language-json">{
+  "students": [
+    { "id": 1, "name": "Ali" }
+  ]
+}</code></pre></div></div>
+              <div class="definition-grid definition-grid-wide"><p><strong>XSD:</strong> XML Schema Definition; a language for describing the allowed XML structure and data types.</p><p><strong>Namespace:</strong> a name prefix that helps avoid collisions between tags from different vocabularies.</p><p><strong>Parser:</strong> software that reads structured text and turns it into a usable representation.</p><p><strong>XSLT:</strong> a language for transforming XML into another output format.</p></div>
+              <details class="explanation"><summary>Expand the well-formedness rules</summary><p>XML needs one root element, matching case, quoted attribute values and correctly nested opening and closing tags. The DOM parser builds a navigable tree; a SAX parser reads sequentially and reports parsing events.</p></details>
+              <div class="mistake"><strong>Common mistake:</strong> Treating XML as if it can have several top-level roots or mismatched closing tags. Well-formed XML has one root and correctly nested elements.</div>
+              <div class="topic-footer"><div><h3>Revision checklist</h3><ul class="checklist"><li>Compare XML elements with JSON objects and arrays.</li><li>Define XSD, namespace, parser and XSLT.</li><li>Correct a nesting or quoting error.</li><li>Explain why data formats are separate from page presentation.</li></ul></div><label class="complete-toggle"><input type="checkbox" data-complete="data"><span>Mark topic complete</span></label></div>
+            </div>
+          </article>
+
+          <article class="topic-card" id="topic-media" data-topic="media">
+            <div class="topic-number">05</div><div class="topic-body">
+              <div class="topic-heading"><div><p class="topic-kicker">Create with media</p><h2>Multimedia and SVG</h2></div><span class="topic-tag">Motion · graphics · access</span></div>
+              <p class="topic-intro">Modern browsers use HTML audio and video, SVG graphics and CSS animation. Flash is a legacy plugin-based technology and is no longer a suitable browser dependency.</p>
+              <div class="split-example"><div><h3>SVG shape playground</h3><label>Circle radius <input id="svg-radius" type="range" min="10" max="42" value="25"> <output id="svg-radius-value">25</output></label><div class="svg-stage"><svg viewBox="0 0 260 140" role="img" aria-label="A circle and rectangle drawn with SVG"><circle id="demo-circle" cx="66" cy="70" r="25" fill="#007c6c"></circle><rect x="130" y="40" width="70" height="60" fill="#b78b20"></rect></svg></div></div><div><h3>Browser media</h3><pre><code class="language-html">&lt;video controls src="clip.mp4"&gt;
+  Your browser does not support video.
+&lt;/video&gt;</code></pre><p class="small-note">SVG attributes include <code>cx</code>, <code>cy</code>, <code>r</code>, <code>width</code>, <code>height</code>, <code>fill</code> and <code>stroke</code>.</p></div></div>
+              <details class="explanation"><summary>Expand the animation vocabulary</summary><p>A <strong>stage</strong> is the visible workspace. A <strong>timeline</strong> organizes changes over time. A <strong>keyframe</strong> marks an important state. A <strong>symbol</strong> is a reusable asset. In CSS, a transition changes between states; a keyframe animation describes a sequence.</p></details>
+              <div class="mistake"><strong>Common mistake:</strong> Adding motion without a reduced-motion option or media alternative. Provide controls, captions or transcripts where appropriate and respect <code>prefers-reduced-motion</code>.</div>
+              <div class="topic-footer"><div><h3>Revision checklist</h3><ul class="checklist"><li>Explain why Flash is legacy technology.</li><li>Identify basic SVG circle and rectangle attributes.</li><li>Use HTML media controls and fallback text.</li><li>Choose transition, transform or keyframe animation.</li></ul></div><label class="complete-toggle"><input type="checkbox" data-complete="media"><span>Mark topic complete</span></label></div>
+            </div>
+          </article>
+
+          <article class="topic-card" id="topic-js" data-topic="js">
+            <div class="topic-number">06</div><div class="topic-body">
+              <div class="topic-heading"><div><p class="topic-kicker">Add behavior</p><h2>JavaScript fundamentals</h2></div><span class="topic-tag">Values · decisions · loops</span></div>
+              <p class="topic-intro">JavaScript runs in the browser in this course. It stores values, makes decisions, repeats tasks and reports output through the Console or the page.</p>
+              <div class="split-example"><div><h3>Predict the output</h3><pre><code class="language-javascript">let mark = 75;
+const name = "Ali";
+if (mark &gt;= 60) console.log("Pass");
+for (let i = 1; i &lt;= 3; i++) console.log(i);
+console.log(17 % 5); // 2
+console.log("5" + 2); // "52"</code></pre></div><div class="visual-card playground-card"><h3>Run a tiny example</h3><label for="playground-code">Editable JavaScript</label><textarea id="playground-code" spellcheck="false">const mark = 75;
+const result = mark &gt;= 60 ? "Pass" : "Review";
+document.body.innerHTML = `<strong>${result}</strong>`;</textarea><button type="button" class="button primary" id="run-playground">Run in preview</button><iframe id="playground-output" title="JavaScript example output" sandbox="allow-scripts"></iframe></div></div>
+              <details class="explanation"><summary>Expand the language reminders</summary><div class="definition-grid"><p><strong>let:</strong> a variable binding that can be reassigned.</p><p><strong>const:</strong> a binding that cannot be reassigned.</p><p><strong>===:</strong> compares type and value.</p><p><strong>%:</strong> returns the remainder.</p><p><strong>if/else:</strong> chooses a branch.</p><p><strong>for/while:</strong> repeat statements.</p></div></details>
+              <div class="mistake"><strong>Common mistake:</strong> Assuming <code>"5" + 2</code> performs arithmetic. With a string operand, <code>+</code> concatenates and produces <code>"52"</code>.</div>
+              <div class="topic-footer"><div><h3>Revision checklist</h3><ul class="checklist"><li>Choose <code>let</code> or <code>const</code> correctly.</li><li>Predict branch, loop, remainder and string output.</li><li>Explain common JavaScript types.</li><li>Use the Console to inspect an error or value.</li></ul></div><label class="complete-toggle"><input type="checkbox" data-complete="js"><span>Mark topic complete</span></label></div>
+            </div>
+          </article>
+
+          <article class="topic-card" id="topic-dom" data-topic="dom">
+            <div class="topic-number">07</div><div class="topic-body">
+              <div class="topic-heading"><div><p class="topic-kicker">Work with the page</p><h2>Arrays, objects and the DOM</h2></div><span class="topic-tag">Data ↔ document</span></div>
+              <p class="topic-intro">Arrays hold ordered values, objects hold named properties and the DOM (Document Object Model) represents the page as objects that JavaScript can inspect and change.</p>
+              <div class="split-example"><div><h3>Transform and select data</h3><pre><code class="language-javascript">const students = [
+  { name: "Ali", mark: 75 },
+  { name: "Sara", mark: 50 }
+];
+const passed = students.filter(s =&gt; s.mark &gt;= 60);
+console.log(passed.map(s =&gt; s.name)); // ["Ali"]
+document.getElementById("result").textContent = passed[0].name;</code></pre></div><div class="visual-card dom-interactive"><h3>DOM tree</h3><button type="button" class="button" id="dom-add">Add a result node</button><div class="live-tree" id="live-dom-tree" aria-live="polite"><span>document</span><span>└─ html</span><span class="tree-indent">└─ body</span><span class="tree-indent tree-indent-more">└─ p#result</span></div></div></div>
+              <details class="explanation"><summary>Expand the array method guide</summary><div class="definition-grid"><p><strong>map:</strong> creates a new array by transforming every item.</p><p><strong>filter:</strong> creates a new array containing items that pass a test.</p><p><strong>forEach:</strong> performs an action for each item but does not select a subset.</p><p><strong>Event:</strong> a signal such as a click that can trigger a function.</p></div></details>
+              <div class="mistake"><strong>Common mistake:</strong> Forgetting that array indexes start at zero or using <code>forEach</code> when the goal is to create a selected subset. Use <code>filter</code> for selection.</div>
+              <div class="topic-footer"><div><h3>Revision checklist</h3><ul class="checklist"><li>Read an object property and an array index.</li><li>Explain <code>map</code>, <code>filter</code> and <code>forEach</code>.</li><li>Describe the DOM as a document tree.</li><li>Connect an event to a function and a page update.</li></ul></div><label class="complete-toggle"><input type="checkbox" data-complete="dom"><span>Mark topic complete</span></label></div>
+            </div>
+          </article>
+
+          <article class="topic-card" id="topic-ajax" data-topic="ajax">
+            <div class="topic-number">08</div><div class="topic-body">
+              <div class="topic-heading"><div><p class="topic-kicker">Load without a full reload</p><h2>AJAX and Fetch</h2></div><span class="topic-tag">Asynchronous requests</span></div>
+              <p class="topic-intro">AJAX means Asynchronous JavaScript and XML. It describes loading data in the background. XMLHttpRequest is the older API; Fetch returns a Promise and works naturally with <code>async</code>/<code>await</code>.</p>
+              <div class="split-example"><div><h3>Fetch pattern</h3><pre><code class="language-javascript">async function load() {
+  try {
+    const response = await fetch("students.json");
+    if (!response.ok) throw new Error("Request failed");
+    const data = await response.json();
+    result.textContent = data[0].name;
+  } catch (error) {
+    console.log(error.message);
+  }
+}</code></pre></div><div class="visual-card ajax-demo"><h3>AJAX communication</h3><div class="ajax-stage"><span>Browser</span><span id="ajax-packet" aria-hidden="true">•••</span><span>students.json</span></div><p id="ajax-status" class="demo-status" role="status">Ready to request data.</p><button type="button" class="button primary" id="run-ajax-demo">Send a request</button></div></div>
+              <details class="explanation"><summary>Expand the response rules</summary><p><code>response.text()</code> reads a response as text. <code>response.json()</code> parses JSON data. Fetch can resolve even for an HTTP 404, so check <code>response.ok</code> before parsing the expected data. Use a local HTTP server when browser origin rules block requests from <code>file://</code>.</p></details>
+              <div class="mistake"><strong>Common mistake:</strong> Treating a resolved Fetch Promise as proof of success. A network response can still have an HTTP error status; check <code>response.ok</code>.</div>
+              <div class="topic-footer"><div><h3>Revision checklist</h3><ul class="checklist"><li>Define AJAX, XHR, Promise and <code>async</code>/<code>await</code>.</li><li>Write a loading, success and error state.</li><li>Choose <code>text()</code> or <code>json()</code>.</li><li>Inspect URL, status and response in Network.</li></ul></div><label class="complete-toggle"><input type="checkbox" data-complete="ajax"><span>Mark topic complete</span></label></div>
+            </div>
+          </article>
+
+          <article class="topic-card" id="topic-php" data-topic="php">
+            <div class="topic-number">09</div><div class="topic-body">
+              <div class="topic-heading"><div><p class="topic-kicker">Run on the server</p><h2>PHP, forms, cookies and sessions</h2></div><span class="topic-tag">Server-side state</span></div>
+              <p class="topic-intro">PHP executes on the server and sends a response to the browser. Forms submit named fields; cookies are small browser-stored values; sessions keep related data on the server.</p>
+              <div class="split-example"><div><h3>PHP basics</h3><pre><code class="language-php">&lt;?php
+$name = "Nora";
+echo "Hello " . $name;
+function add($a, $b) {
+  return $a + $b;
+}
+echo add(4, 7); // 11
+?&gt;</code></pre></div><div class="visual-card form-flow"><h3>Form flow</h3><div class="flow-step">1. Form fields have <code>name</code></div><div class="flow-arrow">↓</div><div class="flow-step">2. GET query or POST body</div><div class="flow-arrow">↓</div><div class="flow-step">3. PHP validates and escapes</div><div class="flow-arrow">↓</div><div class="flow-step">4. Response returns to browser</div></div></div>
+              <details class="explanation"><summary>Expand forms, cookies and sessions</summary><div class="definition-grid"><p><strong>GET:</strong> places submitted data in the query string.</p><p><strong>POST:</strong> sends submitted data in the request body.</p><p><strong>Cookie:</strong> a small value stored by the browser and sent with matching requests.</p><p><strong>Session:</strong> server-side data associated with a session identifier.</p><p><strong>Validation:</strong> checking whether submitted data is acceptable.</p><p><strong>Escaping:</strong> converting special characters so untrusted text is not interpreted as HTML.</p></div><pre><code class="language-php">&lt;?php
+session_start();
+$name = trim($_POST["username"] ?? "");
+echo htmlspecialchars($name, ENT_QUOTES, "UTF-8");
+?&gt;</code></pre></details>
+              <div class="mistake"><strong>Common mistake:</strong> Assuming a password input encrypts data. It only masks characters; use HTTPS for encryption in transit and validate on the server.</div>
+              <div class="topic-footer"><div><h3>Revision checklist</h3><ul class="checklist"><li>Use <code>$</code> for PHP variables and <code>.</code> for concatenation.</li><li>Explain GET versus POST.</li><li>State when <code>session_start()</code> and <code>setcookie()</code> run.</li><li>Validate input and escape output.</li></ul></div><label class="complete-toggle"><input type="checkbox" data-complete="php"><span>Mark topic complete</span></label></div>
+            </div>
+          </article>
+
+          <article class="topic-card" id="topic-aspnet" data-topic="aspnet">
+            <div class="topic-number">10</div><div class="topic-body">
+              <div class="topic-heading"><div><p class="topic-kicker">Page life cycle</p><h2>ASP.NET Web Forms</h2></div><span class="topic-tag">Controls · postback · state</span></div>
+              <p class="topic-intro">Classic ASP.NET Web Forms builds dynamic pages with server controls and C# code-behind. A postback sends the page back to the server so controls can be processed again.</p>
+              <div class="split-example"><div><h3>Server control and code-behind</h3><pre><code class="language-aspx">&lt;asp:Label ID="Message"
+  runat="server" /&gt;</code></pre><pre><code class="language-csharp">protected void Page_Load(object sender,
+  EventArgs e) {
+  if (!IsPostBack)
+    Message.Text = "Welcome";
+}</code></pre></div><div class="visual-card lifecycle"><h3>Page life cycle</h3><div class="life-row"><span>Page_Init</span><span>Page_Load</span><span>Render</span></div><p><strong>IsPostBack</strong> tells the page whether this is the first request or a return submission.</p><p><strong>ViewState</strong> preserves control values across postbacks, usually in a hidden field.</p></div></div>
+              <details class="explanation"><summary>Expand the vocabulary</summary><div class="definition-grid"><p><strong>Server control:</strong> a page control marked <code>runat="server"</code> that code-behind can access.</p><p><strong>Code-behind:</strong> C# code stored separately from the page markup.</p><p><strong>PostBack:</strong> a request that submits the current page back to the server.</p><p><strong>ViewState:</strong> hidden page data used to preserve control state across postbacks.</p></div></details>
+              <div class="mistake"><strong>Common mistake:</strong> Confusing ViewState with PostBack. ViewState is preserved state; PostBack is the request that returns the page to the server.</div>
+              <div class="topic-footer"><div><h3>Revision checklist</h3><ul class="checklist"><li>Recognize <code>runat="server"</code> controls.</li><li>Distinguish Page_Init, Page_Load and Page_Unload.</li><li>Explain PostBack and ViewState.</li><li>Use <code>IsPostBack</code> for first-load logic.</li></ul></div><label class="complete-toggle"><input type="checkbox" data-complete="aspnet"><span>Mark topic complete</span></label></div>
+            </div>
+          </article>
+
+          <article class="topic-card" id="topic-supplementary" data-topic="supplementary">
+            <div class="topic-number">11</div><div class="topic-body">
+              <div class="topic-heading"><div><p class="topic-kicker">Context for later study</p><h2>Supplementary concepts</h2></div><span class="topic-tag">JSP · Servlets · MVC</span></div>
+              <p class="topic-intro">Java server-side concepts are supplementary revision in this course. They help you recognize how a server application can separate request handling, data logic and page rendering.</p>
+              <div class="split-example"><div><h3>JSP example</h3><pre><code class="language-jsp">&lt;% String name = "Sara";
+out.println(name); %&gt;</code></pre><p class="small-note"><strong>JSP</strong> means JavaServer Pages, now Jakarta Server Pages. It generates a view; it is not JavaScript.</p></div><div class="visual-card mvc-model"><h3>MVC relationship</h3><div class="mvc-row"><span>Servlet<br><small>handles request</small></span><span>Model<br><small>data + logic</small></span><span>JSP<br><small>generates view</small></span></div><p class="demo-caption">MVC means Model–View–Controller: three roles that can be separated.</p></div></div>
+              <details class="explanation"><summary>Expand the definitions</summary><div class="definition-grid"><p><strong>Servlet:</strong> a Java server component that handles requests and responses.</p><p><strong>JSP:</strong> a server-side page technology commonly used to generate a view.</p><p><strong>Model:</strong> the data and business rules.</p><p><strong>View:</strong> the output presented to the user.</p><p><strong>Controller:</strong> the component that receives a request and coordinates the response.</p></div></details>
+              <div class="mistake"><strong>Common mistake:</strong> Calling JSP JavaScript. JSP is a Java server-side page technology; JavaScript normally runs in the browser.</div>
+              <div class="topic-footer"><div><h3>Revision checklist</h3><ul class="checklist"><li>Define JSP and Servlet.</li><li>Describe the three MVC roles.</li><li>Keep supplementary scope separate from ready weekly material.</li><li>Explain which part generates the view.</li></ul></div><label class="complete-toggle"><input type="checkbox" data-complete="supplementary"><span>Mark topic complete</span></label></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-launch" aria-labelledby="launch-title"><div class="guide-launch-inner"><div><p class="section-kicker">Ready to test yourself?</p><h2 id="launch-title">Move from revision to protected practice.</h2><p>Use the interactive examples to refresh the model, then start a server-checked practice session with immediate feedback or a mock-exam submission.</p></div><a class="button primary" href="../practice/index.html">Open final exam practice <span aria-hidden="true">→</span></a></div></section>
+  </main>
+  <footer class="guide-footer"><a href="../index.html">Course home</a><span>CS 0135 · Web Programming and Design</span><a href="#main">Back to top</a></footer>
+</body>
+</html>
