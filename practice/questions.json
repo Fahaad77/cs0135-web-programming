@@ -1,0 +1,1771 @@
+{
+  "course": "CS0135",
+  "title": "Unified revised practice bank",
+  "version": "2026-12-21",
+  "questions": [
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Which abbreviation names the markup language used to organize a web document?",
+      "options": [
+        "HTTP",
+        "HTML",
+        "CSS",
+        "SQL"
+      ],
+      "correctIndex": 1,
+      "explanation": "HTML stands for HyperText Markup Language and describes page structure."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Complete the markup to display a paragraph: <___>Welcome to the library</___>.",
+      "options": [
+        "p",
+        "span",
+        "h2",
+        "table"
+      ],
+      "correctIndex": 0,
+      "explanation": "The p element represents a paragraph."
+    },
+    {
+      "topic": "JSP and Servlets",
+      "type": "multiple_choice",
+      "question": "In a typical Java MVC application, which responsibility does a servlet perform when it receives a request and selects a view?",
+      "options": [
+        "View",
+        "Controller",
+        "Style sheet",
+        "Database table"
+      ],
+      "correctIndex": 1,
+      "explanation": "A servlet commonly coordinates request handling as the controller."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "What will <ul><li>Books</li><li>Music</li></ul> display by default?",
+      "options": [
+        "Two bulleted items: Books and Music",
+        "Two numbered items",
+        "A table with two cells",
+        "A single heading"
+      ],
+      "correctIndex": 0,
+      "explanation": "An unordered list displays bullet markers by default."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "multiple_choice",
+      "question": "An ASP.NET Web Forms Label has runat=\"server\". In a C# project, which language can directly update its Text property in code-behind?",
+      "options": [
+        "XML",
+        "C#",
+        "HTML",
+        "CSS"
+      ],
+      "correctIndex": 1,
+      "explanation": "C# code-behind accesses server-side controls."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Which markup correctly loads campus.jpg and provides alternative text?",
+      "options": [
+        "<image src=\"campus.jpg\">",
+        "<a src=\"campus.jpg\">",
+        "<img href=\"campus.jpg\" alt=\"Campus\">",
+        "<img src=\"campus.jpg\" alt=\"Campus\">"
+      ],
+      "correctIndex": 3,
+      "explanation": "img uses src for the resource and alt for alternative text."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Complete the rule to place 12px between a card's content and its border: .card { border: 1px solid; ___: 12px; }",
+      "options": [
+        "padding",
+        "font-size",
+        "outline",
+        "margin"
+      ],
+      "correctIndex": 0,
+      "explanation": "Padding is inside the border."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Which element wraps list items to show steps 1, 2 and 3 automatically?",
+      "options": [
+        "ul",
+        "div",
+        "tr",
+        "ol"
+      ],
+      "correctIndex": 3,
+      "explanation": "ol is an ordered list."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Where would you normally place an internal <style> block in an HTML document?",
+      "options": [
+        "title",
+        "footer",
+        "head",
+        "nav"
+      ],
+      "correctIndex": 2,
+      "explanation": "An internal stylesheet normally belongs in head."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Which statement correctly assigns and prints a PHP variable?",
+      "options": [
+        "#city = \"Riyadh\"; echo #city;",
+        "city = \"Riyadh\"; echo city;",
+        "$city = \"Riyadh\"; echo $city;",
+        "@city = \"Riyadh\"; echo @city;"
+      ],
+      "correctIndex": 2,
+      "explanation": "PHP variable references begin with $."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "What does this PHP code print?\n<?php $a = 23; $b = 4; echo $a % $b; ?>",
+      "options": [
+        "92",
+        "19",
+        "3",
+        "5"
+      ],
+      "correctIndex": 2,
+      "explanation": "23 = 5 × 4 + 3."
+    },
+    {
+      "topic": "XML",
+      "type": "multiple_choice",
+      "question": "Which condition must a well-formed XML file satisfy?",
+      "options": [
+        "All elements must be HTML tags",
+        "Exactly one document root element",
+        "At least two root elements",
+        "Closing tags are always optional"
+      ],
+      "correctIndex": 1,
+      "explanation": "Well-formed XML has one document element."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Which element makes the text \"Library\" clickable and links it to another page?",
+      "options": [
+        "p",
+        "td",
+        "img",
+        "a"
+      ],
+      "correctIndex": 3,
+      "explanation": "An anchor element creates a hyperlink using href."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Which selector targets the element whose id is \"banner\"?",
+      "options": [
+        "#banner",
+        "@banner",
+        "banner",
+        ".banner"
+      ],
+      "correctIndex": 0,
+      "explanation": "The hash prefix selects an ID."
+    },
+    {
+      "topic": "JSP and Servlets",
+      "type": "multiple_choice",
+      "question": "What does the familiar abbreviation JSP refer to in traditional Java web development?",
+      "options": [
+        "JavaServer Pages",
+        "JavaScript Pages",
+        "Java Style Protocol",
+        "JSON Server Process"
+      ],
+      "correctIndex": 0,
+      "explanation": "JSP historically stands for JavaServer Pages."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Which is not a PHP scalar data type?",
+      "options": [
+        "bool",
+        "heading",
+        "int",
+        "string"
+      ],
+      "correctIndex": 1,
+      "explanation": "A heading is an HTML concept, not a PHP scalar type."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Which PHP construct displays the text \"Welcome\"?",
+      "options": [
+        "show \"Welcome\";",
+        "output \"Welcome\";",
+        "display \"Welcome\";",
+        "echo \"Welcome\";"
+      ],
+      "correctIndex": 3,
+      "explanation": "echo outputs text to the response."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "A developer wants to change colors and spacing while keeping the HTML content unchanged. Which technology is intended for this?",
+      "options": [
+        "XML",
+        "PHP",
+        "CSS",
+        "HTTP"
+      ],
+      "correctIndex": 2,
+      "explanation": "CSS controls presentation and layout."
+    },
+    {
+      "topic": "State",
+      "type": "multiple_choice",
+      "question": "What is a browser cookie used for?",
+      "options": [
+        "Storing a small value associated with a site",
+        "Defining CSS selectors",
+        "Compiling PHP code",
+        "Rendering an HTML table"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cookies store small data and can accompany matching HTTP requests."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "multiple_choice",
+      "question": "A Web Forms TextBox should retain its control state across a postback. Which feature supports this?",
+      "options": [
+        "CSS cascade",
+        "JSP",
+        "Page_Unload",
+        "ViewState"
+      ],
+      "correctIndex": 3,
+      "explanation": "ViewState helps preserve page and control state."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Which element is a generic block container by default?",
+      "options": [
+        "strong",
+        "span",
+        "div",
+        "em"
+      ],
+      "correctIndex": 2,
+      "explanation": "div groups block-level content by default."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "multiple_choice",
+      "question": "Which Web Forms lifecycle event is associated with initializing controls?",
+      "options": [
+        "Page_Unload",
+        "Page_Init",
+        "Page_Rendered",
+        "Page_Load"
+      ],
+      "correctIndex": 1,
+      "explanation": "Page_Init occurs during initialization."
+    },
+    {
+      "topic": "State",
+      "type": "multiple_choice",
+      "question": "Which PHP function sends a cookie to the browser?",
+      "options": [
+        "getcookie()",
+        "createcookie()",
+        "setcookie()",
+        "cookie()"
+      ],
+      "correctIndex": 2,
+      "explanation": "setcookie sends a Set-Cookie response header before output."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "multiple_choice",
+      "question": "A Web Forms button submits the current page back to the server for processing. What is this process called?",
+      "options": [
+        "ViewState",
+        "Static rendering",
+        "CSS inheritance",
+        "PostBack"
+      ],
+      "correctIndex": 3,
+      "explanation": "A postback submits the page to the server."
+    },
+    {
+      "topic": "CSS",
+      "type": "true_false",
+      "question": "Padding lies between the content and the border.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "Padding is inside the border."
+    },
+    {
+      "topic": "HTML",
+      "type": "true_false",
+      "question": "In a basic <img> element, the src attribute gives the location of the image.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "src identifies the image resource."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "true_false",
+      "question": "Web Forms can execute server-side code to build dynamic responses.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "ASP.NET supports dynamic server-side applications."
+    },
+    {
+      "topic": "HTML",
+      "type": "true_false",
+      "question": "With default browser styling, an h5 heading is normally larger than h2.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 1,
+      "explanation": "h2 is normally larger than h5."
+    },
+    {
+      "topic": "PHP",
+      "type": "true_false",
+      "question": "PHP scripts are normally executed on the web server before the response is sent to the browser.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "PHP is server-side in the course setup."
+    },
+    {
+      "topic": "XML",
+      "type": "true_false",
+      "question": "XML element names are limited to predefined HTML tags.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 1,
+      "explanation": "XML permits custom element names."
+    },
+    {
+      "topic": "XML",
+      "type": "multiple_choice",
+      "question": "Which expansion of XML is correct?",
+      "options": [
+        "Executable Markup Logic",
+        "Extensible Markup Language",
+        "Extended Machine Library",
+        "External Modeling Language"
+      ],
+      "correctIndex": 1,
+      "explanation": "XML stands for Extensible Markup Language."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Which markup represents a level-two heading?",
+      "options": [
+        "<p>Course topics</p>",
+        "<div>Course topics</div>",
+        "<span>Course topics</span>",
+        "<h2>Course topics</h2>"
+      ],
+      "correctIndex": 3,
+      "explanation": "h2 is a heading element."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "A designer needs more internal space around text in a bordered button. Which property should change?",
+      "options": [
+        "color",
+        "margin",
+        "padding",
+        "display"
+      ],
+      "correctIndex": 2,
+      "explanation": "Padding separates content from the border."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "What is the default appearance of <ol><li>Read</li><li>Review</li></ol>?",
+      "options": [
+        "Bullets: Read; Review",
+        "1. Read; 2. Review",
+        "Read and Review inside table cells",
+        "Both words as headings"
+      ],
+      "correctIndex": 1,
+      "explanation": "ol creates a numbered list by default."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Which style technique is used in <p style=\"color: blue;\">Hello</p>?",
+      "options": [
+        "Internal stylesheet",
+        "Inline CSS",
+        "XML schema",
+        "External CSS"
+      ],
+      "correctIndex": 1,
+      "explanation": "The style attribute applies an inline declaration."
+    },
+    {
+      "topic": "XML",
+      "type": "multiple_choice",
+      "question": "Which XML parser approach builds a tree of nodes that can be navigated?",
+      "options": [
+        "DOM",
+        "SAX",
+        "HTTP",
+        "SOAP"
+      ],
+      "correctIndex": 0,
+      "explanation": "DOM builds a document object tree; SAX emits events."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Which PHP loop checks its condition before each iteration, using syntax while (condition) { ... }?",
+      "options": [
+        "while",
+        "switch",
+        "return",
+        "if"
+      ],
+      "correctIndex": 0,
+      "explanation": "A while loop continues while its condition is true."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "A website has a separate file named theme.css linked by several pages. What type of CSS is this?",
+      "options": [
+        "Internal CSS",
+        "Embedded PHP",
+        "External CSS",
+        "Inline CSS"
+      ],
+      "correctIndex": 2,
+      "explanation": "External stylesheets are separate CSS files."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Which opening tag starts a list with bullet markers by default?",
+      "options": [
+        "<ol>",
+        "<li>",
+        "<p>",
+        "<ul>"
+      ],
+      "correctIndex": 3,
+      "explanation": "ul creates an unordered list."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Complete <table><tr><___>Price</___></tr></table> to identify the heading cell.",
+      "options": [
+        "li",
+        "table",
+        "th",
+        "td"
+      ],
+      "correctIndex": 2,
+      "explanation": "th represents a table header cell."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Which element embeds a photo in a web document?",
+      "options": [
+        "image",
+        "href",
+        "src",
+        "img"
+      ],
+      "correctIndex": 3,
+      "explanation": "img is the image element."
+    },
+    {
+      "topic": "XML",
+      "type": "multiple_choice",
+      "question": "Which XML fragment is well-formed?",
+      "options": [
+        "<items><Item>A</item></items>",
+        "<items><item>A</item><item>B</item></items>",
+        "<items><item>A</items></item>",
+        "<item>A</item><item>B</item>"
+      ],
+      "correctIndex": 1,
+      "explanation": "Only this fragment has one root and matching nested tags."
+    },
+    {
+      "topic": "JSP and Servlets",
+      "type": "multiple_choice",
+      "question": "Which technology uses this traditional syntax?\n<% String course = \"Web\"; out.println(course); %>",
+      "options": [
+        "PHP",
+        "JSON",
+        "CSS",
+        "JSP"
+      ],
+      "correctIndex": 3,
+      "explanation": "The <% ... %> Java scriptlet is traditional JSP syntax."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Predict PHP output: <?php echo 29 % 6; ?>",
+      "options": [
+        "5",
+        "4",
+        "174",
+        "23"
+      ],
+      "correctIndex": 0,
+      "explanation": "29 divided by 6 leaves remainder 5."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Complete the external stylesheet link: <link rel=\"___\" href=\"theme.css\">.",
+      "options": [
+        "stylesheet",
+        "style",
+        "script",
+        "document"
+      ],
+      "correctIndex": 0,
+      "explanation": "rel=\"stylesheet\" declares the linked CSS resource."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "What is the PHP scalar type of true?",
+      "options": [
+        "image",
+        "bool",
+        "button",
+        "paragraph"
+      ],
+      "correctIndex": 1,
+      "explanation": "true is a Boolean value."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "multiple_choice",
+      "question": "Which event is associated with cleanup at the end of a Web Forms page lifecycle?",
+      "options": [
+        "Page_Load",
+        "Page_Init",
+        "Page_Unload",
+        "Page_Start"
+      ],
+      "correctIndex": 2,
+      "explanation": "Page_Unload occurs near the end of page processing."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Which language controls font appearance and page layout?",
+      "options": [
+        "HTML alone",
+        "SQL",
+        "JSON",
+        "CSS"
+      ],
+      "correctIndex": 3,
+      "explanation": "CSS is the styling language."
+    },
+    {
+      "topic": "State",
+      "type": "multiple_choice",
+      "question": "A website remembers a user's selected theme by storing a small value in the browser. What is the value normally called?",
+      "options": [
+        "Cookie",
+        "CSS class",
+        "Schema",
+        "Servlet"
+      ],
+      "correctIndex": 0,
+      "explanation": "A cookie is a small browser-stored value associated with a website."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "multiple_choice",
+      "question": "What problem does ViewState help solve in Web Forms?",
+      "options": [
+        "Encrypting database tables",
+        "Styling headings",
+        "Increasing bandwidth",
+        "Preserving control state across postbacks"
+      ],
+      "correctIndex": 3,
+      "explanation": "ViewState carries page/control state between postbacks."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Fix <img href=\"book.png\" alt=\"Book\"> by changing which attribute?",
+      "options": [
+        "img to div",
+        "href to src",
+        "alt to title",
+        "href to class"
+      ],
+      "correctIndex": 1,
+      "explanation": "The image resource is specified by src."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Which prefix is required for an ordinary PHP variable such as total?",
+      "options": [
+        "&",
+        "@",
+        "$",
+        "#"
+      ],
+      "correctIndex": 2,
+      "explanation": "PHP variable names start with $."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "What is printed, ignoring the final space?\n<?php for ($i = 2; $i <= 5; $i++) { echo $i . \" \"; } ?>",
+      "options": [
+        "2 3 4 5",
+        "2 3 4",
+        "1 2 3 4 5",
+        "5 4 3 2"
+      ],
+      "correctIndex": 0,
+      "explanation": "The loop starts at 2 and runs through 5 inclusive."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Why link the same CSS file from several web pages?",
+      "options": [
+        "It eliminates HTML",
+        "It runs PHP in the browser",
+        "A single stylesheet can maintain consistent design across pages",
+        "It forces pages to use different styles"
+      ],
+      "correctIndex": 2,
+      "explanation": "Shared external CSS enables reuse and consistency."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "true_false",
+      "question": "A Web Forms page must always send the same static HTML regardless of server data.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 1,
+      "explanation": "Server-side processing can generate dynamic HTML."
+    },
+    {
+      "topic": "HTML",
+      "type": "true_false",
+      "question": "By default, h6 headings are usually larger than h3 headings.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 1,
+      "explanation": "h3 is normally larger."
+    },
+    {
+      "topic": "PHP",
+      "type": "true_false",
+      "question": "The PHP assignment price = 25; is valid without a dollar sign.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 1,
+      "explanation": "An ordinary PHP variable needs a $ prefix."
+    },
+    {
+      "topic": "HTML",
+      "type": "true_false",
+      "question": "For a basic image element with no srcset, href can replace src to specify the image file.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 1,
+      "explanation": "img uses src, not href."
+    },
+    {
+      "topic": "HTML",
+      "type": "true_false",
+      "question": "HTML describes the structure of a webpage, including headings and lists.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "HTML is structural markup."
+    },
+    {
+      "topic": "XML",
+      "type": "true_false",
+      "question": "An XML document must place all child elements within a single root.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "A well-formed document has one root."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "A web designer applies a font family, line height and background color. Which language is best suited to these tasks?",
+      "options": [
+        "PHP",
+        "CSS",
+        "JSON",
+        "XML"
+      ],
+      "correctIndex": 1,
+      "explanation": "CSS controls presentation."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Complete the header row: <tr><___>Student ID</___></tr>.",
+      "options": [
+        "td",
+        "th",
+        "p",
+        "li"
+      ],
+      "correctIndex": 1,
+      "explanation": "th marks a header cell."
+    },
+    {
+      "topic": "JSP and Servlets",
+      "type": "multiple_choice",
+      "question": "In a conventional Java MVC application, a JSP template is responsible for which layer?",
+      "options": [
+        "Model",
+        "View",
+        "Database driver",
+        "Controller"
+      ],
+      "correctIndex": 1,
+      "explanation": "JSP typically renders the view."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "What is shown by default?\n<ol><li>Tea</li></ol><ul><li>Coffee</li></ul>",
+      "options": [
+        "1. Tea followed by • Coffee",
+        "1. Tea followed by 2. Coffee",
+        "Tea and Coffee as headings",
+        "• Tea followed by • Coffee"
+      ],
+      "correctIndex": 0,
+      "explanation": "The separate ordered and unordered lists have different markers."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "multiple_choice",
+      "question": "Which language is used in the code-behind of a C# Web Forms project to handle server button events?",
+      "options": [
+        "C#",
+        "CSS",
+        "HTML",
+        "XML"
+      ],
+      "correctIndex": 0,
+      "explanation": "C# executes event handlers on the server."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Which input type masks entered characters when a user enters a passphrase?",
+      "options": [
+        "password",
+        "text",
+        "radio",
+        "checkbox"
+      ],
+      "correctIndex": 0,
+      "explanation": "The password input masks typed characters."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Which variable name has the correct PHP prefix?",
+      "options": [
+        "#score",
+        "@score",
+        "%score",
+        "$score"
+      ],
+      "correctIndex": 3,
+      "explanation": "The $ prefix identifies a PHP variable."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Where does a PHP function embedded in a .php page normally execute?",
+      "options": [
+        "In the browser as JavaScript",
+        "In the XML parser",
+        "On the server",
+        "In the CSS engine"
+      ],
+      "correctIndex": 2,
+      "explanation": "PHP normally executes on the server."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "The selector #profile targets an element by what attribute?",
+      "options": [
+        "id",
+        "class",
+        "src",
+        "href"
+      ],
+      "correctIndex": 0,
+      "explanation": "A hash selector matches the id attribute."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Ignore trailing space. What is the result?\n<?php for ($n = 3; $n <= 6; $n++) { echo $n . \" \"; } ?>",
+      "options": [
+        "3 4 5",
+        "3 4 5 6",
+        "6 5 4 3",
+        "0 1 2 3"
+      ],
+      "correctIndex": 1,
+      "explanation": "The loop increments from 3 through 6."
+    },
+    {
+      "topic": "XML",
+      "type": "multiple_choice",
+      "question": "Which task is XML commonly designed to support?",
+      "options": [
+        "Masking passwords",
+        "Running PHP functions",
+        "Assigning HTML fonts",
+        "Representing structured data for storage or exchange"
+      ],
+      "correctIndex": 3,
+      "explanation": "XML organizes and exchanges structured data."
+    },
+    {
+      "topic": "JSP and Servlets",
+      "type": "multiple_choice",
+      "question": "In Java web-development terminology, what is JSP traditionally short for?",
+      "options": [
+        "Java Style Pages",
+        "JavaServer Pages",
+        "Java Schema Processor",
+        "JavaScript Server Processing"
+      ],
+      "correctIndex": 1,
+      "explanation": "JSP historically means JavaServer Pages."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Which rel value correctly links layout.css in <link rel=\"...\" href=\"layout.css\">?",
+      "options": [
+        "document",
+        "font",
+        "stylesheet",
+        "javascript"
+      ],
+      "correctIndex": 2,
+      "explanation": "A stylesheet link has the stylesheet relationship."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Which element lists instructions with automatic numbers by default?",
+      "options": [
+        "span",
+        "ul",
+        "li",
+        "ol"
+      ],
+      "correctIndex": 3,
+      "explanation": "ol represents an ordered list."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Which structure repeats a PHP block as long as a condition remains true, with no mandatory increment expression?",
+      "options": [
+        "if",
+        "return",
+        "switch",
+        "while"
+      ],
+      "correctIndex": 3,
+      "explanation": "while repeats while the condition holds."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Which item is not a PHP scalar type?",
+      "options": [
+        "float",
+        "integer",
+        "boolean",
+        "button"
+      ],
+      "correctIndex": 3,
+      "explanation": "button is an HTML control, not a scalar PHP type."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "multiple_choice",
+      "question": "Which event commonly loads or prepares data when an ASP.NET Web Forms page is requested?",
+      "options": [
+        "Page_Unload",
+        "Page_Load",
+        "Page_Open",
+        "Page_End"
+      ],
+      "correctIndex": 1,
+      "explanation": "Page_Load is used for page loading logic."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Which list correctly names all four layers of the CSS box model?",
+      "options": [
+        "Header, body, footer, menu",
+        "Padding, font, image, link",
+        "Content, padding, border, margin",
+        "Content, font, color, width"
+      ],
+      "correctIndex": 2,
+      "explanation": "The box model includes content, padding, border and margin."
+    },
+    {
+      "topic": "XML",
+      "type": "multiple_choice",
+      "question": "Which XML fragment correctly repairs <course><title>Web</course></title>?",
+      "options": [
+        "<course><title>Web</course>",
+        "<course><title>Web</Title></course>",
+        "<course><title>Web</title></course>",
+        "<course><title>Web</title>"
+      ],
+      "correctIndex": 2,
+      "explanation": "XML elements must close in reverse nesting order with matching case."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "multiple_choice",
+      "question": "A page posts back to the server. What is ViewState intended to preserve?",
+      "options": [
+        "PHP source files",
+        "Internet speed",
+        "Page and control state",
+        "Database schema"
+      ],
+      "correctIndex": 2,
+      "explanation": "ViewState preserves page/control state across postbacks."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Complete the function: function multiply($x, $y) { ___ $x * $y; }",
+      "options": [
+        "return",
+        "continue",
+        "break",
+        "echo"
+      ],
+      "correctIndex": 0,
+      "explanation": "return returns the result to the caller."
+    },
+    {
+      "topic": "XML",
+      "type": "multiple_choice",
+      "question": "What can a CSS stylesheet do when associated with an XML document?",
+      "options": [
+        "Validate types against an XSD",
+        "Run PHP scripts",
+        "Compile Java classes",
+        "Style the presentation of XML elements"
+      ],
+      "correctIndex": 3,
+      "explanation": "CSS can style XML for display."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Which statement sends \"Done\" to a PHP response?",
+      "options": [
+        "echo \"Done\";",
+        "display \"Done\";",
+        "output \"Done\";",
+        "show \"Done\";"
+      ],
+      "correctIndex": 0,
+      "explanation": "echo is a PHP output construct."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "What property controls the space surrounding an element outside its border?",
+      "options": [
+        "border-width",
+        "line-height",
+        "margin",
+        "padding"
+      ],
+      "correctIndex": 2,
+      "explanation": "Margin is outside the border."
+    },
+    {
+      "topic": "PHP",
+      "type": "true_false",
+      "question": "Integers, floating-point numbers, Booleans and strings are PHP scalar types.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "These are the four traditional scalar categories."
+    },
+    {
+      "topic": "CSS",
+      "type": "true_false",
+      "question": "The space between an element's content and its border is padding.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "Padding separates content from the border."
+    },
+    {
+      "topic": "HTML",
+      "type": "true_false",
+      "question": "The document title normally belongs in the head section, not the body.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "title supplies document metadata in head."
+    },
+    {
+      "topic": "HTML",
+      "type": "true_false",
+      "question": "In default browser styling, h1 is normally larger than h6.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "h1 is normally the largest heading."
+    },
+    {
+      "topic": "PHP",
+      "type": "true_false",
+      "question": "PHP code must execute in the browser's JavaScript engine.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 1,
+      "explanation": "PHP runs server-side in the course setup."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "true_false",
+      "question": "Web Forms normally stores ViewState in a CSS stylesheet.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 1,
+      "explanation": "It is normally encoded in a hidden form field."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Which web technology would you use to change a webpage's background and text color?",
+      "options": [
+        "CSS",
+        "XML",
+        "PHP",
+        "HTTP"
+      ],
+      "correctIndex": 0,
+      "explanation": "CSS is used for styling."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Fill the blank to label a column: <table><tr><___>Quantity</___></tr></table>.",
+      "options": [
+        "tr",
+        "td",
+        "th",
+        "li"
+      ],
+      "correctIndex": 2,
+      "explanation": "th is a table header cell."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "What is the output?\n<?php $x = 31; $y = 7; echo $x % $y; ?>",
+      "options": [
+        "3",
+        "217",
+        "4",
+        "24"
+      ],
+      "correctIndex": 0,
+      "explanation": "31 = 4 × 7 + 3."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "How will <ul><li>Keyboard</li><li>Mouse</li></ul> normally appear?",
+      "options": [
+        "A single table row",
+        "Two headings",
+        "Two numbered items",
+        "Two bulleted items"
+      ],
+      "correctIndex": 3,
+      "explanation": "ul lists items with bullet markers by default."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "multiple_choice",
+      "question": "In a Web Forms application written in C#, a server-side TextBox is accessed from which code-behind language?",
+      "options": [
+        "C#",
+        "CSS",
+        "XML",
+        "PHP"
+      ],
+      "correctIndex": 0,
+      "explanation": "C# code-behind accesses server controls."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Which element creates a field that hides the characters being typed?",
+      "options": [
+        "<input type=\"radio\">",
+        "<input type=\"password\">",
+        "<input type=\"text\">",
+        "<input type=\"checkbox\">"
+      ],
+      "correctIndex": 1,
+      "explanation": "A password input masks text on screen."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Choose the valid PHP assignment.",
+      "options": [
+        "count = 8;",
+        "%count = 8;",
+        "#count = 8;",
+        "$count = 8;"
+      ],
+      "correctIndex": 3,
+      "explanation": "PHP variables must use a $ prefix."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Which description accurately classifies PHP in a basic web application?",
+      "options": [
+        "Server-side scripting language",
+        "Browser markup language",
+        "Database format",
+        "CSS preprocessor only"
+      ],
+      "correctIndex": 0,
+      "explanation": "PHP processes code on the server."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "In CSS, what does #menu select?",
+      "options": [
+        "All elements with class=\"menu\"",
+        "Every menu tag",
+        "Every link",
+        "An element with id=\"menu\""
+      ],
+      "correctIndex": 3,
+      "explanation": "# selects an ID."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "What does this valid PHP loop output? Ignore trailing space.\n<?php for ($i = 4; $i <= 7; $i++) { echo $i . \" \"; } ?>",
+      "options": [
+        "4 5 6",
+        "7 6 5 4",
+        "1 2 3 4",
+        "4 5 6 7"
+      ],
+      "correctIndex": 3,
+      "explanation": "It starts at 4 and includes 7. Both braces are present."
+    },
+    {
+      "topic": "XML",
+      "type": "multiple_choice",
+      "question": "Why might an application store book records in XML?",
+      "options": [
+        "To add a CSS hover effect",
+        "To replace HTTP itself",
+        "To run JavaScript loops",
+        "To exchange structured records with other systems"
+      ],
+      "correctIndex": 3,
+      "explanation": "XML is a structured data representation."
+    },
+    {
+      "topic": "JSP and Servlets",
+      "type": "multiple_choice",
+      "question": "In traditional server-side Java development, JSP expands to which term?",
+      "options": [
+        "JavaServer Pages",
+        "Java System Package",
+        "Java Style Protocol",
+        "JavaScript Source Pages"
+      ],
+      "correctIndex": 0,
+      "explanation": "JSP is the traditional Java page template technology."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Complete the link: <link rel=\"___\" href=\"colors.css\">.",
+      "options": [
+        "document",
+        "image",
+        "script",
+        "stylesheet"
+      ],
+      "correctIndex": 3,
+      "explanation": "stylesheet is the relationship for external CSS."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Which element would contain an unordered list of hobbies?",
+      "options": [
+        "span",
+        "table",
+        "ol",
+        "ul"
+      ],
+      "correctIndex": 3,
+      "explanation": "ul creates an unordered list."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Which PHP loop uses a condition to decide before each repetition whether the body should run?",
+      "options": [
+        "break",
+        "while",
+        "switch",
+        "return"
+      ],
+      "correctIndex": 1,
+      "explanation": "while checks the condition before each iteration."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Which is not a built-in PHP scalar data type?",
+      "options": [
+        "int",
+        "table",
+        "bool",
+        "string"
+      ],
+      "correctIndex": 1,
+      "explanation": "table is a markup concept, not a PHP scalar type."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "multiple_choice",
+      "question": "Which Web Forms event is a common place to populate a label during page loading?",
+      "options": [
+        "Page_Click",
+        "Page_Unload",
+        "Page_Load",
+        "Page_Close"
+      ],
+      "correctIndex": 2,
+      "explanation": "Page_Load is the event associated with page loading."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Starting at a box's interior and moving outward, what is the proper order?",
+      "options": [
+        "Border, margin, content, padding",
+        "Content, padding, border, margin",
+        "Margin, content, border, padding",
+        "Padding, margin, content, border"
+      ],
+      "correctIndex": 1,
+      "explanation": "The four layers are arranged in that order."
+    },
+    {
+      "topic": "XML",
+      "type": "multiple_choice",
+      "question": "Which XML document is correctly nested?",
+      "options": [
+        "<library><book>Web</book></library>",
+        "<library><book>Web</book>",
+        "<library><book>Web</Book></library>",
+        "<library><book>Web</library></book>"
+      ],
+      "correctIndex": 0,
+      "explanation": "All tags match and are nested within one root."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "multiple_choice",
+      "question": "Which Web Forms feature helps retain state of server controls during postback?",
+      "options": [
+        "XML namespace",
+        "HTML title",
+        "CSS margin",
+        "ViewState"
+      ],
+      "correctIndex": 3,
+      "explanation": "ViewState helps maintain control state."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Fill the blank: function difference($a, $b) { ___ $a - $b; }",
+      "options": [
+        "break",
+        "return",
+        "echo",
+        "print"
+      ],
+      "correctIndex": 1,
+      "explanation": "return passes the computed value to the caller."
+    },
+    {
+      "topic": "XML",
+      "type": "multiple_choice",
+      "question": "A browser is displaying an XML catalog. What can a linked CSS file change?",
+      "options": [
+        "The server runtime",
+        "The stored records themselves",
+        "The XML data types required by an XSD",
+        "How the XML elements look"
+      ],
+      "correctIndex": 3,
+      "explanation": "CSS applies presentation rules."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Which construct outputs a string such as \"Saved\" in PHP?",
+      "options": [
+        "output",
+        "display",
+        "echo",
+        "show"
+      ],
+      "correctIndex": 2,
+      "explanation": "echo sends output to the response."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "To add more space between a card's border and the next card, which property should be increased?",
+      "options": [
+        "padding",
+        "color",
+        "margin",
+        "font-size"
+      ],
+      "correctIndex": 2,
+      "explanation": "Margin creates space outside the border."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "Predict the PHP output: <?php echo 38 % 9; ?>",
+      "options": [
+        "342",
+        "2",
+        "4",
+        "29"
+      ],
+      "correctIndex": 1,
+      "explanation": "38 = 4 × 9 + 2."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "What does the acronym HTML stand for?",
+      "options": [
+        "High-level Text Management Language",
+        "Home Tool Markup Language",
+        "HyperText Markup Language",
+        "HyperText Machine Logic"
+      ],
+      "correctIndex": 2,
+      "explanation": "HTML stands for HyperText Markup Language."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Which element should contain the paragraph \"Office hours are posted online\"?",
+      "options": [
+        "tr",
+        "img",
+        "h1",
+        "p"
+      ],
+      "correctIndex": 3,
+      "explanation": "p represents a paragraph."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "The image file is icon.svg. Which corrected markup displays the image?",
+      "options": [
+        "<img src=\"icon.svg\" alt=\"Icon\">",
+        "<image href=\"icon.svg\">",
+        "<img href=\"icon.svg\" alt=\"Icon\">",
+        "<a src=\"icon.svg\">"
+      ],
+      "correctIndex": 0,
+      "explanation": "img requires an image source, not an href."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Complete .panel { border: 3px solid; ___: 16px; } to add space between the content and border.",
+      "options": [
+        "padding",
+        "color",
+        "display",
+        "margin"
+      ],
+      "correctIndex": 0,
+      "explanation": "Padding is inside the border."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Fill <___><li>First step</li><li>Second step</li></___> to create a numbered list.",
+      "options": [
+        "ul",
+        "ol",
+        "div",
+        "table"
+      ],
+      "correctIndex": 1,
+      "explanation": "ol provides ordered numbering."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "An HTML page has an internal style block. In which section is it normally written?",
+      "options": [
+        "body after the closing html",
+        "head",
+        "footer",
+        "main"
+      ],
+      "correctIndex": 1,
+      "explanation": "Internal style blocks normally reside in head."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Assume three ordinary declarations set the same property, with no !important, and internal and external selectors have equal specificity. The external link comes first, then the internal style, then an inline style. Which declaration wins?",
+      "options": [
+        "Inline style",
+        "Internal style",
+        "None applies",
+        "External stylesheet"
+      ],
+      "correctIndex": 0,
+      "explanation": "The normal inline declaration wins; among equal stylesheet declarations source order decides."
+    },
+    {
+      "topic": "XML",
+      "type": "multiple_choice",
+      "question": "Which rule is necessary for XML well-formedness?",
+      "options": [
+        "Exactly one root element",
+        "No closing tags allowed",
+        "Every tag must be uppercase",
+        "All children must be attributes"
+      ],
+      "correctIndex": 0,
+      "explanation": "A single root element encloses the document."
+    },
+    {
+      "topic": "JSP and Servlets",
+      "type": "multiple_choice",
+      "question": "In a typical MVC Java website, which role does a servlet play when accepting a login request and selecting a response?",
+      "options": [
+        "View",
+        "CSS engine",
+        "Controller",
+        "Model only"
+      ],
+      "correctIndex": 2,
+      "explanation": "A servlet typically serves as the request controller."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Which generic element groups a section of block-level content without giving it semantic meaning?",
+      "options": [
+        "span",
+        "div",
+        "em",
+        "i"
+      ],
+      "correctIndex": 1,
+      "explanation": "div is a generic block container by default."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "multiple_choice",
+      "question": "Which Web Forms lifecycle event initializes page controls before Page_Load?",
+      "options": [
+        "Page_Unload",
+        "Page_Click",
+        "Page_Init",
+        "Page_Load"
+      ],
+      "correctIndex": 2,
+      "explanation": "Page_Init handles initialization."
+    },
+    {
+      "topic": "HTML",
+      "type": "multiple_choice",
+      "question": "Choose valid lowercase XHTML syntax for an empty image element.",
+      "options": [
+        "<IMG SRC=\"photo.jpg\" ALT=\"Photo\" />",
+        "<img src=photo.jpg alt=Photo>",
+        "<img src=\"photo.jpg\" alt=\"Photo\" />",
+        "<img src=\"photo.jpg\" alt=\"Photo\">"
+      ],
+      "correctIndex": 2,
+      "explanation": "XHTML requires lowercase HTML element names, quoted attributes and an empty-element closing slash."
+    },
+    {
+      "topic": "CSS",
+      "type": "multiple_choice",
+      "question": "Complete a:___ { color: blue; } so the link changes color when a pointer moves over it.",
+      "options": [
+        "visited",
+        "active",
+        "hover",
+        "link"
+      ],
+      "correctIndex": 2,
+      "explanation": ":hover applies when a pointing device hovers."
+    },
+    {
+      "topic": "PHP",
+      "type": "multiple_choice",
+      "question": "A form uses method=\"post\" and contains <input name=\"email\">. Which expression reads the submitted email field in PHP?",
+      "options": [
+        "$_COOKIE[\"email\"]",
+        "$_POST[\"email\"]",
+        "$_GET[\"email\"]",
+        "$_SESSION[\"email\"]"
+      ],
+      "correctIndex": 1,
+      "explanation": "$_POST contains submitted POST form values."
+    },
+    {
+      "topic": "JSP and Servlets",
+      "type": "multiple_choice",
+      "question": "Identify the technology in this traditional template snippet:\n<% int total = 8; out.println(total); %>",
+      "options": [
+        "XML",
+        "HTML",
+        "JSP",
+        "PHP"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Java code inside <% %> is a JSP scriptlet."
+    },
+    {
+      "topic": "PHP",
+      "type": "true_false",
+      "question": "A Boolean value in PHP belongs to one of its scalar data types.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "bool is one of the four traditional scalar types."
+    },
+    {
+      "topic": "CSS",
+      "type": "true_false",
+      "question": "Margin is the region outside a CSS box's border.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "Margin occupies outside space."
+    },
+    {
+      "topic": "HTML",
+      "type": "true_false",
+      "question": "The <head> section contains the page's <title> element.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "title is document metadata."
+    },
+    {
+      "topic": "HTML",
+      "type": "true_false",
+      "question": "Under default styling, h1 normally appears larger than h5.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "Heading level h1 is normally larger."
+    },
+    {
+      "topic": "PHP",
+      "type": "true_false",
+      "question": "A PHP server script runs directly in a browser without a PHP runtime.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 1,
+      "explanation": "PHP is executed by a server-side runtime."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "true_false",
+      "question": "In a typical Web Forms page, ViewState is encoded and carried in a hidden field.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "ViewState usually travels in the __VIEWSTATE field."
+    },
+    {
+      "topic": "XML",
+      "type": "true_false",
+      "question": "A well-formed XML document can contain several child elements inside a single root.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "Multiple children are fine within one root."
+    },
+    {
+      "topic": "HTML",
+      "type": "true_false",
+      "question": "Headings, paragraphs and lists are structural elements provided by HTML.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "HTML defines document structure."
+    },
+    {
+      "topic": "ASP.NET",
+      "type": "true_false",
+      "question": "A Web Forms server control can handle an event on the server.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "Web Forms supports server-side events."
+    },
+    {
+      "topic": "CSS",
+      "type": "true_false",
+      "question": "Using float: left on an image can allow nearby text to wrap around it.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctIndex": 0,
+      "explanation": "Float permits text to flow around a floated element."
+    }
+  ]
+}
