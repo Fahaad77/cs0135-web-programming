@@ -29,7 +29,7 @@ jobs:
           test -f dist/index.html
           test -f dist/practice/index.html
           test -f dist/resources/CS0135_Study_Guide.docx
-          test ! -e dist/practice/questions.json
+          test -f dist/practice/questions.json
           test ! -e dist/resources/CS0135_Practice_Question_Bank.docx
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5.0.1
