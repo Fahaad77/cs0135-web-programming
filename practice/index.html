@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Final Exam Practice - CS 0135</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="practice.css">
+  <script src="practice.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to practice</a>
+  <header class="practice-header">
+    <div class="practice-topbar">
+      <a class="practice-brand" href="../index.html">CS 0135</a>
+      <nav aria-label="Practice navigation">
+        <a href="../index.html">Course Home</a>
+        <a href="#practice-controls">Choose a model</a>
+        <a href="#study-downloads">Study downloads</a>
+      </nav>
+    </div>
+    <div class="practice-hero">
+      <p class="eyebrow">Final exam preparation</p>
+      <h1>Practice before<br>you sit the exam.</h1>
+      <p class="practice-lede">Work through four source-aligned models or mix all 140 questions. Practice mode explains each answer immediately; Mock Exam mode waits until you submit.</p>
+      <div class="practice-hero-stats" aria-label="Question bank summary">
+        <span><strong>140</strong> verified questions</span>
+        <span><strong>4</strong> practice models</span>
+        <span><strong>2</strong> modes</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="practice-page">
+    <section id="practice-controls" class="practice-shell" aria-labelledby="controls-title">
+      <div class="practice-intro">
+        <div>
+          <p class="eyebrow">Choose your route</p>
+          <h2 id="controls-title">Set up a practice session</h2>
+        </div>
+        <p class="practice-note">This is a study resource, not the assessed final exam. Your answers stay in this browser and are not collected.</p>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Practice mode">
+        <button type="button" class="mode-button is-selected" data-mode="practice" aria-pressed="true">Practice mode</button>
+        <button type="button" class="mode-button" data-mode="mock" aria-pressed="false">Mock exam mode</button>
+      </div>
+
+      <div class="setup-grid">
+        <label class="setup-field" for="model-select">
+          <span>Question set</span>
+          <select id="model-select">
+            <option value="model-1">Practice Model 1 — 30 questions</option>
+            <option value="model-2">Practice Model 2 — 30 questions</option>
+            <option value="model-3">Practice Model 3 — 30 questions</option>
+            <option value="supplementary">Supplementary Practice Model — 50 questions</option>
+            <option value="mixed">Mixed Question Bank — 140 questions</option>
+          </select>
+        </label>
+        <label class="setup-field" for="topic-select">
+          <span>Topic filter</span>
+          <select id="topic-select">
+            <option value="all">All topics</option>
+          </select>
+        </label>
+        <label class="shuffle-field">
+          <input id="shuffle-toggle" type="checkbox">
+          <span>Shuffle question order</span>
+        </label>
+      </div>
+      <div class="setup-actions">
+        <button type="button" class="button primary" id="start-button">Start practice</button>
+        <button type="button" class="button" id="reset-button">Reset</button>
+        <span class="setup-status" id="load-status" role="status" aria-live="polite">Loading the verified question bank…</span>
+      </div>
+
+      <div class="model-summary" aria-label="Practice model counts">
+        <div><strong>30</strong><span>Model 1</span></div>
+        <div><strong>30</strong><span>Model 2</span></div>
+        <div><strong>30</strong><span>Model 3</span></div>
+        <div><strong>50</strong><span>Supplementary</span></div>
+        <div class="model-summary-total"><strong>140</strong><span>Mixed bank</span></div>
+      </div>
+    </section>
+
+    <section class="practice-shell question-shell" aria-labelledby="question-area-title">
+      <div class="session-bar">
+        <div>
+          <p class="eyebrow">One question at a time</p>
+          <h2 id="question-area-title">Your practice session</h2>
+        </div>
+        <div class="session-stats" aria-live="polite">
+          <span id="progress-count">Question 0 of 0</span>
+          <span id="answered-count">0 answered</span>
+          <span id="score-count">Score —</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track" role="progressbar" aria-label="Question progress" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><span id="progress-bar"></span></div>
+      </div>
+
+      <div id="question-card" class="question-card" hidden>
+        <div class="question-heading">
+          <div class="question-labels"><span id="question-topic"></span><span id="question-type"></span></div>
+          <span class="question-id" id="question-id"></span>
+        </div>
+        <p class="question-number" id="question-number"></p>
+        <h3 id="question-text" tabindex="-1"></h3>
+        <fieldset id="options-list" class="options-list">
+          <legend class="visually-hidden">Choose one answer</legend>
+        </fieldset>
+        <div id="answer-feedback" class="answer-feedback" role="status" aria-live="polite" hidden></div>
+        <div class="question-actions">
+          <button type="button" class="button" id="previous-button">Previous</button>
+          <div class="question-actions-right">
+            <button type="button" class="button" id="check-button">Check answer</button>
+            <button type="button" class="button" id="next-button">Next question</button>
+            <button type="button" class="button primary" id="submit-button">Submit mock exam</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <strong>Your question card will appear here.</strong>
+        <span>Select a model and start when you are ready.</span>
+      </div>
+      <p id="session-message" class="session-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="results-panel" class="practice-shell results-panel" aria-labelledby="results-title" hidden>
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">Session complete</p>
+          <h2 id="results-title">Your result</h2>
+        </div>
+        <div class="result-score" aria-live="polite"><strong id="result-percent">0%</strong><span id="result-fraction">0 / 0 correct</span></div>
+      </div>
+      <div class="result-grid">
+        <div><span>Correct</span><strong id="result-correct">0</strong></div>
+        <div><span>Incorrect</span><strong id="result-incorrect">0</strong></div>
+        <div><span>Unanswered</span><strong id="result-unanswered">0</strong></div>
+      </div>
+      <div class="review-heading">
+        <h3>Review</h3>
+        <p>Use the explanations to decide what to revisit in the weekly lessons.</p>
+      </div>
+      <ol id="review-list" class="review-list"></ol>
+      <button type="button" class="button primary" id="retry-button">Retry this session</button>
+    </section>
+
+    <section id="study-downloads" class="practice-shell downloads-panel" aria-labelledby="downloads-title">
+      <div>
+        <p class="eyebrow">Student resources</p>
+        <h2 id="downloads-title">Download the study guide</h2>
+        <p>Keep a copy for offline review or printing. The files contain the revised study material and printable practice bank.</p>
+      </div>
+      <div class="download-actions">
+        <a class="button primary" href="../resources/CS0135_Study_Guide.docx" download>Download study guide</a>
+        <a class="button" href="../resources/CS0135_Practice_Question_Bank.docx" download>Download printable question bank</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="section-inner">
+      <span>CS 0135 - Web Programming and Design - Fall 2026</span>
+      <a href="../index.html">Return to course home</a>
+    </div>
+  </footer>
+</body>
+</html>

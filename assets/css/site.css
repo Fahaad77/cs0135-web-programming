@@ -271,6 +271,29 @@ tr:last-child td { border-bottom: 0; }
 .button.primary { background: var(--accent); color: white; }
 .button.primary:hover { background: var(--accent-strong); }
 .button[disabled], .button.disabled { border-color: var(--line); color: #697673; background: #f1f3f2; cursor: not-allowed; }
+.nav-practice { color: var(--accent-strong) !important; font-weight: 850 !important; }
+.exam-practice-banner {
+  border-block: 1px solid rgba(0, 124, 108, 0.35);
+  background: linear-gradient(110deg, #e1f3ee, #f8f4e7);
+}
+.exam-practice-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.8rem 1.25rem;
+}
+.exam-practice-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+.exam-practice-inner h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.05; }
+.exam-practice-inner p:not(.exam-practice-kicker) { max-width: 62ch; margin: 0.55rem 0 0; color: var(--muted); }
+.exam-practice-actions { display: grid; justify-items: end; gap: 0.55rem; flex: 0 0 auto; }
+.exam-practice-count { color: var(--accent-strong); font-size: 0.82rem; font-weight: 850; }
 .band { background: #f4f7f4; border-block: 1px solid var(--line); }
 .footer { padding: 2rem 1.25rem; border-top: 1px solid var(--line); color: var(--muted); }
 .footer .section-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
@@ -441,6 +464,8 @@ pre code { background: transparent; color: inherit; padding: 0; }
   .ready-grid, .reference-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topbar nav { width: 100%; }
   .nav-list { gap: 0.55rem; }
+  .exam-practice-inner { display: block; }
+  .exam-practice-actions { justify-items: start; margin-top: 1rem; }
 }
 
 @media (max-width: 620px) {
