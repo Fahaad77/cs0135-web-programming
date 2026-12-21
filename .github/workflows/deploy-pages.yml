@@ -25,13 +25,19 @@ jobs:
         uses: actions/checkout@v6
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Verify artifact root
-        run: test -f index.html
+      - name: Build sanitized Pages directory
+        run: node scripts/build-pages.mjs
+      - name: Verify sanitized artifact
+        run: |
+          test -f dist/index.html
+          test -f dist/practice/index.html
+          test -f dist/resources/CS0135_Study_Guide.docx
+          test ! -e dist/practice/questions.json
+          test ! -e dist/resources/CS0135_Practice_Question_Bank.docx
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
-          path: '.'
-          include-hidden-files: true
+          path: 'dist'
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
