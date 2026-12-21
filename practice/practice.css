@@ -185,6 +185,7 @@ body {
 }
 
 .shuffle-field span { text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+.shuffle-field small { color: var(--practice-muted); line-height: 1.35; }
 
 .setup-actions {
   display: flex;

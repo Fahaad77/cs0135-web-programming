@@ -5,7 +5,6 @@
   const els = {
     model: $('#model-select'),
     topic: $('#topic-select'),
-    shuffle: $('#shuffle-toggle'),
     start: $('#start-button'),
     reset: $('#reset-button'),
     loadStatus: $('#load-status'),
@@ -44,7 +43,6 @@
     mode: 'practice',
     modelId: 'model-1',
     topic: 'all',
-    shuffle: false,
     questions: [],
     index: 0,
     answers: new Map(),
@@ -62,6 +60,20 @@
       const j = Math.floor(Math.random() * (i + 1));
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
+    return copy;
+  }
+
+  function randomizeAnswerPositions(question) {
+    const copy = { ...question, options: [...question.options] };
+    if (question.type !== 'multiple_choice') return copy;
+
+    const answerPairs = question.options.map((option, index) => ({
+      option,
+      originalIndex: index,
+    }));
+    const shuffledAnswers = shuffleQuestions(answerPairs);
+    copy.options = shuffledAnswers.map((answer) => answer.option);
+    copy.correctIndex = shuffledAnswers.findIndex((answer) => answer.originalIndex === question.correctIndex);
     return copy;
   }
 
@@ -96,7 +108,7 @@
     const filtered = state.topic === 'all'
       ? selected
       : selected.filter((question) => question.topic === state.topic);
-    return state.shuffle ? shuffleQuestions(filtered) : [...filtered];
+    return shuffleQuestions(filtered).map(randomizeAnswerPositions);
   }
 
   function topicsForSelectedModel() {
@@ -267,14 +279,13 @@
   function startSession() {
     state.modelId = els.model.value;
     state.topic = els.topic.value;
-    state.shuffle = els.shuffle.checked;
     state.questions = modelQuestions();
     state.index = 0;
     state.answers = new Map();
     state.revealed = new Set();
     state.submitted = false;
     els.results.hidden = true;
-    setText(els.message, state.questions.length ? 'Session ready. Read the question, choose one answer, and continue.' : 'No questions match this topic filter.');
+    setText(els.message, state.questions.length ? 'New randomized session ready. Read the question, choose one answer, and continue.' : 'No questions match this topic filter.');
     renderQuestion();
     if (state.questions.length) els.card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
