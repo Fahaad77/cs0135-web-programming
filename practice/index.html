@@ -16,18 +16,18 @@
       <a class="practice-brand" href="../index.html">CS 0135</a>
       <nav aria-label="Practice navigation">
         <a href="../index.html">Course Home</a>
-        <a href="#practice-controls">Choose a model</a>
+        <a href="#practice-controls">Start a session</a>
         <a href="#study-downloads">Study downloads</a>
       </nav>
     </div>
     <div class="practice-hero">
       <p class="eyebrow">Final exam preparation</p>
       <h1>Practice before<br>you sit the exam.</h1>
-      <p class="practice-lede">Sign in to a protected practice session. Work through source-aligned models one question at a time; answers are checked by the private practice service.</p>
+      <p class="practice-lede">Sign in to a protected practice session. Work through a balanced 30-question selection from the private bank; answers are checked by the practice service.</p>
       <div class="practice-hero-stats" aria-label="Question bank summary">
         <span><strong>Protected</strong> student access</span>
-        <span><strong>4</strong> practice models</span>
-        <span><strong>1</strong> question per request</span>
+        <span><strong>30</strong> questions per session</span>
+        <span><strong>2</strong> practice modes</span>
       </div>
     </div>
   </header>
@@ -37,7 +37,7 @@
       <div class="practice-intro">
         <div>
           <p class="eyebrow">Choose your route</p>
-          <h2 id="controls-title">Set up a practice session</h2>
+          <h2 id="controls-title">Set up a 30-question session</h2>
         </div>
         <p class="practice-note">This is a study resource, not the assessed final exam. Your answers stay in this browser and are not collected.</p>
       </div>
@@ -48,39 +48,28 @@
       </div>
 
       <div class="setup-grid">
-        <label class="setup-field" for="model-select">
-          <span>Question set</span>
-          <select id="model-select">
-            <option value="model-1">Practice Model 1 — 30 questions</option>
-            <option value="model-2">Practice Model 2 — 30 questions</option>
-            <option value="model-3">Practice Model 3 — 30 questions</option>
-            <option value="supplementary">Supplementary Practice Model — 50 questions</option>
-            <option value="mixed">Mixed Question Bank — 140 questions</option>
-          </select>
-        </label>
-        <label class="setup-field" for="topic-select">
+        <label class="setup-field" id="topic-field" for="topic-select">
           <span>Topic filter</span>
           <select id="topic-select">
             <option value="all">All topics</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="PHP">PHP</option>
+            <option value="XML">XML</option>
+            <option value="ASP.NET">ASP.NET</option>
+            <option value="JSP and Servlets">JSP and Servlets</option>
+            <option value="State">State</option>
           </select>
         </label>
         <div class="shuffle-field" role="note">
           <span>Randomized every time</span>
-          <small>Question order and multiple-choice answer positions change whenever you start or retry.</small>
+          <small>Thirty questions, their order, and multiple-choice answer positions are randomized server-side whenever you start or retry.</small>
         </div>
       </div>
       <div class="setup-actions">
         <button type="button" class="button primary" id="start-button">Start practice</button>
         <button type="button" class="button" id="reset-button">Reset</button>
-        <span class="setup-status" id="load-status" role="status" aria-live="polite">Loading the verified question bank…</span>
-      </div>
-
-      <div class="model-summary" aria-label="Practice model counts">
-        <div><strong>30</strong><span>Model 1</span></div>
-        <div><strong>30</strong><span>Model 2</span></div>
-        <div><strong>30</strong><span>Model 3</span></div>
-        <div><strong>50</strong><span>Supplementary</span></div>
-        <div class="model-summary-total"><strong>Private</strong><span>Mixed bank</span></div>
+        <span class="setup-status" id="load-status" role="status" aria-live="polite">Protected service not deployed</span>
       </div>
     </section>
 
@@ -91,7 +80,7 @@
           <h2 id="question-area-title">Your practice session</h2>
         </div>
         <div class="session-stats" aria-live="polite">
-          <span id="progress-count">Question 0 of 0</span>
+          <span id="progress-count">Session 0 of 0</span>
           <span id="answered-count">0 answered</span>
           <span id="score-count">Score —</span>
         </div>
@@ -103,16 +92,13 @@
       <div id="question-card" class="question-card" hidden>
         <div class="question-heading">
           <div class="question-labels"><span id="question-topic"></span><span id="question-type"></span></div>
-          <span class="question-id" id="question-id"></span>
         </div>
-        <p class="question-number" id="question-number"></p>
         <h3 id="question-text" tabindex="-1"></h3>
         <fieldset id="options-list" class="options-list">
           <legend class="visually-hidden">Choose one answer</legend>
         </fieldset>
         <div id="answer-feedback" class="answer-feedback" role="status" aria-live="polite" hidden></div>
         <div class="question-actions">
-          <button type="button" class="button" id="previous-button">Previous</button>
           <div class="question-actions-right">
             <button type="button" class="button" id="check-button">Check answer</button>
             <button type="button" class="button" id="next-button">Next question</button>
@@ -123,7 +109,7 @@
 
       <div id="empty-state" class="empty-state">
         <strong>Your question card will appear here.</strong>
-        <span>Select a model and start when you are ready.</span>
+        <span>Choose a mode and start a protected session when you are ready.</span>
       </div>
       <p id="session-message" class="session-message" role="status" aria-live="polite"></p>
     </section>

@@ -59,7 +59,7 @@ body {
 .practice-hero {
   width: min(1180px, 100% - 2.5rem);
   margin: 0 auto;
-  padding: 4.2rem 0 5rem;
+  padding: 3.2rem 0 3.7rem;
 }
 
 .practice-hero .eyebrow { color: #a9e8dc; }
@@ -86,14 +86,14 @@ body {
 
 .practice-page {
   display: grid;
-  gap: 1.25rem;
-  padding: 2rem 1.25rem 4rem;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 3rem;
 }
 
 .practice-shell {
   width: min(1180px, 100%);
   margin: 0 auto;
-  padding: clamp(1.25rem, 3vw, 2.2rem);
+  padding: clamp(1.1rem, 2.5vw, 1.8rem);
   border: 1px solid var(--practice-line);
   background: white;
   box-shadow: 0 14px 35px rgba(16, 24, 32, 0.06);
@@ -112,7 +112,7 @@ body {
 .mode-switch {
   display: inline-flex;
   gap: 0.3rem;
-  margin: 1.5rem 0;
+  margin: 1rem 0;
   padding: 0.3rem;
   border: 1px solid var(--practice-line);
   border-radius: 0.5rem;
@@ -139,7 +139,7 @@ body {
 
 .setup-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(13rem, 0.7fr);
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 1fr);
   gap: 1rem;
 }
 
@@ -149,6 +149,8 @@ body {
   gap: 0.4rem;
   min-width: 0;
 }
+
+.practice-page [hidden] { display: none !important; }
 
 .setup-field > span, .shuffle-field span {
   color: var(--practice-muted);
@@ -197,25 +199,6 @@ body {
 
 .setup-status { color: var(--practice-muted); font-size: 0.9rem; }
 
-.model-summary {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.65rem;
-  margin-top: 1.5rem;
-}
-
-.model-summary > div {
-  display: grid;
-  gap: 0.1rem;
-  padding: 0.8rem;
-  border-left: 4px solid var(--practice-line);
-  background: #fbfdfb;
-}
-
-.model-summary > div strong { font-size: 1.35rem; }
-.model-summary > div span { color: var(--practice-muted); font-size: 0.8rem; }
-.model-summary-total { border-left-color: var(--practice-gold) !important; }
-
 .question-shell { scroll-margin-top: 1rem; }
 .session-stats { display: flex; flex-wrap: wrap; justify-content: end; gap: 0.5rem; }
 .session-stats span { padding: 0.38rem 0.6rem; border: 1px solid var(--practice-line); border-radius: 99px; color: var(--practice-muted); background: var(--practice-soft); font-size: 0.78rem; font-weight: 800; }
@@ -233,8 +216,6 @@ body {
 .question-labels { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .question-labels span { padding: 0.3rem 0.55rem; border-radius: 0.25rem; color: var(--practice-strong); background: #dff2ed; font-size: 0.75rem; font-weight: 850; text-transform: uppercase; }
 .question-labels span + span { color: #715612; background: #fff3d6; }
-.question-id { color: var(--practice-muted); font: 0.78rem/1.4 "SFMono-Regular", Consolas, monospace; }
-.question-number { margin: 1.4rem 0 0.35rem; color: var(--practice-muted); font-size: 0.9rem; font-weight: 750; }
 .question-card h3 { max-width: 70ch; margin: 0 0 1.35rem; white-space: pre-wrap; font-size: clamp(1.15rem, 2.2vw, 1.55rem); line-height: 1.4; }
 
 .options-list { display: grid; gap: 0.7rem; margin: 0; padding: 0; border: 0; }
@@ -263,7 +244,7 @@ body {
 .answer-feedback.is-incorrect .feedback-title { color: var(--practice-danger); }
 .feedback-line { margin: 0.25rem 0; color: var(--practice-muted); white-space: pre-wrap; }
 
-.question-actions { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 1.4rem; }
+.question-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.4rem; }
 .question-actions-right { display: flex; flex-wrap: wrap; justify-content: end; gap: 0.65rem; }
 .empty-state { display: grid; gap: 0.25rem; padding: 2.5rem 1rem; border: 1px dashed var(--practice-line); color: var(--practice-muted); text-align: center; }
 .empty-state strong { color: var(--practice-ink); }
@@ -300,11 +281,8 @@ body {
   .practice-intro, .session-bar, .results-heading, .downloads-panel { display: block; }
   .practice-note { margin-top: 1rem; }
   .setup-grid { grid-template-columns: 1fr; }
-  .model-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .model-summary-total { grid-column: span 2; }
   .session-stats { justify-content: start; margin-top: 1rem; }
   .question-heading { display: block; }
-  .question-id { display: block; margin-top: 0.55rem; }
   .question-actions { align-items: stretch; flex-direction: column; }
   .question-actions-right { justify-content: stretch; }
   .question-actions .button { flex: 1; }

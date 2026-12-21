@@ -3,8 +3,8 @@
 
   const $ = (selector) => document.querySelector(selector);
   const els = {
-    model: $('#model-select'),
     topic: $('#topic-select'),
+    topicField: $('#topic-field'),
     start: $('#start-button'),
     reset: $('#reset-button'),
     loadStatus: $('#load-status'),
@@ -18,12 +18,9 @@
     empty: $('#empty-state'),
     topicLabel: $('#question-topic'),
     typeLabel: $('#question-type'),
-    idLabel: $('#question-id'),
-    number: $('#question-number'),
     text: $('#question-text'),
     options: $('#options-list'),
     feedback: $('#answer-feedback'),
-    previous: $('#previous-button'),
     check: $('#check-button'),
     next: $('#next-button'),
     submit: $('#submit-button'),
@@ -74,7 +71,7 @@
 
   function updateProgress() {
     const total = state.total;
-    setText(els.progressCount, `Question ${state.position} of ${total}`);
+    setText(els.progressCount, `Session ${state.position} of ${total}`);
     setText(els.answeredCount, `${state.answered} answered`);
     setText(els.scoreCount, state.mode === 'practice' && state.answered ? `Score ${state.correct}/${state.answered}` : 'Score —');
     els.progressBar.style.width = `${total ? (state.answered / total) * 100 : 0}%`;
@@ -115,8 +112,6 @@
     els.empty.hidden = true;
     setText(els.topicLabel, question.topic);
     setText(els.typeLabel, question.type === 'true_false' ? 'True / False' : 'Multiple Choice');
-    setText(els.idLabel, question.id);
-    setText(els.number, `Question ${state.position} of ${state.total}`);
     setText(els.text, question.question);
     els.options.replaceChildren();
     question.options.forEach((option, index) => {
@@ -124,7 +119,7 @@
       label.className = 'option-label';
       const input = document.createElement('input');
       input.type = 'radio';
-      input.name = `question-${question.id}`;
+      input.name = 'practice-answer';
       input.value = String(index);
       input.checked = state.selected === index;
       input.disabled = state.answeredCurrent || state.submitted;
@@ -141,7 +136,6 @@
       label.append(input, letter, text);
       els.options.append(label);
     });
-    els.previous.disabled = true;
     els.check.hidden = state.mode !== 'practice' || state.answeredCurrent;
     els.next.hidden = state.mode === 'mock' && state.submitted;
     els.next.textContent = state.position === state.total ? 'Finish practice' : 'Next question';
@@ -218,14 +212,13 @@
     try {
       const result = await api('/api/session/start', {
         mode: state.mode,
-        modelId: els.model.value,
         topic: els.topic.value,
         turnstileToken: turnstileToken(),
       });
       state.sessionId = result.sessionId;
       state.question = result.question;
-      state.position = result.question.number;
-      state.total = result.question.total;
+      state.position = result.position;
+      state.total = result.total;
       state.answered = 0;
       state.correct = 0;
       state.selected = undefined;
@@ -260,6 +253,10 @@
 
   function setMode(mode) {
     state.mode = mode;
+    const practiceMode = mode === 'practice';
+    els.topicField.hidden = !practiceMode;
+    els.topic.disabled = !practiceMode;
+    els.topicField.setAttribute('aria-hidden', String(!practiceMode));
     els.modeButtons.forEach((button) => {
       const selected = button.dataset.mode === mode;
       button.classList.toggle('is-selected', selected);
@@ -275,6 +272,7 @@
   els.next.addEventListener('click', () => nextQuestion().catch((error) => setText(els.message, error.message)));
   els.check.addEventListener('click', () => answerCurrent().catch((error) => setText(els.message, error.message)));
   els.submit.addEventListener('click', () => submitMock().catch((error) => setText(els.message, error.message)));
+  setMode(state.mode);
   setText(els.loadStatus, API_BASE ? 'Protected service ready' : 'Protected service not deployed');
   setText(els.message, API_BASE ? 'Sign in and complete verification to begin.' : 'The protected practice service is not deployed yet.');
   updateProgress();
